@@ -144,3 +144,9 @@ A project dealing with LC-IM-MS/MS acquisition in combination with the in silico
 
 Additionally, you can watch our tutorial video:
 {{< video https://www.youtube.com/watch?v=4R5Tmaic7A8 >}}
+
+## 9. LC-MS/MS (ZT scan DIA 2.0)
+A project dealing with LC-MS/MS (ZT scan DIA 2.0) acquisition in combination with the in silico retention time and MS/MS databases for lipids is demonstrated.
+
+Additionally, you can watch our tutorial video:
+{{< video https://www.youtube.com/watch?v=u71lJyfLslY >}}
