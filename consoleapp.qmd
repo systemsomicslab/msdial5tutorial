@@ -2,14 +2,16 @@
 title: "Console app"
 format:
   html:
-    toc: false
-editor: 
-  markdown: 
+    toc: true
+editor:
+  markdown:
     wrap: 72
 ---
 
 While the standard MS-DIAL version provides a graphical user interface (GUI) primarily for Windows,
 the Console app allows users to perform high-throughput data processing across multiple operating systems, including Windows, Linux, and macOS.
+
+This page describes MS-DIAL **5.5.261105**, the latest release of the Console app.
 
 ## Key Features and Capabilities
 
@@ -21,35 +23,35 @@ the Console app allows users to perform high-throughput data processing across m
   - **Identification:** Annotating metabolites using spectral libraries (e.g., MSP format files).
 
 - **Supported Data Formats:** The app can process various raw data formats such as **mzML, wiff, raw, and D,** and it supports multiple instruments (GC/MS, LC/MS/MS) and vendors.
-- **Outputs:** It generates 3 metabolome table formats (**.mdalign, .mdmsp, .mzTab**) and 2 types (**.mdmsp, .mdpeak**) peak annotation data formats used for downstream/statistical analysis.
+- **Outputs:** It writes the alignment result as **.mdalign**, **.mdmsp** and **mzTab-M (.mzTab)** tables, and the peaks of each raw data file as **.mdpeak** and **.mdmsp**, for downstream and statistical analysis. See [Outputs](#outputs) and [mzTab-M output](#mztab-m-output).
 
 ## Console app in action (for Linux)
 
-1. Download the latest Console app for Linux ([https://github.com/systemsomicslab/MsdialWorkbench/releases/tag/MSDIAL-v5.5.260319](https://github.com/systemsomicslab/MsdialWorkbench/releases/tag/MSDIAL-v5.5.260319)) with running
+1. Download the latest Console app for Linux ([https://github.com/systemsomicslab/MsdialWorkbench/releases/tag/MSDIAL-v5.5.261105](https://github.com/systemsomicslab/MsdialWorkbench/releases/tag/MSDIAL-v5.5.261105)) with running
 
     ```bash
-    curl -L -O https://github.com/systemsomicslab/MsdialWorkbench/releases/download/MSDIAL-v5.5.260319/MSDIAL.console.v5.5.260319-2-linux-net8.zip
+    curl -L -O https://github.com/systemsomicslab/MsdialWorkbench/releases/download/MSDIAL-v5.5.261105/MSDIAL.console.v5.5.261105-linux-net8.zip
     ```
 
 2. Create a directory for the Console app and unzip the downloaded file with running
 
     ```bash
-    mkdir msdial5console && mv MSDIAL.console.v5.5.260319-2-linux-net8.zip msdial5console/ && cd msdial5console/ && unzip MSDIAL.console.v5.5.260319-2-linux-net8.zip
+    mkdir msdial5console && mv MSDIAL.console.v5.5.261105-linux-net8.zip msdial5console/ && cd msdial5console/ && unzip MSDIAL.console.v5.5.261105-linux-net8.zip
     ```
 
 3. Download the demo mzML raw datafiles zip ([https://doi.org/10.5281/zenodo.18336159](https://doi.org/10.5281/zenodo.18336159)) and unzip it with running
-  
+
     ```bash
     curl -L -C - -o zenodo18336159.zip "https://zenodo.org/records/18336159/files/zenodo18336159.zip?download=1" && unzip zenodo18336159.zip
     ```
 
-6. Run the `MSDIALCUI` command:
+4. Run the `MSDIALCUI` command:
 
     ```bash
     chmod +x ./MSDIALCUI && ./MSDIALCUI lcms -i zenodo18336159/consoleapp_demo_csvimportfiles.csv -o zenodo18336159/output/ -m zenodo18336159/zenodo18336159_method.txt -p
     ```
 
-The `-i` option takes the path to the raw data and the path to the CSV file containing its metadata as arguments.
+The `-i` option takes either a folder of raw data files or a CSV file that lists the raw data files and their metadata.
 The contents of the input CSV file will be as follows.
 
 |file_path                                |file_name            |file_type|class_id|acquisition_type|batch_order|analytical_order|factor|Included|
@@ -68,12 +70,15 @@ The first **8** columns of the header row must be
 Information in 9th column and beyond will be ignored.
 
 The `file_path` column can contain either an absolute or relative path to the raw data.
-Relative paths will be relative to the `MSDIALCUI` file.
+Relative paths are read from the working directory, the folder you run `MSDIALCUI` from.
+In this example that is the folder holding `MSDIALCUI`.
 
-The `-o` option specifies the output destination.
-The Console app at the path specified by the -o option outputs alignment results in **3** formats (mzTab, mdalign, mdmsp) and peak annotation results for each raw data set in **2** formats (mdpeak, mdmsp).
+The `-o` option specifies the folder for the exported results.
+The intermediate files are written beside the raw data instead, whatever `-o` says (see [Outputs](#outputs)).
 
-If you give the zenodo18336159 dataset to the Console app, the output file will look like this:
+If you give the zenodo18336159 dataset to the Console app, the output folder will look like this.
+The `output` folder in the Zenodo record was written by an earlier version.
+Version 5.5.261105 also writes `AlignResult-<timestamp>.mdpeakid.tsv`, `AlignResult-<timestamp>_Height.txt` and `AlignResult-<timestamp>.qa.tsv`.
 
 ```
 20230406_blank_NEG_1.mdmsp   20230406_feces_2_NEG.mdmsp   20230407_plasma_1_NEG.mdmsp   20230407_plasma_3_NEG.mdmsp      AlignResult-20261221921.mzTab
@@ -123,9 +128,224 @@ Text DB file path: ./zenodo18336159/20200121_MsdialTxtDB_Neg_EquiSPLASH_rapid.tx
 
 Please set the path to the library used for metabolite or lipid annotation.
 Absolute and relative paths can be used for the library path.
-Relative paths are relative to the MSDIALCUI file.
+A relative path is read from the folder that holds the method file.
+If the library is not there but is found from the working directory, the Console app uses that file and prints a message saying so.
+The demo method file is in `zenodo18336159/` and its paths start with `./zenodo18336159/`, so its libraries are found from the working directory, and that message is printed.
 In addition to the well-known msp file format, MS-DIAL's dedicated lbm file or a text file in a proprietary text format can be used.
 See [https://systemsomicslab.github.io/compms/msdial/main.html#MSP](https://systemsomicslab.github.io/compms/msdial/main.html#MSP) for details on those file formats.
+
+## Commands and options
+
+`MSDIALCUI --help` lists the commands, and `MSDIALCUI <command> --help` lists the options of one command.
+Version 5.5.261105 prints the following.
+
+```
+$ ./MSDIALCUI --help
+Description:
+  MSDIAL Console Application 5.5.261105
+
+Usage:
+  MSDIALCUI [command] [options]
+
+Options:
+  -?, -h, --help  Show help and usage information
+  --version       Show version information
+
+Commands:
+  gcms             Run GC-MS data processing
+  lcms             Run LC-MS data processing
+  lcimms           Run LC-IM-MS data processing
+  dims             Run DI-MS data processing
+  imms             Run IC-MS data processing
+  msn              Run molecular networking data processing
+  normalize        Normalize an aligned result against internal standards and export the matrix
+  eic              Export extracted ion chromatograms
+  rtcorrection     Prepare retention-time correction anchor EICs and correction profiles
+  imagegen         Generate imaging output from an MS-DIAL project
+  template <mode>  Write a method file template holding the built-in defaults for a processing mode
+```
+
+The five processing commands are `lcms` (liquid chromatography), `gcms` (gas chromatography), `dims` (direct infusion), `imms` (ion mobility without chromatography) and `lcimms` (liquid chromatography with ion mobility).
+The help calls `imms` "IC-MS", but it processes ion mobility MS data.
+
+All five take `-i`, `-o`, `-m` and `-p`.
+`lcms`, `dims`, `imms` and `lcimms` also take `-t`.
+
+```
+$ ./MSDIALCUI lcms --help
+Description:
+  Run LC-MS data processing
+
+Usage:
+  MSDIALCUI lcms [options]
+
+Options:
+  -i, --input <input> (REQUIRED)    Input folder containing the files to be processed
+  -o, --output <output> (REQUIRED)  Output folder to save results
+  -m, --method <method> (REQUIRED)  Method file holding processing properties
+  -p, --project                     Option to generate .mdproject file to be loaded in MSDIAL5 GUI application
+  -t, -target <target>              Option to run as target mode. please set m/z
+  -?, -h, --help                    Show help and usage information
+```
+
+- `-i` takes a folder of raw data files or a CSV file that lists them, as described above.
+- `-o` receives the exported results. The intermediate files go beside the raw data.
+- `-m` is the method file. It decides what is processed and which results are written.
+- `-p` also writes a project that the MS-DIAL 5 GUI can open (see [Outputs](#outputs)).
+
+## Getting a method file
+
+The `template` command writes a method file holding the built-in defaults of a processing mode.
+It was added in version 5.5.261018.
+
+```bash
+./MSDIALCUI template lcms --ionmode Negative -o my_method.txt
+```
+
+The mode is one of `gcms`, `lcms`, `dims`, `imms` and `lcimms`.
+`--ionmode` is `Positive` (the default) or `Negative`, and sets the searched adduct to `[M+H]+` or `[M-H]-`.
+Without `-o` the template is printed to the standard output.
+An existing file is replaced only with `-f`.
+
+```
+$ ./MSDIALCUI template --help
+Description:
+  Write a method file template holding the built-in defaults for a processing mode
+
+Usage:
+  MSDIALCUI template <mode> [options]
+
+Arguments:
+  <mode>  The command the method file is for: gcms, lcms, dims, imms, lcimms
+
+Options:
+  -o, --output <output>               File to write the template to. Standard output when omitted
+  -f, --force                         Replace the output file if it already exists
+  --ionmode <Both|Negative|Positive>  Positive or Negative. The searched adduct follows it ([M+H]+ or [M-H]-) [default: Positive]
+  -?, -h, --help                      Show help and usage information
+```
+
+The template explains its own rules in its first lines:
+
+- one `Key: value` per line;
+- keys are not case-sensitive;
+- lines starting with `#` are ignored;
+- a comment must be on its own line, because text after a value is read as part of the value;
+- a key that is left blank or deleted keeps its built-in default;
+- relative file paths are read from the folder of the method file.
+
+Every value in it is the built-in default, apart from the ion mode you asked for and its adduct.
+Change the values you need, such as the library paths and the peak detection settings.
+
+The template lists the settings worth choosing in each mode, not every key the Console app accepts.
+The complete list of keys is in the source code, as the `case` labels of [ConfigParser.cs](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/ConfigParser.cs).
+
+### Keys that have no effect
+
+When a run starts, the Console app reports every key it did not use, for example:
+
+```
+Method file 'my_method.txt': the parameter 'Export as mztabM format' was not recognised and had NO EFFECT. The built-in default was used instead.
+```
+
+It also reports values it cannot read, keys left blank, and keys written on more than one line.
+When more than five keys had no effect, it prints their number instead of a line for each key.
+
+The full record is written beside the method file as `<method file name>.keys.json`, for example `my_method.keys.json`.
+It lists the keys that were applied, not recognised, unreadable, blank and repeated.
+
+A parameter file exported from the MS-DIAL GUI holds many keys the Console app does not read, such as the export settings.
+They are reported this way, and they do not change the run.
+
+## Outputs
+
+### In the output folder
+
+The `-o` folder receives these files.
+`<file>` is the name of a raw data file.
+`<timestamp>` is the time the run started.
+
+| File | Commands | Written when |
+|------|----------|--------------|
+| `<file>.mdpeak` | lcms, dims, imms, lcimms | always: the peaks of one raw data file (tab-separated) |
+| `<file>.mdmsp` | lcms, dims, imms, lcimms | always: the spectra of those peaks (MSP) |
+| `<file>.mdscan` | gcms | always: the deconvoluted EI spectra of one raw data file (tab-separated) |
+| `AlignResult-<timestamp>.mdalign` | all | the run aligns: the alignment table, with peak heights |
+| `AlignResult-<timestamp>.mdmsp` | lcms, dims, imms, lcimms | the run aligns: the representative spectra (MSP) |
+| `AlignResult-<timestamp>.mzTab` | all | the run aligns: the alignment result in mzTab-M (see [mzTab-M output](#mztab-m-output)) |
+| `AlignResult-<timestamp>.mdpeakid.tsv` | lcms | the run aligns: which peak of each file each aligned spot holds |
+| `AlignResult-<timestamp>_Height.txt` | lcms | the run aligns: the peak height matrix |
+| `AlignResult-<timestamp>.qa.tsv` | lcms | the run aligns: the same heights in long format, with columns for quality assurance |
+| `AlignResult-<timestamp>_lipidrt_review.tsv` | lcms | the lipid retention time check ran |
+| `AlignResult-<timestamp>.mdcandidate.tsv` | lcms | the method file says `Export annotation candidates: True` |
+| `AlignResult-<timestamp>.mdprovenance.tsv` | lcms | the method file says `Detailed alignment provenance: True` |
+| `Project-<timestamp>.mdproject` | all | `-p` is given |
+
+The run aligns unless the method file says `Together with alignment: False`.
+
+### Beside the raw data
+
+MS-DIAL keeps its working files next to the raw data, not in the output folder.
+`-o` does not change that.
+After the demo run, the `zenodo18336159` folder also holds:
+
+```
+20230406_blank_NEG_1_<timestamp>.dcl         deconvoluted spectra of one raw data file
+20230406_blank_NEG_1_<timestamp>.pai2        peaks of one raw data file
+20230406_blank_NEG_1_<timestamp>_tags.xml    tags of those peaks
+...                                          the same three files for every raw data file
+AlignResult-<timestamp>.arf2                 the alignment result
+AlignResult-<timestamp>.dcl                  the spectra of the alignment result
+AlignResult-<timestamp>.EIC.aef              the chromatograms of the alignment result
+AlignResult-<timestamp>_...                  further files of the alignment result
+Project-<timestamp>.mddata                   the project data, with -p
+zenodo18336159_method.keys.json              the key report, beside the method file
+```
+
+- Each raw data file's intermediates are written in the folder holding that file.
+- The alignment result is written in the folder holding the first raw data file.
+- With `-p`, the project data are written in the input folder: the folder given to `-i`, or the folder holding the CSV file. `Project-<timestamp>.mdproject` in the output folder points to them.
+
+So the folder holding the raw data must be writable.
+Each run adds a new set of these files, with a new timestamp.
+The exported files in the output folder can be read without them.
+The MS-DIAL 5 GUI needs them to open the project written with `-p`, so keep them with the raw data if you will open the project.
+
+## mzTab-M output
+
+When the run aligns, every processing command writes the alignment result in [mzTab-M](https://github.com/HUPO-PSI/mzTab-M) 2.0.0-M format to `AlignResult-<timestamp>.mzTab` in the output folder.
+Alignment is on unless the method file says `Together with alignment: False`.
+With alignment off, no mzTab-M file is written.
+
+Version 5.5.261105 has no setting that switches the mzTab-M export on or off.
+The key `Export as mztabM format` appears in parameter files exported from the MS-DIAL GUI, but the Console app does not read it.
+It is reported as having no effect, and the mzTab-M file is written whether the key says `True` or `False`.
+The demo method file `zenodo18336159_method.txt` does not contain this key, and its run writes the `.mzTab` file.
+
+The file holds these sections:
+
+- `MTD`, the metadata: the MS-DIAL version, each raw data file as an `ms_run` and an `assay`, each `class_id` as a `study_variable`, and the libraries searched;
+- `SML`, one row per aligned feature, with its annotation and its abundance in each assay and study variable;
+- `SMF`, the features: m/z, retention time, adduct and charge;
+- `SME`, the evidence for each annotation: the library match and its scores.
+
+The abundances are peak heights.
+
+The `MTD` section records the location of each raw data file (`ms_run[n]-location`) and each library (`database[n]-uri`) as a `file://` path on the computer that ran the Console app.
+Check these lines before you share the file.
+
+### Validating the mzTab-M file
+
+The [jmzTab-M](https://github.com/lifs-tools/jmzTab-m) command-line validator checks the structure of the file, and with `-s`, the controlled vocabulary terms in it:
+
+```bash
+java -jar jmztabm-cli-<version>.jar -c AlignResult-<timestamp>.mzTab -level Info
+java -jar jmztabm-cli-<version>.jar -c AlignResult-<timestamp>.mzTab -level Info -s
+```
+
+`-level` is `Error`, `Warn` or `Info`.
+`Info` reports the most.
+The same validator is available on the web at [https://apps.lifs-tools.org/mztabvalidator](https://apps.lifs-tools.org/mztabvalidator).
 
 This concludes the explanation of the Console app.
 If there is anything missing from the explanation, please add an issue to [https://github.com/systemsomicslab/msdial5tutorial/issues](https://github.com/systemsomicslab/msdial5tutorial/issues).
