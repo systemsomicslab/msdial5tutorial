@@ -23,7 +23,7 @@ This page describes MS-DIAL **5.5.261105**, the latest release of the Console ap
   - **Identification:** Annotating metabolites using spectral libraries (e.g., MSP format files).
 
 - **Supported Data Formats:** The app can process various raw data formats such as **mzML, wiff, raw, and D,** and it supports multiple instruments (GC/MS, LC/MS/MS) and vendors.
-- **Outputs:** It writes the alignment result as **.mdalign**, **.mdmsp** and **mzTab-M (.mzTab)** tables, and the peaks of each raw data file as **.mdpeak** and **.mdmsp**, for downstream and statistical analysis. See [Outputs](#outputs) and [mzTab-M output](#mztab-m-output).
+- **LC-MS outputs** include alignment tables (`.mdalign` and mzTab-M `.mzTab`), a peak table for each raw data file (`.mdpeak`), and per-file and aligned spectra in MSP format (`.mdmsp`). See [Outputs](#outputs) and [mzTab-M output](#mztab-m-output).
 
 ## Console app in action (for Linux)
 
@@ -271,7 +271,7 @@ The `-o` folder receives these files.
 | `<file>.mdmsp` | lcms, dims, imms, lcimms | always: the spectra of those peaks (MSP) |
 | `<file>.mdscan` | gcms | always: the deconvoluted EI spectra of one raw data file (tab-separated) |
 | `AlignResult-<timestamp>.mdalign` | all | the run aligns: the alignment table, with peak heights |
-| `AlignResult-<timestamp>.mdmsp` | lcms, dims, imms, lcimms | the run aligns: the representative spectra (MSP) |
+| `AlignResult-<timestamp>.mdmsp` | lcms, dims, imms, lcimms | each aligned run writes the [representative spectra (MSP)](#matching-aligned-spectra) |
 | `AlignResult-<timestamp>.mzTab` | all | the run aligns: the alignment result in mzTab-M (see [mzTab-M output](#mztab-m-output)) |
 | `AlignResult-<timestamp>.mdpeakid.tsv` | lcms | the run aligns: which peak of each file each aligned spot holds |
 | `AlignResult-<timestamp>_Height.txt` | lcms | the run aligns: the peak height matrix |
@@ -333,6 +333,75 @@ The abundances are peak heights.
 
 The `MTD` section records the location of each raw data file (`ms_run[n]-location`) and each library (`database[n]-uri`) as a `file://` path on the computer that ran the Console app.
 Check these lines before you share the file.
+
+### Matching mzTab-M features to `.mdmsp` spectra {#matching-aligned-spectra}
+
+To find the representative MS/MS spectrum for an LC-MS feature, open the
+`AlignResult-<timestamp>.mzTab` and `AlignResult-<timestamp>.mdmsp` files
+from the same run. Read the `SMF_ID` in the mzTab-M feature row, then look
+for that number after `PEAKID=` in the MSP record's `COMMENT`. Both values
+come from the spot's master alignment ID. The lines after `Num Peaks` give
+the fragment *m/z* and intensity pairs. A count of zero means the record
+has no fragment peaks.
+
+For example, the archived Linux demo contains a feature annotated as
+`FA 5:0`. From the directory where you unzipped the demo, these commands
+print its feature row and its spectrum. [Zenodo demo files](https://doi.org/10.5281/zenodo.18336159)
+
+```bash
+result=zenodo18336159/output/AlignResult-20261221921
+awk -F '\t' '$1 == "SMF" && $2 == 41' "$result.mzTab"
+awk -v RS='' 'index($0, "|PEAKID=41|")' "$result.mdmsp"
+```
+
+Feature `41` has precursor *m/z* 101.060194 and retention time 28.9885
+seconds. The matching MSP record gives the time as 0.483142 minutes and
+lists 12 fragment peaks. The `SML` row for the same ID gives a peak height
+of 23,509 in `abundance_assay[7]`.
+
+| Aligned `.mdmsp` field | mzTab-M section and column | How to read the values |
+|---|---|---|
+| `PEAKID` in `COMMENT` | `SML_ID` and `SMF_ID_REFS` (SML), `SMF_ID` (SMF), `evidence_input_id` (SME) | The alignment ID connects the summary, feature and any evidence rows to the spectrum. |
+| `NAME`, `FORMULA`, `SMILES` | SML and SME `chemical_name`, `chemical_formula`, `smiles` | The MSP record describes the representative annotation. Each SME row describes one candidate. An unnamed feature can have a generated MSP name and a `null` mzTab-M name. |
+| `PRECURSORMZ` | SMF and SME `exp_mass_to_charge` | Measured precursor *m/z*. SME `theoretical_mass_to_charge` comes from the candidate's library entry. |
+| `PRECURSORTYPE` | SML `adduct_ions`, SMF and SME `adduct_ion` and `charge` | For example, MSP `[M-H]-` appears as `[M-H]1-` with charge `-1`. For multiply charged ions, check the SMF row because the SML and SME adduct fields can be `null`. |
+| `IONMODE` | MTD `ms_run[n]-scan_polarity[1]` | mzTab-M records positive or negative polarity for each run. |
+| `RETENTIONTIME` | SMF `retention_time_in_seconds` | Multiply the MSP value in minutes by 60. The SMF row also gives the start and end times. |
+| `MOBILITY`, `CCS` | SML and SMF `opt_global_Mobility`, `opt_global_CCS_values` | Ion mobility (drift time or inverse reduced mobility, depending on the instrument) and collision cross section. |
+| `ONTOLOGY` | SML `opt_global_Ontology` | MSP uses the library entry's class. mzTab-M uses the class stored on the aligned spot. |
+| User text, `EVIDENCE` and `TERMS` in `COMMENT` | SML `opt_global_user_comment` (when present), `opt_global_evidence_source`, `opt_global_measured_terms` | In 5.5.261105 the terms are comma-separated in MSP and separated by vertical bars in mzTab-M. |
+| `INCHIKEY`, `RETENTIONINDEX` and the `ISOTOPE` tag in `COMMENT` | MSP only in this export | Read the InChIKey, retention index and isotope label from MSP when present. The mzTab-M `inchi` and `isotopomer` fields contain `null`. |
+| `Num Peaks` and the following peak list | MSP only | Fragment intensities belong to one spectrum. mzTab-M `abundance_assay[n]` gives the chromatographic peak height in sample *n*. |
+| `AUTHORS`, `LICENSE`, `COLLISIONENERGY`, `INSTRUMENTTYPE`, `INSTRUMENT`, `PARAMETERCOMMENT` | Project comments (`COM`) in `imms` output | In 5.5.261105 these comments repeat the author value. Read the MSP headers for the individual settings. |
+
+In the aligned MSP `COMMENT`, `EVIDENCE` describes the source of the
+representative annotation. The SML row records it in `opt_global_evidence_source`.
+For example, `EVIDENCE=UnmatchedSpectrum` means the spectral comparison
+supported no identification, so MS-DIAL writes no SME row for that LC-MS feature.
+`EVIDENCE=null` means the source was unrecorded. The MSP `PEAKID` still
+matches the feature's `SMF_ID` and `SML_ID`. A qualifying match from an
+older project can also have SME rows when its evidence source is unrecorded.
+[SME export criteria for 5.5.261105](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L287-L346)
+
+To inspect an annotation, start with the SML `database_identifier` and
+`reliability`. To check for SME rows, read `SME_ID_REFS` in the matching SMF
+row. It lists the exported `SME_ID` values, or `null` if the feature has
+no SME rows. Version 5.5.261105 assigns evidence IDs independently of the
+alignment ID. Candidates for the same feature share an `evidence_input_id`. Each
+has its own `rank` and `id_confidence_measure[n]` scores, with the
+representative candidate at rank 1. The SME `spectra_ref` points to scans
+in the original `ms_run[n]`.
+
+In ion-mobility data, a drift row can reuse its parent's
+`SML_ID` or `SMF_ID`, so check for repeated IDs before joining those rows.
+See the [mzTab-M exporter](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs) and the [MSP record writer](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/NistRecordBuilder.cs).
+
+For a spectrum from an individual raw data file, `PEAKID` identifies a
+peak within that file. In an `lcms` run with 5.5.261105, find the
+alignment ID in the `alignment_master_id` column of
+`AlignResult-<timestamp>.mdpeakid.tsv`. The value in the sample's column
+is the `PEAKID` to look up in that sample's `.mdmsp`. A value of `-1`
+means there is no corresponding detected peak. [Peak ID matrix exporter](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/AlignmentPeakIdMatrixExporter.cs)
 
 ### Validating the mzTab-M file
 
