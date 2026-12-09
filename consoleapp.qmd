@@ -51,8 +51,8 @@ This page describes MS-DIAL **5.5.261105**, the latest release of the Console ap
     chmod +x ./MSDIALCUI && ./MSDIALCUI lcms -i zenodo18336159/consoleapp_demo_csvimportfiles.csv -o zenodo18336159/output/ -m zenodo18336159/zenodo18336159_method.txt -p
     ```
 
-The `-i` option takes either a folder of raw data files or a CSV file that lists the raw data files and their metadata.
-The contents of the input CSV file will be as follows.
+The `-i` option accepts a folder of raw data files, a single raw data file, or a CSV listing the files and their metadata.
+The demo CSV lists one blank and six samples, all acquired with `DDA`.
 
 |file_path                                |file_name            |file_type|class_id|acquisition_type|batch_order|analytical_order|factor|Included|
 |-----------------------------------------|---------------------|---------|--------|----------------|-----------|----------------|------|--------|
@@ -64,14 +64,8 @@ The contents of the input CSV file will be as follows.
 |zenodo18336159/20230407_plasma_2_NEG.mzML|20230407_plasma_2_NEG|Sample   |plasma  |DDA             |1          |6               |1     |TRUE    |
 |zenodo18336159/20230407_plasma_3_NEG.mzML|20230407_plasma_3_NEG|Sample   |plasma  |DDA             |1          |7               |1     |TRUE    |
 
-The first **8** columns of the header row must be
-`file_path, file_name, file_type, class_id, acquisition_type, batch_order, analytical_order, factor`
-
-Information in 9th column and beyond will be ignored.
-
-The `file_path` column can contain either an absolute or relative path to the raw data.
-Relative paths are read from the working directory, the folder you run `MSDIALCUI` from.
-In this example that is the folder holding `MSDIALCUI`.
+Run the demo from the directory containing `zenodo18336159/`, because the CSV paths start with that folder name.
+See [Input CSV format](#input-csv-format) to adapt the columns, set the acquisition type for each file, or exclude a sample.
 
 The `-o` option specifies the folder for the exported results.
 The intermediate files are written beside the raw data instead, whatever `-o` says (see [Outputs](#outputs)).
@@ -134,6 +128,89 @@ The demo method file is in `zenodo18336159/` and its paths start with `./zenodo1
 In addition to the well-known msp file format, MS-DIAL's dedicated lbm file or a text file in a proprietary text format can be used.
 See [https://systemsomicslab.github.io/compms/msdial/main.html#MSP](https://systemsomicslab.github.io/compms/msdial/main.html#MSP) for details on those file formats.
 
+## Input CSV format {#input-csv-format}
+
+Give `-i` a `.csv` file with a header and one row per measurement. Only
+`file_path` is required. MS-DIAL matches columns by name, so you can reorder
+them, omit optional columns, and add columns of your own. This example lists
+a pooled quality control (QC) sample acquired with SWATH and a plasma sample
+acquired with DDA. Both paths are relative to the directory where you run
+`MSDIALCUI`.
+
+```csv
+file_path,acquisition_type,file_type,class_id
+raw/qc_01.mzML,SWATH,QC,pool
+raw/plasma_01.mzML,DDA,Sample,plasma
+```
+
+### Choosing an acquisition type
+
+For LC-MS data, set `acquisition_type` to match how each file was measured.
+For data-independent acquisition (DIA), choose `SWATH` or `AIF` according to
+the isolation scheme. Entering `DIA` silently selects `DDA`.
+
+| CSV value | Integer code | Acquisition |
+|---|---|---|
+| `DDA` | `0` | Data-dependent MS/MS selects individual precursors for fragmentation. Also use `DDA` for MS1-only files. |
+| `SWATH` | `1` | DIA with successive precursor isolation windows. |
+| `AIF` | `2` | All-ion fragmentation. Ions across a broad *m/z* range are fragmented together. |
+| `None` | `3` | Internal value for an unset acquisition type. |
+
+Names ignore case and surrounding whitespace, so `swath` works. A missing
+column, an empty cell, or an unrecognized name such as `SWATH-MS` or
+`"SWATH"` (including the quotes) defaults to `DDA` without a warning.
+The reader accepts integer codes, including undefined values such as `99`.
+Both `None` and undefined codes raise `NotSupportedException` if MS-DIAL
+uses them to match an MS/MS precursor. [Acquisition type definitions](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/Common/CommonStandard/Enum/CommonEnums.cs#L34-L36) · [Precursor matching](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs#L976-L988)
+
+With CSV input, MS-DIAL uses each row's acquisition type. Even if the method
+file specifies `Acquisition type: AIF`, a blank CSV cell still selects `DDA`.
+With a folder or a single raw file as input, the method setting applies to
+every file and defaults to `DDA`. [Project setup for CSV and raw inputs](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/CommonProcess.cs#L73-L85)
+
+### Columns and defaults
+
+A missing column or a row that ends before that column uses the default
+below. Row numbers count only data rows, starting at 1.
+
+| Column | What to enter | Default in 5.5.261105 |
+|---|---|---|
+| `file_path` | Path to an existing raw file or vendor data directory (such as `.d` or `.raw`). Use an absolute path or one relative to the working directory. | Required for every row. |
+| `file_name` | Analysis name. LC-MS uses it for the per-file `.mdpeak` and `.mdmsp` filenames. | Raw filename without its extension. |
+| `file_type` | Sample role, ignoring case. Use `Sample` (0), `Standard` (1), `QC` (2), or `Blank` (3). | `Sample`, also used for an empty cell or unrecognized name. |
+| `class_id` | Group label, such as `feces` or `plasma` in the demo. | `0` for the first file, `1` for the second, and so on, stored as text. |
+| `acquisition_type` | Acquisition for this file, as described above. | `DDA`. |
+| `batch_order` | Batch number (integer). | `1`. |
+| `analytical_order` | Injection order (integer). | Data row number. |
+| `factor` | Sample dilution factor. Fractional values use the numeric locale of the running app. | `1.0`. |
+
+An explicitly empty `file_name` or `class_id` stays empty. A blank or
+unreadable batch, injection order, or dilution factor uses its default.
+In 5.5.261105, an order written as `3.0` triggers the default. Write `3`
+for the third batch or injection. Zero and negative integers are kept as
+entered.[^csv-order] [CSV field defaults](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L184-L244)
+
+[^csv-order]: Development revision `810a130b` also accepts `3.0` as `3`, requires `analytical_order` to be at least 1, and warns when it replaces an invalid order value. [Order parsing in that revision](https://github.com/systemsomicslab/MsdialWorkbench/blob/810a130ba46dcf2e2928fb6dca2f5325ed380675/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L247-L274)
+
+MS-DIAL includes every data row. The demo's ninth column, `Included`, is an
+extra column that the reader ignores, so even `FALSE` includes the sample.
+To exclude a measurement, remove its row or put `#` at the very start of
+the line.
+
+### CSV formatting
+
+- The first line that does not start with `#` is the header. Header names
+  ignore case and surrounding whitespace. Each internal space becomes an
+  underscore, so `Acquisition Type` matches `acquisition_type`. If a header
+  is repeated, the first occurrence wins.
+- Separate fields with commas and keep each measurement on one line. The
+  reader treats quotes literally. Enter paths containing spaces without
+  quotes, avoid commas inside values, and leave out blank lines. Leading
+  or trailing spaces in paths and sample names are part of the value.
+- For non-ASCII paths or labels, save the CSV as UTF-8 with a byte order
+  mark (BOM), as in the Zenodo demo. Without a BOM the reader uses ASCII.
+  [CSV header and row parser](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L113-L175)
+
 ## Commands and options
 
 `MSDIALCUI --help` lists the commands, and `MSDIALCUI <command> --help` lists the options of one command.
@@ -188,7 +265,7 @@ Options:
   -?, -h, --help                    Show help and usage information
 ```
 
-- `-i` takes a folder of raw data files or a CSV file that lists them, as described above.
+- `-i` takes a folder of raw data files, a single raw data file, or a list in the [input CSV format](#input-csv-format).
 - `-o` receives the exported results. The intermediate files go beside the raw data.
 - `-m` is the method file. It decides what is processed and which results are written.
 - `-p` also writes a project that the MS-DIAL 5 GUI can open (see [Outputs](#outputs)).
@@ -262,7 +339,7 @@ They are reported this way, and they do not change the run.
 ### In the output folder
 
 The `-o` folder receives these files.
-`<file>` is the name of a raw data file.
+`<file>` is the analysis file name, which defaults to the raw filename without its extension.
 `<timestamp>` is the time the run started.
 
 | File | Commands | Written when |
@@ -304,7 +381,7 @@ zenodo18336159_method.keys.json              the key report, beside the method f
 
 - Each raw data file's intermediates are written in the folder holding that file.
 - The alignment result is written in the folder holding the first raw data file.
-- With `-p`, the project data are written in the input folder: the folder given to `-i`, or the folder holding the CSV file. `Project-<timestamp>.mdproject` in the output folder points to them.
+- With `-p`, the project data are written in the folder given to `-i` or, for a CSV or single raw file, in the folder containing that file. `Project-<timestamp>.mdproject` in the output folder points to them.
 
 So the folder holding the raw data must be writable.
 Each run adds a new set of these files, with a new timestamp.
