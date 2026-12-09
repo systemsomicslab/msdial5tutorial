@@ -216,6 +216,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#mztab-m-output" id="toc-mztab-m-output" class="nav-link" data-scroll-target="#mztab-m-output">mzTab-M output</a>
   <ul class="collapse">
+  <li><a href="#matching-aligned-spectra" id="toc-matching-aligned-spectra" class="nav-link" data-scroll-target="#matching-aligned-spectra">Matching mzTab-M features to <code>.mdmsp</code> spectra</a></li>
   <li><a href="#validating-the-mztab-m-file" id="toc-validating-the-mztab-m-file" class="nav-link" data-scroll-target="#validating-the-mztab-m-file">Validating the mzTab-M file</a></li>
   </ul></li>
   </ul>
@@ -257,7 +258,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Identification:</strong> Annotating metabolites using spectral libraries (e.g., MSP format files).</li>
 </ul></li>
 <li><strong>Supported Data Formats:</strong> The app can process various raw data formats such as <strong>mzML, wiff, raw, and D,</strong> and it supports multiple instruments (GC/MS, LC/MS/MS) and vendors.</li>
-<li><strong>Outputs:</strong> It writes the alignment result as <strong>.mdalign</strong>, <strong>.mdmsp</strong> and <strong>mzTab-M (.mzTab)</strong> tables, and the peaks of each raw data file as <strong>.mdpeak</strong> and <strong>.mdmsp</strong>, for downstream and statistical analysis. See <a href="#outputs">Outputs</a> and <a href="#mztab-m-output">mzTab-M output</a>.</li>
+<li><strong>LC-MS outputs</strong> include alignment tables (<code>.mdalign</code> and mzTab-M <code>.mzTab</code>), a peak table for each raw data file (<code>.mdpeak</code>), and per-file and aligned spectra in MSP format (<code>.mdmsp</code>). See <a href="#outputs">Outputs</a> and <a href="#mztab-m-output">mzTab-M output</a>.</li>
 </ul>
 </section>
 <section id="console-app-in-action-for-linux" class="level2">
@@ -540,7 +541,7 @@ Options:
 <tr class="odd">
 <td><code>AlignResult-&lt;timestamp&gt;.mdmsp</code></td>
 <td>lcms, dims, imms, lcimms</td>
-<td>the run aligns: the representative spectra (MSP)</td>
+<td>each aligned run writes the <a href="#matching-aligned-spectra">representative spectra (MSP)</a></td>
 </tr>
 <tr class="even">
 <td><code>AlignResult-&lt;timestamp&gt;.mzTab</code></td>
@@ -620,11 +621,100 @@ zenodo18336159_method.keys.json              the key report, beside the method f
 </ul>
 <p>The abundances are peak heights.</p>
 <p>The <code>MTD</code> section records the location of each raw data file (<code>ms_run[n]-location</code>) and each library (<code>database[n]-uri</code>) as a <code>file://</code> path on the computer that ran the Console app. Check these lines before you share the file.</p>
+<section id="matching-aligned-spectra" class="level3">
+<h3 class="anchored" data-anchor-id="matching-aligned-spectra">Matching mzTab-M features to <code>.mdmsp</code> spectra</h3>
+<p>To find the representative MS/MS spectrum for an LC-MS feature, open the <code>AlignResult-&lt;timestamp&gt;.mzTab</code> and <code>AlignResult-&lt;timestamp&gt;.mdmsp</code> files from the same run. Read the <code>SMF_ID</code> in the mzTab-M feature row, then look for that number after <code>PEAKID=</code> in the MSP record’s <code>COMMENT</code>. Both values come from the spot’s master alignment ID. The lines after <code>Num Peaks</code> give the fragment <em>m/z</em> and intensity pairs. A count of zero means the record has no fragment peaks.</p>
+<p>For example, the archived Linux demo contains a feature annotated as <code>FA 5:0</code>. From the directory where you unzipped the demo, these commands print its feature row and its spectrum. <a href="https://doi.org/10.5281/zenodo.18336159">Zenodo demo files</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="va">result</span><span class="op">=</span>zenodo18336159/output/AlignResult-20261221921</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span> <span class="st">'\t'</span> <span class="st">'$1 == "SMF" &amp;&amp; $2 == 41'</span> <span class="st">"</span><span class="va">$result</span><span class="st">.mzTab"</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-v</span> RS=<span class="st">''</span> <span class="st">'index($0, "|PEAKID=41|")'</span> <span class="st">"</span><span class="va">$result</span><span class="st">.mdmsp"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Feature <code>41</code> has precursor <em>m/z</em> 101.060194 and retention time 28.9885 seconds. The matching MSP record gives the time as 0.483142 minutes and lists 12 fragment peaks. The <code>SML</code> row for the same ID gives a peak height of 23,509 in <code>abundance_assay[7]</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aligned <code>.mdmsp</code> field</th>
+<th>mzTab-M section and column</th>
+<th>How to read the values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PEAKID</code> in <code>COMMENT</code></td>
+<td><code>SML_ID</code> and <code>SMF_ID_REFS</code> (SML), <code>SMF_ID</code> (SMF), <code>evidence_input_id</code> (SME)</td>
+<td>The alignment ID connects the summary, feature and any evidence rows to the spectrum.</td>
+</tr>
+<tr class="even">
+<td><code>NAME</code>, <code>FORMULA</code>, <code>SMILES</code></td>
+<td>SML and SME <code>chemical_name</code>, <code>chemical_formula</code>, <code>smiles</code></td>
+<td>The MSP record describes the representative annotation. Each SME row describes one candidate. An unnamed feature can have a generated MSP name and a <code>null</code> mzTab-M name.</td>
+</tr>
+<tr class="odd">
+<td><code>PRECURSORMZ</code></td>
+<td>SMF and SME <code>exp_mass_to_charge</code></td>
+<td>Measured precursor <em>m/z</em>. SME <code>theoretical_mass_to_charge</code> comes from the candidate’s library entry.</td>
+</tr>
+<tr class="even">
+<td><code>PRECURSORTYPE</code></td>
+<td>SML <code>adduct_ions</code>, SMF and SME <code>adduct_ion</code> and <code>charge</code></td>
+<td>For example, MSP <code>[M-H]-</code> appears as <code>[M-H]1-</code> with charge <code>-1</code>. For multiply charged ions, check the SMF row because the SML and SME adduct fields can be <code>null</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>IONMODE</code></td>
+<td>MTD <code>ms_run[n]-scan_polarity[1]</code></td>
+<td>mzTab-M records positive or negative polarity for each run.</td>
+</tr>
+<tr class="even">
+<td><code>RETENTIONTIME</code></td>
+<td>SMF <code>retention_time_in_seconds</code></td>
+<td>Multiply the MSP value in minutes by 60. The SMF row also gives the start and end times.</td>
+</tr>
+<tr class="odd">
+<td><code>MOBILITY</code>, <code>CCS</code></td>
+<td>SML and SMF <code>opt_global_Mobility</code>, <code>opt_global_CCS_values</code></td>
+<td>Ion mobility (drift time or inverse reduced mobility, depending on the instrument) and collision cross section.</td>
+</tr>
+<tr class="even">
+<td><code>ONTOLOGY</code></td>
+<td>SML <code>opt_global_Ontology</code></td>
+<td>MSP uses the library entry’s class. mzTab-M uses the class stored on the aligned spot.</td>
+</tr>
+<tr class="odd">
+<td>User text, <code>EVIDENCE</code> and <code>TERMS</code> in <code>COMMENT</code></td>
+<td>SML <code>opt_global_user_comment</code> (when present), <code>opt_global_evidence_source</code>, <code>opt_global_measured_terms</code></td>
+<td>In 5.5.261105 the terms are comma-separated in MSP and separated by vertical bars in mzTab-M.</td>
+</tr>
+<tr class="even">
+<td><code>INCHIKEY</code>, <code>RETENTIONINDEX</code> and the <code>ISOTOPE</code> tag in <code>COMMENT</code></td>
+<td>MSP only in this export</td>
+<td>Read the InChIKey, retention index and isotope label from MSP when present. The mzTab-M <code>inchi</code> and <code>isotopomer</code> fields contain <code>null</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>Num Peaks</code> and the following peak list</td>
+<td>MSP only</td>
+<td>Fragment intensities belong to one spectrum. mzTab-M <code>abundance_assay[n]</code> gives the chromatographic peak height in sample <em>n</em>.</td>
+</tr>
+<tr class="even">
+<td><code>AUTHORS</code>, <code>LICENSE</code>, <code>COLLISIONENERGY</code>, <code>INSTRUMENTTYPE</code>, <code>INSTRUMENT</code>, <code>PARAMETERCOMMENT</code></td>
+<td>Project comments (<code>COM</code>) in <code>imms</code> output</td>
+<td>In 5.5.261105 these comments repeat the author value. Read the MSP headers for the individual settings.</td>
+</tr>
+</tbody>
+</table>
+<p>In the aligned MSP <code>COMMENT</code>, <code>EVIDENCE</code> describes the source of the representative annotation. The SML row records it in <code>opt_global_evidence_source</code>. For example, <code>EVIDENCE=UnmatchedSpectrum</code> means the spectral comparison supported no identification, so MS-DIAL writes no SME row for that LC-MS feature. <code>EVIDENCE=null</code> means the source was unrecorded. The MSP <code>PEAKID</code> still matches the feature’s <code>SMF_ID</code> and <code>SML_ID</code>. A qualifying match from an older project can also have SME rows when its evidence source is unrecorded. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L287-L346">SME export criteria for 5.5.261105</a></p>
+<p>To inspect an annotation, start with the SML <code>database_identifier</code> and <code>reliability</code>. To check for SME rows, read <code>SME_ID_REFS</code> in the matching SMF row. It lists the exported <code>SME_ID</code> values, or <code>null</code> if the feature has no SME rows. Version 5.5.261105 assigns evidence IDs independently of the alignment ID. Candidates for the same feature share an <code>evidence_input_id</code>. Each has its own <code>rank</code> and <code>id_confidence_measure[n]</code> scores, with the representative candidate at rank 1. The SME <code>spectra_ref</code> points to scans in the original <code>ms_run[n]</code>.</p>
+<p>In ion-mobility data, a drift row can reuse its parent’s <code>SML_ID</code> or <code>SMF_ID</code>, so check for repeated IDs before joining those rows. See the <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs">mzTab-M exporter</a> and the <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/NistRecordBuilder.cs">MSP record writer</a>.</p>
+<p>For a spectrum from an individual raw data file, <code>PEAKID</code> identifies a peak within that file. In an <code>lcms</code> run with 5.5.261105, find the alignment ID in the <code>alignment_master_id</code> column of <code>AlignResult-&lt;timestamp&gt;.mdpeakid.tsv</code>. The value in the sample’s column is the <code>PEAKID</code> to look up in that sample’s <code>.mdmsp</code>. A value of <code>-1</code> means there is no corresponding detected peak. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/AlignmentPeakIdMatrixExporter.cs">Peak ID matrix exporter</a></p>
+</section>
 <section id="validating-the-mztab-m-file" class="level3">
 <h3 class="anchored" data-anchor-id="validating-the-mztab-m-file">Validating the mzTab-M file</h3>
 <p>The <a href="https://github.com/lifs-tools/jmzTab-m">jmzTab-M</a> command-line validator checks the structure of the file, and with <code>-s</code>, the controlled vocabulary terms in it:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> jmztabm-cli-<span class="op">&lt;</span>version<span class="op">&gt;</span>.jar <span class="at">-c</span> AlignResult-<span class="op">&lt;</span>timestamp<span class="op">&gt;</span>.mzTab <span class="at">-level</span> Info</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> jmztabm-cli-<span class="op">&lt;</span>version<span class="op">&gt;</span>.jar <span class="at">-c</span> AlignResult-<span class="op">&lt;</span>timestamp<span class="op">&gt;</span>.mzTab <span class="at">-level</span> Info <span class="at">-s</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> jmztabm-cli-<span class="op">&lt;</span>version<span class="op">&gt;</span>.jar <span class="at">-c</span> AlignResult-<span class="op">&lt;</span>timestamp<span class="op">&gt;</span>.mzTab <span class="at">-level</span> Info</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> jmztabm-cli-<span class="op">&lt;</span>version<span class="op">&gt;</span>.jar <span class="at">-c</span> AlignResult-<span class="op">&lt;</span>timestamp<span class="op">&gt;</span>.mzTab <span class="at">-level</span> Info <span class="at">-s</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>-level</code> is <code>Error</code>, <code>Warn</code> or <code>Info</code>. <code>Info</code> reports the most. The same validator is available on the web at <a href="https://apps.lifs-tools.org/mztabvalidator">https://apps.lifs-tools.org/mztabvalidator</a>.</p>
 <p>This concludes the explanation of the Console app. If there is anything missing from the explanation, please add an issue to <a href="https://github.com/systemsomicslab/msdial5tutorial/issues">https://github.com/systemsomicslab/msdial5tutorial/issues</a>.</p>
 
