@@ -174,10 +174,11 @@ With a folder or a single raw file as input, the method setting applies to
 every file and defaults to `DDA`. [Project setup for CSV and raw inputs](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/CommonProcess.cs#L73-L85)
 
 A DIA file processed as `DDA` gets an MS/MS spectrum only for peaks whose *m/z* lies within
-`MS2 tolerance for centroid` of a scan's recorded precursor *m/z*. For
+`MS2 tolerance for centroid` of a scan's recorded precursor *m/z*; above
+*m/z* 500 that tolerance grows in proportion to the *m/z*. For
 `AIF`, MS-DIAL deconvolutes the spectra of each collision energy separately,
 and stops if no MS2 scan of the file records a collision energy above 0.
-[AIF deconvolution](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialLcMsApi/Process/SpectrumDeconvolutionProcess.cs#L26-L44)
+[Precursor tolerance](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs#L509-L514) · [AIF deconvolution](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialLcMsApi/Process/SpectrumDeconvolutionProcess.cs#L26-L44)
 
 ### Columns and defaults
 
@@ -187,7 +188,7 @@ below. Row numbers count only data rows, starting at 1.
 | Column | What to enter | Default in 5.5.261105 |
 |---|---|---|
 | `file_path` | Path to an existing raw file or vendor data directory (such as `.d` or `.raw`). Use an absolute path or one relative to the working directory. | Required for every row. In 5.5.261105, a missing column or an empty cell stops the run with an error that does not name the row. |
-| `file_name` | Analysis name, different for every row. MS-DIAL uses it to name the intermediate files beside the raw data and the per-file `.mdpeak` and `.mdmsp` files, to head the sample columns of `.mdalign` and `.mdpeakid.tsv`, and as the mzTab-M `assay[n]`. Two rows with the same name make the run fail, at the latest when it exports the alignment. | Raw filename without its extension. |
+| `file_name` | Analysis name, different for every row. MS-DIAL uses it to name the intermediate files beside the raw data and the per-file `.mdpeak` and `.mdmsp` files, to head the sample columns of `.mdalign` and `.mdpeakid.tsv`, and as the mzTab-M `assay[n]`. Do not repeat a name. Unless the method file says `Together with alignment: False`, a repeated name makes the run fail, at the latest when it exports the alignment. Without alignment nothing checks it, and one row's per-file outputs overwrite the other's, as do the intermediate files when both raw files are in the same folder. | Raw filename without its extension. |
 | `file_type` | Sample role, ignoring case. Use `Sample` (0), `Standard` (1), `QC` (2), or `Blank` (3). Blank filtering compares `Sample` files with `Blank` files only, so mark pooled QC files `QC`. | `Sample`, also used for an empty cell or unrecognized name. |
 | `class_id` | Group label, such as `feces` or `plasma` in the demo. See [Classes and several factors](#multifactor). | `0` for the first file, `1` for the second, and so on, stored as text, so each file is a group of its own. |
 | `acquisition_type` | Acquisition for this file, as described above. | `DDA`. |
@@ -203,7 +204,7 @@ default. In 5.5.261105, an order written as `3.0` triggers the default.
 Write `3` for the third batch or injection. Zero and negative integers are
 kept as entered.[^csv-order] [CSV field defaults](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L184-L244) · [Names in the quantification tables](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IQuantValueAccessor.cs#L43-L58) · [Assay metadata in mzTab-M](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L1650-L1666) · [Dilution factor in `normalize`](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/NormalizationProcess.cs#L285-L299)
 
-[^csv-order]: Development revision `810a130b` also accepts `3.0` as `3`, requires `analytical_order` to be at least 1, and warns when it replaces an invalid order value. It stops with the line number when `file_path` is missing or empty, names the intermediate files with a `yyyyMMddHHmm` timestamp, and reads `factor` with `.` as the decimal separator whatever the locale. [Order parsing in that revision](https://github.com/systemsomicslab/MsdialWorkbench/blob/810a130ba46dcf2e2928fb6dca2f5325ed380675/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L247-L274)
+[^csv-order]: Development revision `810a130b` also accepts `3.0` as `3`, requires `analytical_order` to be at least 1, and warns when it replaces an invalid order value. It stops with the line number when `file_path` is missing or empty, and names the intermediate files with a `yyyyMMddHHmm` timestamp. [Order parsing in that revision](https://github.com/systemsomicslab/MsdialWorkbench/blob/810a130ba46dcf2e2928fb6dca2f5325ed380675/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L247-L274)
 
 MS-DIAL includes every data row. The demo's ninth column, `Included`, is an
 extra column that the reader ignores, so even `FALSE` includes the sample.
@@ -237,10 +238,14 @@ are the mean and standard deviation of the peak heights of all files in that
 class, whatever their `file_type`. The method key
 `N percent detected in one group` keeps a feature only when, in at least one
 class, that percentage of the files detected it; its default, `0`, keeps
-every feature. Apart from that filter, peak picking, alignment, gap filling,
-blank filtering and annotation do not use the class. MS-DIAL ignores columns
-it does not know, so a second factor cannot have a column of its own.
-[Study variables in mzTab-M](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L888-L900) · [Group means](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IQuantValueAccessor.cs#L60-L77) · [Detection filter](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs#L57-L75)
+every feature. Apart from that filter, peak picking, alignment matching, gap
+filling, blank filtering and annotation do not use the class. After
+alignment, MS-DIAL also computes fold changes and, where classes have
+replicates, a one-way ANOVA between the classes of `Sample` files, and
+stores them with the aligned features; no text export writes them. MS-DIAL
+ignores columns it does not know, so a second factor cannot have a column
+of its own.
+[Study variables in mzTab-M](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L888-L900) · [Group means](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IQuantValueAccessor.cs#L60-L77) · [Detection filter](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs#L57-L75) · [Fold change and ANOVA](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/Alignment/AlignmentRefiner.cs#L89-L97)
 
 For a design with several factors, such as treatment and time, join the
 levels with an underscore, for example `Ctrl_T0` or `Treat_T24`. Use the
@@ -279,7 +284,10 @@ The rows follow the order in which the groups should be reported, and
 `analytical_order` gives the injection order. The first row is also the
 alignment reference file unless the method file sets
 `Alignment reference file ID`, which is why a QC sample comes first here.
-Add the other replicates the same way.
+When automatic alignment RT correction runs, the reference file it uses,
+set with `Automatic RT correction reference file ID` or chosen by MS-DIAL,
+becomes the alignment reference instead. Add the other replicates the same
+way. [Reference file with automatic RT correction](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsProcess.cs#L577-L590)
 
 ## Commands and options
 
@@ -414,7 +422,8 @@ They are reported this way, and they do not change the run.
 
 One combination stops the run instead.
 `Sample max / blank average: X` is shorthand for `Blank filtering: SampleMaxOverBlankAve` with `Fold change for blank filtering: X`, and `Sample average / blank average: X` for `SampleAveOverBlankAve` with the same fold change.
-Version 5.5.261105 refuses a method file that sets both shorthand keys, even to the same value, as earlier text exports did, and one in which a shorthand key disagrees with `Blank filtering` or `Fold change for blank filtering`.
+Version 5.5.261105 refuses a method file that sets both shorthand keys, even to the same value, and one in which a shorthand key disagrees with `Blank filtering` or `Fold change for blank filtering`.
+Parameter files exported as text by earlier versions set both shorthand keys.
 Keep one shorthand key, or use `Blank filtering` and `Fold change for blank filtering` alone. [Blank filtering check](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/ConfigParser.cs#L1525-L1559)
 
 ## Outputs
@@ -564,7 +573,7 @@ only when that match was accepted. The SME section is written only when at
 least one feature has an MS/MS spectrum, and it can hold the header
 alone.[^sme-other-cases] [SME export criteria for 5.5.261105](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L287-L440)
 
-[^sme-other-cases]: Exports from the MS-DIAL 5 GUI meet two more cases. A project saved by an earlier version, before evidence sources were recorded, can export an annotated feature with `EVIDENCE=null`; such a feature has SME rows unless its name marks a suggestion without MS/MS (`no MS2` or `w/o MS2`). A manually edited annotation has no SME rows, and in a project normalized by internal standards, neither has a feature without an assigned standard.
+[^sme-other-cases]: Exports from the MS-DIAL 5 GUI meet further cases. A project saved by an earlier version, before evidence sources were recorded, can export an annotated feature with `EVIDENCE=null`; such a feature has SME rows unless its name marks a suggestion without MS/MS (`no MS2` or `w/o MS2`). A feature has no SME rows when its annotation was edited by hand, when post-curation in the GUI flagged it as a blank feature, or, in a project normalized by internal standards, when it has no assigned standard.
 
 To inspect an annotation, start with the SML `database_identifier`,
 `reliability` and `opt_global_evidence_source`. To check for SME rows, read
@@ -577,19 +586,29 @@ feature's alignment ID in `evidence_input_id`. Each row has its own `rank`
 and `id_confidence_measure[n]` scores, and rank 1 is the representative
 annotation.
 
-The SME `spectra_ref` lists the samples whose own best annotation is the
-same library entry as that candidate, as
-`ms_run[n]:ms1scanID=<i> ms2scanID=<j>`, separated by `| `. The numbers are
-MS-DIAL's spectrum numbers in that raw data file, as `ms_run[n]-id_format`
-says, and need not match the scan numbers of an mzML file. A candidate that
-no sample chose has `null`. `spectra_ref` does not point to the spectrum in
-the `.mdmsp` file. [spectra_ref writer](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L744-L769)
+The SME `spectra_ref` lists the samples in which the feature's peak was
+detected with an MS/MS spectrum and whose own best annotation has the same
+library record number (`LibraryID`) as that candidate, as
+`ms_run[n]:ms1scanID=<i> ms2scanID=<j>`, separated by `| `. Version
+5.5.261105 compares only that number, not the library it comes from, so in
+a run that searches several libraries, such as an MSP, an LBM2 and a text
+library, a sample whose best annotation is the record with the same number
+in another library is listed as well. The numbers in `ms1scanID` and
+`ms2scanID` are MS-DIAL's spectrum numbers in that raw data file, as
+`ms_run[n]-id_format` says, and need not match the scan numbers of an mzML
+file. When no sample qualifies, `spectra_ref` is `null`, as it usually is
+for candidates below rank 1. `spectra_ref` does not point to the spectrum
+in the `.mdmsp` file. [spectra_ref writer](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L744-L769)
 
 In `lcimms` output, each drift-time row in the SML and SMF sections repeats
 its parent spot's `SML_ID` and `SMF_ID`, while its SME rows give the drift
-spot's own alignment ID in `evidence_input_id`. The aligned `.mdmsp` file
-holds records for the parent spots only. Check for repeated IDs before
-joining those rows. See the [mzTab-M exporter](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L120-L162) and the [aligned MSP export](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IAlignmentSpectraExporter.cs#L13-L18).
+spot's own alignment ID in `evidence_input_id`. The SME rule above is
+applied to the parent spot only. When the parent meets it, each drift-time
+row with an MS/MS spectrum gets SME rows for its own candidates, whatever
+its own `EVIDENCE`; when the parent does not, its drift-time rows get none,
+even if they match a reference spectrum. The aligned `.mdmsp` file holds
+records for the parent spots only. Check for repeated IDs before joining
+those rows. See the [mzTab-M exporter](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L120-L162), its [SME assignment](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L396-L410) and the [aligned MSP export](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IAlignmentSpectraExporter.cs#L13-L18).
 
 For a spectrum from an individual raw data file, `PEAKID` identifies a
 peak within that file. In an `lcms` run with 5.5.261105, find the
