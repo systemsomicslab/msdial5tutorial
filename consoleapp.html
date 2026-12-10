@@ -209,6 +209,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#choosing-an-acquisition-type" id="toc-choosing-an-acquisition-type" class="nav-link" data-scroll-target="#choosing-an-acquisition-type">Choosing an acquisition type</a></li>
   <li><a href="#columns-and-defaults" id="toc-columns-and-defaults" class="nav-link" data-scroll-target="#columns-and-defaults">Columns and defaults</a></li>
   <li><a href="#csv-formatting" id="toc-csv-formatting" class="nav-link" data-scroll-target="#csv-formatting">CSV formatting</a></li>
+  <li><a href="#multifactor" id="toc-multifactor" class="nav-link" data-scroll-target="#multifactor">Classes and several factors</a></li>
   </ul></li>
   <li><a href="#commands-and-options" id="toc-commands-and-options" class="nav-link" data-scroll-target="#commands-and-options">Commands and options</a></li>
   <li><a href="#getting-a-method-file" id="toc-getting-a-method-file" class="nav-link" data-scroll-target="#getting-a-method-file">Getting a method file</a>
@@ -279,7 +280,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Run the <code>MSDIALCUI</code> command:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x ./MSDIALCUI <span class="kw">&amp;&amp;</span> <span class="ex">./MSDIALCUI</span> lcms <span class="at">-i</span> zenodo18336159/consoleapp_demo_csvimportfiles.csv <span class="at">-o</span> zenodo18336159/output/ <span class="at">-m</span> zenodo18336159/zenodo18336159_method.txt <span class="at">-p</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
-<p>The <code>-i</code> option accepts a folder of raw data files, a single raw data file, or a CSV listing the files and their metadata. The demo CSV lists one blank and six samples, all acquired with <code>DDA</code>.</p>
+<p>The <code>-i</code> option accepts a folder of raw data files, a single raw data file, or a CSV file with the <code>.csv</code> extension that lists the files and their metadata. The demo CSV lists one blank and six samples, all acquired with <code>DDA</code>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 30%">
@@ -393,24 +394,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 20230406_feces_1_NEG.mdmsp   20230406_feces_3_NEG.mdmsp   20230407_plasma_2_NEG.mdmsp   AlignResult-20261221921.mdalign
 20230406_feces_1_NEG.mdpeak  20230406_feces_3_NEG.mdpeak  20230407_plasma_2_NEG.mdpeak  AlignResult-20261221921.mdmsp</code></pre>
 <p>The -m option specifies the path to a configuration file called the method file.</p>
-<p>The important parts of the method file are the first few lines below.</p>
+<p>The important lines at the start of the demo method file are shown below.</p>
 <pre><code>MS1 data type: Centroid
 MS2 data type: Centroid
 Ion mode: Negative
 Target omics: Lipidomics
-Ionization: ESI
 Machine category: LCMS
-Instrument type:
-Instrument:
-Authors:
-License:
-Comment:
 Msp file path: ./zenodo18336159/MSMS-Public_all-neg-VS19.msp
 Lbm file path: ./zenodo18336159/Msp20241113163720_NCDK-TUAT-FastLC_converted_dev.lbm2
 Text DB file path: ./zenodo18336159/20200121_MsdialTxtDB_Neg_EquiSPLASH_rapid.txt
 Isotope text DB file path:
 Compounds library file path for target detection:
 Compounds library file path for RT correction:</code></pre>
+<p>The first lines of the demo method file also hold <code>Ionization</code>, <code>Instrument type</code>, <code>Instrument</code>, <code>Authors</code>, <code>License</code> and <code>Comment</code>. These are not method file keys, so the Console app does not use them. Left blank, they are listed as blank in the key report; given a value, they are reported as having no effect (see <a href="#keys-that-have-no-effect">Keys that have no effect</a>).</p>
 <p>Below we will explain some of the most important lines.</p>
 <pre><code>Ion mode: Negative</code></pre>
 <p>Please set the ion mode to either Positive or Negative. If the mode is different from the actual mode of the raw data, the process will not complete.</p>
@@ -421,10 +417,11 @@ Text DB file path: ./zenodo18336159/20200121_MsdialTxtDB_Neg_EquiSPLASH_rapid.tx
 </section>
 <section id="input-csv-format" class="level2">
 <h2 class="anchored" data-anchor-id="input-csv-format">Input CSV format</h2>
-<p>Give <code>-i</code> a <code>.csv</code> file with a header and one row per measurement. Only <code>file_path</code> is required. MS-DIAL matches columns by name, so you can reorder them, omit optional columns, and add columns of your own. This example lists a pooled quality control (QC) sample acquired with SWATH and a plasma sample acquired with DDA. Both paths are relative to the directory where you run <code>MSDIALCUI</code>.</p>
+<p>Give <code>-i</code> a <code>.csv</code> file with a header and one row per measurement. Only <code>file_path</code> is required. MS-DIAL matches columns by name, so you can reorder them, omit optional columns, and add columns of your own, as long as their names differ from the eight described below. This example lists a pooled quality control (QC) sample acquired with DDA and a plasma sample acquired with SWATH; each row has its own <code>acquisition_type</code>. Both paths are relative to the directory where you run <code>MSDIALCUI</code>.</p>
 <pre class="csv"><code>file_path,acquisition_type,file_type,class_id
-raw/qc_01.mzML,SWATH,QC,pool
-raw/plasma_01.mzML,DDA,Sample,plasma</code></pre>
+raw/qc_01.mzML,DDA,QC,pool
+raw/plasma_01.mzML,SWATH,Sample,plasma</code></pre>
+<p>When <code>-i</code> is a folder, MS-DIAL searches it at its top level only, and treats each raw data file or vendor data directory in it as a <code>Sample</code> in a group of its own. A directory given to <code>-i</code> is always searched as a folder, so to process a single vendor data directory such as a <code>.d</code> folder, list it in a CSV. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L37-L55">Reading the -i input</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L254-L298">Folder input</a></p>
 <section id="choosing-an-acquisition-type" class="level3">
 <h3 class="anchored" data-anchor-id="choosing-an-acquisition-type">Choosing an acquisition type</h3>
 <p>For LC-MS data, set <code>acquisition_type</code> to match how each file was measured. For data-independent acquisition (DIA), choose <code>SWATH</code> or <code>AIF</code> according to the isolation scheme. Entering <code>DIA</code> silently selects <code>DDA</code>.</p>
@@ -466,16 +463,12 @@ raw/plasma_01.mzML,DDA,Sample,plasma</code></pre>
 </table>
 <p>Names ignore case and surrounding whitespace, so <code>swath</code> works. A missing column, an empty cell, or an unrecognized name such as <code>SWATH-MS</code> or <code>"SWATH"</code> (including the quotes) defaults to <code>DDA</code> without a warning. The reader accepts integer codes, including undefined values such as <code>99</code>. Both <code>None</code> and undefined codes raise <code>NotSupportedException</code> if MS-DIAL uses them to match an MS/MS precursor. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/Common/CommonStandard/Enum/CommonEnums.cs#L34-L36">Acquisition type definitions</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs#L976-L988">Precursor matching</a></p>
 <p>With CSV input, MS-DIAL uses each row’s acquisition type. Even if the method file specifies <code>Acquisition type: AIF</code>, a blank CSV cell still selects <code>DDA</code>. With a folder or a single raw file as input, the method setting applies to every file and defaults to <code>DDA</code>. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/CommonProcess.cs#L73-L85">Project setup for CSV and raw inputs</a></p>
+<p>A DIA file processed as <code>DDA</code> gets an MS/MS spectrum only for peaks whose <em>m/z</em> lies within <code>MS2 tolerance for centroid</code> of a scan’s recorded precursor <em>m/z</em>; above <em>m/z</em> 500 that tolerance grows in proportion to the <em>m/z</em>. For <code>AIF</code>, MS-DIAL deconvolutes the spectra of each collision energy separately, and stops if no MS2 scan of the file records a collision energy above 0. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs#L509-L514">Precursor tolerance</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialLcMsApi/Process/SpectrumDeconvolutionProcess.cs#L26-L44">AIF deconvolution</a></p>
 </section>
 <section id="columns-and-defaults" class="level3">
 <h3 class="anchored" data-anchor-id="columns-and-defaults">Columns and defaults</h3>
 <p>A missing column or a row that ends before that column uses the default below. Row numbers count only data rows, starting at 1.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Column</th>
@@ -487,22 +480,22 @@ raw/plasma_01.mzML,DDA,Sample,plasma</code></pre>
 <tr class="odd">
 <td><code>file_path</code></td>
 <td>Path to an existing raw file or vendor data directory (such as <code>.d</code> or <code>.raw</code>). Use an absolute path or one relative to the working directory.</td>
-<td>Required for every row.</td>
+<td>Required for every row. In 5.5.261105, a missing column or an empty cell stops the run with an error that does not name the row.</td>
 </tr>
 <tr class="even">
 <td><code>file_name</code></td>
-<td>Analysis name. LC-MS uses it for the per-file <code>.mdpeak</code> and <code>.mdmsp</code> filenames.</td>
+<td>Analysis name, different for every row. MS-DIAL uses it to name the intermediate files beside the raw data and the per-file <code>.mdpeak</code> and <code>.mdmsp</code> files, to head the sample columns of <code>.mdalign</code> and <code>.mdpeakid.tsv</code>, and as the mzTab-M <code>assay[n]</code>. Do not repeat a name. Unless the method file says <code>Together with alignment: False</code>, a repeated name makes the run fail, at the latest when it exports the alignment. Without alignment nothing checks it, and one row’s per-file outputs overwrite the other’s, as do the intermediate files when both raw files are in the same folder.</td>
 <td>Raw filename without its extension.</td>
 </tr>
 <tr class="odd">
 <td><code>file_type</code></td>
-<td>Sample role, ignoring case. Use <code>Sample</code> (0), <code>Standard</code> (1), <code>QC</code> (2), or <code>Blank</code> (3).</td>
+<td>Sample role, ignoring case. Use <code>Sample</code> (0), <code>Standard</code> (1), <code>QC</code> (2), or <code>Blank</code> (3). Blank filtering compares <code>Sample</code> files with <code>Blank</code> files only, so mark pooled QC files <code>QC</code>.</td>
 <td><code>Sample</code>, also used for an empty cell or unrecognized name.</td>
 </tr>
 <tr class="even">
 <td><code>class_id</code></td>
-<td>Group label, such as <code>feces</code> or <code>plasma</code> in the demo.</td>
-<td><code>0</code> for the first file, <code>1</code> for the second, and so on, stored as text.</td>
+<td>Group label, such as <code>feces</code> or <code>plasma</code> in the demo. See <a href="#multifactor">Classes and several factors</a>.</td>
+<td><code>0</code> for the first file, <code>1</code> for the second, and so on, stored as text, so each file is a group of its own.</td>
 </tr>
 <tr class="odd">
 <td><code>acquisition_type</code></td>
@@ -511,31 +504,48 @@ raw/plasma_01.mzML,DDA,Sample,plasma</code></pre>
 </tr>
 <tr class="even">
 <td><code>batch_order</code></td>
-<td>Batch number (integer).</td>
+<td>Batch number (integer). mzTab-M records it as <code>assay[n]-custom[1]</code>.</td>
 <td><code>1</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>analytical_order</code></td>
-<td>Injection order (integer).</td>
+<td>Injection order (integer). mzTab-M records it as <code>assay[n]-custom[2]</code>.</td>
 <td>Data row number.</td>
 </tr>
 <tr class="even">
 <td><code>factor</code></td>
-<td>Sample dilution factor. Fractional values use the numeric locale of the running app.</td>
+<td>Dilution factor of the sample, not an experimental factor. The <code>lcms</code> command keeps it in the project written with <code>-p</code> but does not apply it. <code>MSDIALCUI normalize --apply-dilution-factor</code> multiplies the normalized values by it. Fractional values use the numeric locale of the running app.</td>
 <td><code>1.0</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>An explicitly empty <code>file_name</code> or <code>class_id</code> stays empty. A blank or unreadable batch, injection order, or dilution factor uses its default. In 5.5.261105, an order written as <code>3.0</code> triggers the default. Write <code>3</code> for the third batch or injection. Zero and negative integers are kept as entered.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L184-L244">CSV field defaults</a></p>
+<p>An explicitly empty <code>file_name</code> or <code>class_id</code> stays empty, so avoid empty cells there: an empty <code>file_name</code> names the intermediate files <code>_&lt;timestamp&gt;</code>, and an empty <code>class_id</code> makes a group without a name. A blank or unreadable batch, injection order, or dilution factor uses its default. In 5.5.261105, an order written as <code>3.0</code> triggers the default. Write <code>3</code> for the third batch or injection. Zero and negative integers are kept as entered.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L184-L244">CSV field defaults</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IQuantValueAccessor.cs#L43-L58">Names in the quantification tables</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L1650-L1666">Assay metadata in mzTab-M</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/NormalizationProcess.cs#L285-L299">Dilution factor in <code>normalize</code></a></p>
 <p>MS-DIAL includes every data row. The demo’s ninth column, <code>Included</code>, is an extra column that the reader ignores, so even <code>FALSE</code> includes the sample. To exclude a measurement, remove its row or put <code>#</code> at the very start of the line.</p>
 </section>
 <section id="csv-formatting" class="level3">
 <h3 class="anchored" data-anchor-id="csv-formatting">CSV formatting</h3>
 <ul>
 <li>The first line that does not start with <code>#</code> is the header. Header names ignore case and surrounding whitespace. Each internal space becomes an underscore, so <code>Acquisition Type</code> matches <code>acquisition_type</code>. If a header is repeated, the first occurrence wins.</li>
-<li>Separate fields with commas and keep each measurement on one line. The reader treats quotes literally. Enter paths containing spaces without quotes, avoid commas inside values, and leave out blank lines. Leading or trailing spaces in paths and sample names are part of the value.</li>
+<li>Separate fields with commas and keep each measurement on one line. The reader treats quotes literally. Enter paths containing spaces without quotes, avoid commas inside values, and leave out blank lines. The reader does not trim values, so do not pad cells with spaces. A spreadsheet program set to a decimal-comma region may save the file with <code>;</code> between fields; MS-DIAL splits on commas only.</li>
+<li>Keep the <code>.csv</code> extension. MS-DIAL reads any other file given to <code>-i</code> as raw data.</li>
 <li>For non-ASCII paths or labels, save the CSV as UTF-8 with a byte order mark (BOM), as in the Zenodo demo. Without a BOM the reader uses ASCII. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L113-L175">CSV header and row parser</a></li>
 </ul>
+</section>
+<section id="multifactor" class="level3">
+<h3 class="anchored" data-anchor-id="multifactor">Classes and several factors</h3>
+<p>Each row has one <code>class_id</code>. The mzTab-M file has one <code>study_variable[n]</code> for each class, in the order the classes first appear in the CSV. <code>abundance_study_variable[n]</code> and <code>abundance_variation_study_variable[n]</code> are the mean and standard deviation of the peak heights of all files in that class, whatever their <code>file_type</code>. The method key <code>N percent detected in one group</code> keeps a feature only when, in at least one class, that percentage of the files detected it; its default, <code>0</code>, keeps every feature. Apart from that filter, peak picking, alignment matching, gap filling, blank filtering and annotation do not use the class. After alignment, MS-DIAL also computes fold changes and, where classes have replicates, a one-way ANOVA between the classes of <code>Sample</code> files, and stores them with the aligned features; no text export writes them. MS-DIAL ignores columns it does not know, so a second factor cannot have a column of its own. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L888-L900">Study variables in mzTab-M</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IQuantValueAccessor.cs#L60-L77">Group means</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs#L57-L75">Detection filter</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/Alignment/AlignmentRefiner.cs#L89-L97">Fold change and ANOVA</a></p>
+<p>For a design with several factors, such as treatment and time, join the levels with an underscore, for example <code>Ctrl_T0</code> or <code>Treat_T24</code>. Use the underscore only between factors (<code>T24</code>, not <code>T_24</code>), keep the factors in the same order in every label, and avoid commas, quotes and <code>|</code>. When you tick <em>Enable multi class export</em> in the alignment export of the MS-DIAL 5 GUI, it can split such labels at <code>_</code> into the rows <code>Parameter1</code>, <code>Parameter2</code>, and so on, filling missing parts with <code>NA</code>. Give blanks and QC samples classes of their own, such as <code>Blank</code> and <code>QC</code>, so they do not enter a group’s mean. With <code>N percent detected in one group</code>, finer classes make the filter more permissive, and <code>Blank</code> and <code>QC</code> count as classes too. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MulticlassFileMetaAccessor.cs#L55-L66">Multi-class split</a></p>
+<p>Keep the full design (subject, treatment, time as a number, and so on) in a sample table keyed by <code>file_name</code>, which is the value of <code>assay[n]</code> in the mzTab-M file. You can keep those columns in the input CSV too, because MS-DIAL ignores them, as long as no header matches one of the eight column names after the header rules above. A column named <code>factor</code>, for example, is read as the dilution factor. mzTab-M can also describe the factors of a study variable in <code>study_variable[n]-factors</code>. MS-DIAL does not write that line, so add it downstream if a tool needs it.</p>
+<pre class="csv"><code>file_path,file_name,file_type,class_id,acquisition_type,batch_order,analytical_order,treatment,time_h
+raw/qc_01.mzML,qc_01,QC,QC,DDA,1,2,NA,NA
+raw/blank_01.mzML,blank_01,Blank,Blank,DDA,1,1,NA,NA
+raw/ctrl_t0_1.mzML,ctrl_t0_1,Sample,Ctrl_T0,DDA,1,5,Ctrl,0
+raw/treat_t0_1.mzML,treat_t0_1,Sample,Treat_T0,DDA,1,3,Treat,0
+raw/ctrl_t6_1.mzML,ctrl_t6_1,Sample,Ctrl_T6,DDA,1,8,Ctrl,6
+raw/treat_t6_1.mzML,treat_t6_1,Sample,Treat_T6,DDA,1,4,Treat,6
+raw/ctrl_t24_1.mzML,ctrl_t24_1,Sample,Ctrl_T24,DDA,1,7,Ctrl,24
+raw/treat_t24_1.mzML,treat_t24_1,Sample,Treat_T24,DDA,1,6,Treat,24</code></pre>
+<p>The rows follow the order in which the groups should be reported, and <code>analytical_order</code> gives the injection order. The first row is also the alignment reference file unless the method file sets <code>Alignment reference file ID</code>, which is why a QC sample comes first here. When automatic alignment RT correction runs, the reference file it uses, set with <code>Automatic RT correction reference file ID</code> or chosen by MS-DIAL, becomes the alignment reference instead. Add the other replicates the same way. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsProcess.cs#L577-L590">Reference file with automatic RT correction</a></p>
 </section>
 </section>
 <section id="commands-and-options" class="level2">
@@ -590,7 +600,7 @@ Options:
 <section id="getting-a-method-file" class="level2">
 <h2 class="anchored" data-anchor-id="getting-a-method-file">Getting a method file</h2>
 <p>The <code>template</code> command writes a method file holding the built-in defaults of a processing mode. It was added in version 5.5.261018.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./MSDIALCUI</span> template lcms <span class="at">--ionmode</span> Negative <span class="at">-o</span> my_method.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./MSDIALCUI</span> template lcms <span class="at">--ionmode</span> Negative <span class="at">-o</span> my_method.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The mode is one of <code>gcms</code>, <code>lcms</code>, <code>dims</code>, <code>imms</code> and <code>lcimms</code>. <code>--ionmode</code> is <code>Positive</code> (the default) or <code>Negative</code>, and sets the searched adduct to <code>[M+H]+</code> or <code>[M-H]-</code>. Without <code>-o</code> the template is printed to the standard output. An existing file is replaced only with <code>-f</code>.</p>
 <pre><code>$ ./MSDIALCUI template --help
 Description:
@@ -607,6 +617,7 @@ Options:
   -f, --force                         Replace the output file if it already exists
   --ionmode &lt;Both|Negative|Positive&gt;  Positive or Negative. The searched adduct follows it ([M+H]+ or [M-H]-) [default: Positive]
   -?, -h, --help                      Show help and usage information</code></pre>
+<p>The help lists <code>Both</code>, but <code>template</code> refuses it with <code>--ionmode must be Positive or Negative.</code> <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/MainProcess.cs#L475-L490">Template command</a></p>
 <p>The template explains its own rules in its first lines:</p>
 <ul>
 <li>one <code>Key: value</code> per line;</li>
@@ -617,14 +628,15 @@ Options:
 <li>relative file paths are read from the folder of the method file.</li>
 </ul>
 <p>Every value in it is the built-in default, apart from the ion mode you asked for and its adduct. Change the values you need, such as the library paths and the peak detection settings.</p>
-<p>The template lists the settings worth choosing in each mode, not every key the Console app accepts. The complete list of keys is in the source code, as the <code>case</code> labels of <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/ConfigParser.cs">ConfigParser.cs</a>.</p>
+<p>The template lists the settings worth choosing in each mode, not every key the Console app accepts. In 5.5.261105 the complete list of keys is in the source code, as the lower-case <code>case</code> labels of <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/ConfigParser.cs">ConfigParser.cs</a>. A few of those labels, such as <code>acquired</code> and <code>predicted</code>, are values of the <code>library_kind</code> column of an MSP annotator settings table, not keys. To see how your own file was read, check its key record, described below.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <section id="keys-that-have-no-effect" class="level3">
 <h3 class="anchored" data-anchor-id="keys-that-have-no-effect">Keys that have no effect</h3>
 <p>When a run starts, the Console app reports every key it did not use, for example:</p>
 <pre><code>Method file 'my_method.txt': the parameter 'Export as mztabM format' was not recognised and had NO EFFECT. The built-in default was used instead.</code></pre>
 <p>It also reports values it cannot read, keys left blank, and keys written on more than one line. When more than five keys had no effect, it prints their number instead of a line for each key.</p>
-<p>The full record is written beside the method file as <code>&lt;method file name&gt;.keys.json</code>, for example <code>my_method.keys.json</code>. It lists the keys that were applied, not recognised, unreadable, blank and repeated.</p>
+<p>The full record is written beside the method file as <code>&lt;method file name&gt;.keys.json</code>, for example <code>my_method.keys.json</code>. It lists the keys that were applied, not recognised, unreadable, blank and repeated, under the names <code>applied</code>, <code>unrecognised</code>, <code>unusable</code>, <code>blank</code> and <code>repeated</code>, together with the method file’s name and SHA-256 checksum and the time it was read.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/ConfigParser.cs#L441-L464">Key record writer</a></p>
 <p>A parameter file exported from the MS-DIAL GUI holds many keys the Console app does not read, such as the export settings. They are reported this way, and they do not change the run.</p>
+<p>One combination stops the run instead. <code>Sample max / blank average: X</code> is shorthand for <code>Blank filtering: SampleMaxOverBlankAve</code> with <code>Fold change for blank filtering: X</code>, and <code>Sample average / blank average: X</code> for <code>SampleAveOverBlankAve</code> with the same fold change. Version 5.5.261105 refuses a method file that sets both shorthand keys, even to the same value, and one in which a shorthand key disagrees with <code>Blank filtering</code> or <code>Fold change for blank filtering</code>. Parameter files exported as text by earlier versions set both shorthand keys. Keep one shorthand key, or use <code>Blank filtering</code> and <code>Fold change for blank filtering</code> alone. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/ConfigParser.cs#L1525-L1559">Blank filtering check</a></p>
 </section>
 </section>
 <section id="outputs" class="level2">
@@ -734,7 +746,7 @@ zenodo18336159_method.keys.json              the key report, beside the method f
 <section id="mztab-m-output" class="level2">
 <h2 class="anchored" data-anchor-id="mztab-m-output">mzTab-M output</h2>
 <p>When the run aligns, every processing command writes the alignment result in <a href="https://github.com/HUPO-PSI/mzTab-M">mzTab-M</a> 2.0.0-M format to <code>AlignResult-&lt;timestamp&gt;.mzTab</code> in the output folder. Alignment is on unless the method file says <code>Together with alignment: False</code>. With alignment off, no mzTab-M file is written.</p>
-<p>Version 5.5.261105 has no setting that switches the mzTab-M export on or off. The key <code>Export as mztabM format</code> appears in parameter files exported from the MS-DIAL GUI, but the Console app does not read it. It is reported as having no effect, and the mzTab-M file is written whether the key says <code>True</code> or <code>False</code>. The demo method file <code>zenodo18336159_method.txt</code> does not contain this key, and its run writes the <code>.mzTab</code> file.</p>
+<p>Version 5.5.261105 has no setting that switches the mzTab-M export on or off.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> The key <code>Export as mztabM format</code> appears in parameter files exported from the MS-DIAL GUI, but the Console app does not read it. It is reported as having no effect, and the mzTab-M file is written whether the key says <code>True</code> or <code>False</code>. The demo method file <code>zenodo18336159_method.txt</code> does not contain this key, and its run writes the <code>.mzTab</code> file.</p>
 <p>The file holds these sections:</p>
 <ul>
 <li><code>MTD</code>, the metadata: the MS-DIAL version, each raw data file as an <code>ms_run</code> and an <code>assay</code>, each <code>class_id</code> as a <code>study_variable</code>, and the libraries searched;</li>
@@ -746,11 +758,12 @@ zenodo18336159_method.keys.json              the key report, beside the method f
 <p>The <code>MTD</code> section records the location of each raw data file (<code>ms_run[n]-location</code>) and each library (<code>database[n]-uri</code>) as a <code>file://</code> path on the computer that ran the Console app. Check these lines before you share the file.</p>
 <section id="matching-aligned-spectra" class="level3">
 <h3 class="anchored" data-anchor-id="matching-aligned-spectra">Matching mzTab-M features to <code>.mdmsp</code> spectra</h3>
-<p>To find the representative MS/MS spectrum for an LC-MS feature, open the <code>AlignResult-&lt;timestamp&gt;.mzTab</code> and <code>AlignResult-&lt;timestamp&gt;.mdmsp</code> files from the same run. Read the <code>SMF_ID</code> in the mzTab-M feature row, then look for that number after <code>PEAKID=</code> in the MSP record’s <code>COMMENT</code>. Both values come from the spot’s master alignment ID. The lines after <code>Num Peaks</code> give the fragment <em>m/z</em> and intensity pairs. A count of zero means the record has no fragment peaks.</p>
+<p>To find the representative MS/MS spectrum for an LC-MS feature, open the <code>AlignResult-&lt;timestamp&gt;.mzTab</code> and <code>AlignResult-&lt;timestamp&gt;.mdmsp</code> files from the same run. Each aligned feature has one <code>SML</code> row, one <code>SMF</code> row and one MSP record. Read the <code>SMF_ID</code> in the mzTab-M feature row, then look for that number after <code>PEAKID=</code> in the MSP record’s <code>COMMENT</code>. Both values are the feature’s alignment ID. The record holds the deconvoluted MS/MS spectrum of the feature’s representative peak, which comes from one sample. The MSP record does not say which sample; the <code>Spectrum reference file name</code> column of <code>AlignResult-&lt;timestamp&gt;.mdalign</code> names it. The lines after <code>Num Peaks</code> give the fragment <em>m/z</em> and intensity, separated by a tab. A count of zero means the record has no fragment peaks. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsProcess.cs#L875-L880">Representative spectra</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/NistRecordBuilder.cs#L158-L163">MSP record writer</a></p>
 <p>For example, the archived Linux demo contains a feature annotated as <code>FA 5:0</code>. From the directory where you unzipped the demo, these commands print its feature row and its spectrum. <a href="https://doi.org/10.5281/zenodo.18336159">Zenodo demo files</a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="va">result</span><span class="op">=</span>zenodo18336159/output/AlignResult-20261221921</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span> <span class="st">'\t'</span> <span class="st">'$1 == "SMF" &amp;&amp; $2 == 41'</span> <span class="st">"</span><span class="va">$result</span><span class="st">.mzTab"</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-v</span> RS=<span class="st">''</span> <span class="st">'index($0, "|PEAKID=41|")'</span> <span class="st">"</span><span class="va">$result</span><span class="st">.mdmsp"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="va">result</span><span class="op">=</span>zenodo18336159/output/AlignResult-20261221921</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span> <span class="st">'\t'</span> <span class="st">'$1 == "SMF" &amp;&amp; $2 == 41'</span> <span class="st">"</span><span class="va">$result</span><span class="st">.mzTab"</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-v</span> RS=<span class="st">''</span> <span class="st">'index($0, "|PEAKID=41|")'</span> <span class="st">"</span><span class="va">$result</span><span class="st">.mdmsp"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The second command reads blank-line-separated records, which assumes the line endings of the Linux Console app. For files written on Windows, which end each line with a carriage return and a line feed, remove the carriage returns first, for example with <code>tr -d '\r' &lt; "$result.mdmsp" | awk -v RS='' 'index($0, "|PEAKID=41|")'</code>.</p>
 <p>Feature <code>41</code> has precursor <em>m/z</em> 101.060194 and retention time 28.9885 seconds. The matching MSP record gives the time as 0.483142 minutes and lists 12 fragment peaks. The <code>SML</code> row for the same ID gives a peak height of 23,509 in <code>abundance_assay[7]</code>.</p>
 <table class="caption-top table">
 <colgroup>
@@ -774,7 +787,7 @@ zenodo18336159_method.keys.json              the key report, beside the method f
 <tr class="even">
 <td><code>NAME</code>, <code>FORMULA</code>, <code>SMILES</code></td>
 <td>SML and SME <code>chemical_name</code>, <code>chemical_formula</code>, <code>smiles</code></td>
-<td>The MSP record describes the representative annotation. Each SME row describes one candidate. An unnamed feature can have a generated MSP name and a <code>null</code> mzTab-M name.</td>
+<td>The MSP record describes the representative annotation. Each SME row describes one candidate. A feature without an annotation has a generated MSP name, <code>Unknown|ID=&lt;alignment ID&gt;|MZ=&lt;m/z&gt;|RT=&lt;minutes&gt;</code>, and <code>null</code> in <code>chemical_name</code>. A name alone is not an identification: precursor-only and low-score suggestions also carry the compound name, without a prefix, so read <code>EVIDENCE</code> or <code>opt_global_evidence_source</code> as well.</td>
 </tr>
 <tr class="odd">
 <td><code>PRECURSORMZ</code></td>
@@ -784,12 +797,12 @@ zenodo18336159_method.keys.json              the key report, beside the method f
 <tr class="even">
 <td><code>PRECURSORTYPE</code></td>
 <td>SML <code>adduct_ions</code>, SMF and SME <code>adduct_ion</code> and <code>charge</code></td>
-<td>For example, MSP <code>[M-H]-</code> appears as <code>[M-H]1-</code> with charge <code>-1</code>. For multiply charged ions, check the SMF row because the SML and SME adduct fields can be <code>null</code>.</td>
+<td>For example, MSP <code>[M-H]-</code> appears as <code>[M-H]1-</code> with charge <code>-1</code>. For multiply charged ions, check the SMF row because the SML and SME adduct fields can be <code>null</code>. Every SME row of a feature gives the feature’s adduct, whatever the candidate.</td>
 </tr>
 <tr class="odd">
 <td><code>IONMODE</code></td>
 <td>MTD <code>ms_run[n]-scan_polarity[1]</code></td>
-<td>mzTab-M records positive or negative polarity for each run.</td>
+<td>mzTab-M records positive or negative polarity for each run. Version 5.5.261105 writes the ion mode of the method file for every run.</td>
 </tr>
 <tr class="even">
 <td><code>RETENTIONTIME</code></td>
@@ -819,7 +832,7 @@ zenodo18336159_method.keys.json              the key report, beside the method f
 <tr class="odd">
 <td><code>Num Peaks</code> and the following peak list</td>
 <td>MSP only</td>
-<td>Fragment intensities belong to one spectrum. mzTab-M <code>abundance_assay[n]</code> gives the chromatographic peak height in sample <em>n</em>.</td>
+<td>The spectrum of the representative peak, from one sample. mzTab-M <code>abundance_assay[n]</code> gives the chromatographic peak height in sample <em>n</em>.</td>
 </tr>
 <tr class="even">
 <td><code>AUTHORS</code>, <code>LICENSE</code>, <code>COLLISIONENERGY</code>, <code>INSTRUMENTTYPE</code>, <code>INSTRUMENT</code>, <code>PARAMETERCOMMENT</code></td>
@@ -828,16 +841,18 @@ zenodo18336159_method.keys.json              the key report, beside the method f
 </tr>
 </tbody>
 </table>
-<p>In the aligned MSP <code>COMMENT</code>, <code>EVIDENCE</code> describes the source of the representative annotation. The SML row records it in <code>opt_global_evidence_source</code>. For example, <code>EVIDENCE=UnmatchedSpectrum</code> means the spectral comparison supported no identification, so MS-DIAL writes no SME row for that LC-MS feature. <code>EVIDENCE=null</code> means the source was unrecorded. The MSP <code>PEAKID</code> still matches the feature’s <code>SMF_ID</code> and <code>SML_ID</code>. A qualifying match from an older project can also have SME rows when its evidence source is unrecorded. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L287-L346">SME export criteria for 5.5.261105</a></p>
-<p>To inspect an annotation, start with the SML <code>database_identifier</code> and <code>reliability</code>. To check for SME rows, read <code>SME_ID_REFS</code> in the matching SMF row. It lists the exported <code>SME_ID</code> values, or <code>null</code> if the feature has no SME rows. Version 5.5.261105 assigns evidence IDs independently of the alignment ID. Candidates for the same feature share an <code>evidence_input_id</code>. Each has its own <code>rank</code> and <code>id_confidence_measure[n]</code> scores, with the representative candidate at rank 1. The SME <code>spectra_ref</code> points to scans in the original <code>ms_run[n]</code>.</p>
-<p>In ion-mobility data, a drift row can reuse its parent’s <code>SML_ID</code> or <code>SMF_ID</code>, so check for repeated IDs before joining those rows. See the <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs">mzTab-M exporter</a> and the <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/NistRecordBuilder.cs">MSP record writer</a>.</p>
-<p>For a spectrum from an individual raw data file, <code>PEAKID</code> identifies a peak within that file. In an <code>lcms</code> run with 5.5.261105, find the alignment ID in the <code>alignment_master_id</code> column of <code>AlignResult-&lt;timestamp&gt;.mdpeakid.tsv</code>. The value in the sample’s column is the <code>PEAKID</code> to look up in that sample’s <code>.mdmsp</code>. A value of <code>-1</code> means there is no corresponding detected peak. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/AlignmentPeakIdMatrixExporter.cs">Peak ID matrix exporter</a></p>
+<p>In the aligned MSP <code>COMMENT</code>, <code>EVIDENCE</code> describes the source of the representative annotation, and the SML row records the same value in <code>opt_global_evidence_source</code>. The values are <code>ReferenceSpectrum</code>, <code>RuleBased</code>, <code>WeakSpectrumMatch</code>, <code>UnmatchedSpectrum</code>, <code>PrecursorOnly</code>, <code>InSilico</code>, <code>Manual</code> and <code>null</code>. In a Console run, <code>null</code> means the feature has no annotation candidate: its MSP name starts with <code>Unknown|ID=</code> and its <code>chemical_name</code> is <code>null</code>. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/AnnotationEvidenceFormat.cs">Evidence values</a></p>
+<p>MS-DIAL writes SME rows only for a feature that has an MS/MS spectrum and whose representative annotation rests on a spectral comparison: <code>ReferenceSpectrum</code>, <code>RuleBased</code>, <code>WeakSpectrumMatch</code>, or <code>InSilico</code> when the match to a predicted spectrum was accepted. Features with <code>PrecursorOnly</code>, <code>UnmatchedSpectrum</code> or <code>Manual</code>, and features annotated from a text library, have no SME rows, even when their SML row names a compound. Each SME row is one candidate; a candidate matched against a predicted spectrum gets a row only when that match was accepted. The SME section is written only when at least one feature has an MS/MS spectrum, and it can hold the header alone.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L287-L440">SME export criteria for 5.5.261105</a></p>
+<p>To inspect an annotation, start with the SML <code>database_identifier</code>, <code>reliability</code> and <code>opt_global_evidence_source</code>. To check for SME rows, read <code>SME_ID_REFS</code> in the matching SMF row. It lists the exported <code>SME_ID</code> values separated by <code>|</code>, or <code>null</code> if the feature has no SME rows. <code>SME_ID_REF_ambiguity_code</code> is <code>1</code> when the list holds more than one ID. Version 5.5.261105 numbers evidence rows from 1 through the file, independently of the alignment ID. Every SME row of a feature gives that feature’s alignment ID in <code>evidence_input_id</code>. Each row has its own <code>rank</code> and <code>id_confidence_measure[n]</code> scores, and rank 1 is the representative annotation.</p>
+<p>The SME <code>spectra_ref</code> lists the samples in which the feature’s peak was detected with an MS/MS spectrum and whose own best annotation has the same library record number (<code>LibraryID</code>) as that candidate, as <code>ms_run[n]:ms1scanID=&lt;i&gt; ms2scanID=&lt;j&gt;</code>, separated by <code>|</code>. Version 5.5.261105 compares only that number, not the library it comes from, so in a run that searches several libraries, such as an MSP, an LBM2 and a text library, a sample whose best annotation is the record with the same number in another library is listed as well. The numbers in <code>ms1scanID</code> and <code>ms2scanID</code> are MS-DIAL’s spectrum numbers in that raw data file, as <code>ms_run[n]-id_format</code> says, and need not match the scan numbers of an mzML file. When no sample qualifies, <code>spectra_ref</code> is <code>null</code>, as it usually is for candidates below rank 1. <code>spectra_ref</code> does not point to the spectrum in the <code>.mdmsp</code> file. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L744-L769">spectra_ref writer</a></p>
+<p>In <code>lcimms</code> output, each drift-time row in the SML and SMF sections repeats its parent spot’s <code>SML_ID</code> and <code>SMF_ID</code>, while its SME rows give the drift spot’s own alignment ID in <code>evidence_input_id</code>. The SME rule above is applied to the parent spot only. When the parent meets it, each drift-time row with an MS/MS spectrum gets SME rows for its own candidates, whatever its own <code>EVIDENCE</code>; when the parent does not, its drift-time rows get none, even if they match a reference spectrum. The aligned <code>.mdmsp</code> file holds records for the parent spots only. Check for repeated IDs before joining those rows. See the <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L120-L162">mzTab-M exporter</a>, its <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L396-L410">SME assignment</a> and the <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IAlignmentSpectraExporter.cs#L13-L18">aligned MSP export</a>.</p>
+<p>For a spectrum from an individual raw data file, <code>PEAKID</code> identifies a peak within that file. In an <code>lcms</code> run with 5.5.261105, find the alignment ID in the <code>alignment_master_id</code> column of <code>AlignResult-&lt;timestamp&gt;.mdpeakid.tsv</code>. The value in the column headed by the sample’s <code>file_name</code> is the <code>PEAKID</code> to look up in that sample’s <code>.mdmsp</code>. A value of <code>-1</code> means no peak was detected in that sample. The feature can still have a gap-filled height in that sample’s <code>abundance_assay[n]</code>. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/AlignmentPeakIdMatrixExporter.cs#L58-L78">Peak ID matrix exporter</a></p>
 </section>
 <section id="validating-the-mztab-m-file" class="level3">
 <h3 class="anchored" data-anchor-id="validating-the-mztab-m-file">Validating the mzTab-M file</h3>
 <p>The <a href="https://github.com/lifs-tools/jmzTab-m">jmzTab-M</a> command-line validator checks the structure of the file, and with <code>-s</code>, the controlled vocabulary terms in it:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> jmztabm-cli-<span class="op">&lt;</span>version<span class="op">&gt;</span>.jar <span class="at">-c</span> AlignResult-<span class="op">&lt;</span>timestamp<span class="op">&gt;</span>.mzTab <span class="at">-level</span> Info</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> jmztabm-cli-<span class="op">&lt;</span>version<span class="op">&gt;</span>.jar <span class="at">-c</span> AlignResult-<span class="op">&lt;</span>timestamp<span class="op">&gt;</span>.mzTab <span class="at">-level</span> Info <span class="at">-s</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> jmztabm-cli-<span class="op">&lt;</span>version<span class="op">&gt;</span>.jar <span class="at">-c</span> AlignResult-<span class="op">&lt;</span>timestamp<span class="op">&gt;</span>.mzTab <span class="at">-level</span> Info</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> jmztabm-cli-<span class="op">&lt;</span>version<span class="op">&gt;</span>.jar <span class="at">-c</span> AlignResult-<span class="op">&lt;</span>timestamp<span class="op">&gt;</span>.mzTab <span class="at">-level</span> Info <span class="at">-s</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>-level</code> is <code>Error</code>, <code>Warn</code> or <code>Info</code>. <code>Info</code> reports the most. The same validator is available on the web at <a href="https://apps.lifs-tools.org/mztabvalidator">https://apps.lifs-tools.org/mztabvalidator</a>.</p>
 <p>This concludes the explanation of the Console app. If there is anything missing from the explanation, please add an issue to <a href="https://github.com/systemsomicslab/msdial5tutorial/issues">https://github.com/systemsomicslab/msdial5tutorial/issues</a>.</p>
 
@@ -849,7 +864,11 @@ zenodo18336159_method.keys.json              the key report, beside the method f
 <div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
 
 <ol>
-<li id="fn1"><p>Development revision <code>810a130b</code> also accepts <code>3.0</code> as <code>3</code>, requires <code>analytical_order</code> to be at least 1, and warns when it replaces an invalid order value. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/810a130ba46dcf2e2928fb6dca2f5325ed380675/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L247-L274">Order parsing in that revision</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Development revision <code>810a130b</code> also accepts <code>3.0</code> as <code>3</code>, requires <code>analytical_order</code> to be at least 1, and warns when it replaces an invalid order value. It stops with the line number when <code>file_path</code> is missing or empty, and names the intermediate files with a <code>yyyyMMddHHmm</code> timestamp. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/810a130ba46dcf2e2928fb6dca2f5325ed380675/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L247-L274">Order parsing in that revision</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The pointer to ConfigParser.cs holds for the 5.5.261105 release only. In the development source after that release, most of the key readers moved to <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/810a130ba46dcf2e2928fb6dca2f5325ed380675/src/MSDIAL5/MsdialIntegrate/Parser/MethodParameterReader.cs">MethodParameterReader.cs</a>, and the key names to MethodParameterKeys.cs beside it.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>The development source after 5.5.261105 adds two lists to this record, <code>not_applicable</code> and <code>overridden</code>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>The development source after 5.5.261105 reads <code>Export as mztabM format</code> in all five processing commands. Check the release notes of a later version before relying on it.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Exports from the MS-DIAL 5 GUI meet further cases. A project saved by an earlier version, before evidence sources were recorded, can export an annotated feature with <code>EVIDENCE=null</code>; such a feature has SME rows unless its name marks a suggestion without MS/MS (<code>no MS2</code> or <code>w/o MS2</code>). A feature has no SME rows when its annotation was edited by hand, when post-curation in the GUI flagged it as a blank feature, or, in a project normalized by internal standards, when it has no assigned standard.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
