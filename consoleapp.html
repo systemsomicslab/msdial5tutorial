@@ -206,10 +206,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#console-app-in-action-for-linux" id="toc-console-app-in-action-for-linux" class="nav-link" data-scroll-target="#console-app-in-action-for-linux">Console app in action (for Linux)</a></li>
   <li><a href="#input-csv-format" id="toc-input-csv-format" class="nav-link" data-scroll-target="#input-csv-format">Input CSV format</a>
   <ul class="collapse">
-  <li><a href="#choosing-an-acquisition-type" id="toc-choosing-an-acquisition-type" class="nav-link" data-scroll-target="#choosing-an-acquisition-type">Choosing an acquisition type</a></li>
   <li><a href="#columns-and-defaults" id="toc-columns-and-defaults" class="nav-link" data-scroll-target="#columns-and-defaults">Columns and defaults</a></li>
+  <li><a href="#choosing-an-acquisition-type" id="toc-choosing-an-acquisition-type" class="nav-link" data-scroll-target="#choosing-an-acquisition-type">Choosing an acquisition type</a></li>
   <li><a href="#csv-formatting" id="toc-csv-formatting" class="nav-link" data-scroll-target="#csv-formatting">CSV formatting</a></li>
-  <li><a href="#multifactor" id="toc-multifactor" class="nav-link" data-scroll-target="#multifactor">Classes and several factors</a></li>
+  <li><a href="#multifactor" id="toc-multifactor" class="nav-link" data-scroll-target="#multifactor">Classes for multi-factor experiments</a></li>
   </ul></li>
   <li><a href="#commands-and-options" id="toc-commands-and-options" class="nav-link" data-scroll-target="#commands-and-options">Commands and options</a></li>
   <li><a href="#getting-a-method-file" id="toc-getting-a-method-file" class="nav-link" data-scroll-target="#getting-a-method-file">Getting a method file</a>
@@ -280,18 +280,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Run the <code>MSDIALCUI</code> command:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x ./MSDIALCUI <span class="kw">&amp;&amp;</span> <span class="ex">./MSDIALCUI</span> lcms <span class="at">-i</span> zenodo18336159/consoleapp_demo_csvimportfiles.csv <span class="at">-o</span> zenodo18336159/output/ <span class="at">-m</span> zenodo18336159/zenodo18336159_method.txt <span class="at">-p</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
-<p>The <code>-i</code> option accepts a folder of raw data files, a single raw data file, or a CSV file with the <code>.csv</code> extension that lists the files and their metadata. The demo CSV lists one blank and six samples, all acquired with <code>DDA</code>.</p>
+<p>The <code>-i</code> option accepts a folder of raw data files, a single raw data file, or a <code>.csv</code> file listing measurements and their metadata. The demo CSV lists one blank, three feces samples and three plasma samples, all acquired with <code>DDA</code>. Run the demo from the directory containing <code>zenodo18336159/</code> so the file paths resolve.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Table</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Raw CSV</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="table-responsive text-nowrap" role="region" aria-label="Linux demo measurements" tabindex="0">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 30%">
-<col style="width: 15%">
-<col style="width: 6%">
-<col style="width: 5%">
 <col style="width: 11%">
-<col style="width: 8%">
 <col style="width: 11%">
-<col style="width: 4%">
-<col style="width: 5%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -386,7 +391,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Run the demo from the directory containing <code>zenodo18336159/</code>, because the CSV paths start with that folder name. See <a href="#input-csv-format">Input CSV format</a> to adapt the columns, set the acquisition type for each file, or exclude a sample.</p>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode csv default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>file_path,file_name,file_type,class_id,acquisition_type,batch_order,analytical_order,factor,Included</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>zenodo18336159/20230406_blank_NEG_1.mzML,20230406_blank_NEG_1,Blank,Blank,DDA,1,1,1,TRUE</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>zenodo18336159/20230406_feces_1_NEG.mzML,20230406_feces_1_NEG,Sample,feces,DDA,1,2,1,TRUE</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>zenodo18336159/20230406_feces_2_NEG.mzML,20230406_feces_2_NEG,Sample,feces,DDA,1,3,1,TRUE</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>zenodo18336159/20230406_feces_3_NEG.mzML,20230406_feces_3_NEG,Sample,feces,DDA,1,4,1,TRUE</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>zenodo18336159/20230407_plasma_1_NEG.mzML,20230407_plasma_1_NEG,Sample,plasma,DDA,1,5,1,TRUE</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>zenodo18336159/20230407_plasma_2_NEG.mzML,20230407_plasma_2_NEG,Sample,plasma,DDA,1,6,1,TRUE</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>zenodo18336159/20230407_plasma_3_NEG.mzML,20230407_plasma_3_NEG,Sample,plasma,DDA,1,7,1,TRUE</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>To adapt the columns, set each file’s acquisition type or exclude a measurement, see <a href="#input-csv-format">Input CSV format</a>.</p>
 <p>The <code>-o</code> option specifies the folder for the exported results. The intermediate files are written beside the raw data instead, whatever <code>-o</code> says (see <a href="#outputs">Outputs</a>).</p>
 <p>If you give the zenodo18336159 dataset to the Console app, the output folder will look like this. The <code>output</code> folder in the Zenodo record was written by an earlier version. Version 5.5.261105 also writes <code>AlignResult-&lt;timestamp&gt;.mdpeakid.tsv</code>, <code>AlignResult-&lt;timestamp&gt;_Height.txt</code> and <code>AlignResult-&lt;timestamp&gt;.qa.tsv</code>.</p>
 <pre><code>20230406_blank_NEG_1.mdmsp   20230406_feces_2_NEG.mdmsp   20230407_plasma_1_NEG.mdmsp   20230407_plasma_3_NEG.mdmsp      AlignResult-20261221921.mzTab
@@ -417,24 +436,119 @@ Text DB file path: ./zenodo18336159/20200121_MsdialTxtDB_Neg_EquiSPLASH_rapid.tx
 </section>
 <section id="input-csv-format" class="level2">
 <h2 class="anchored" data-anchor-id="input-csv-format">Input CSV format</h2>
-<p>Give <code>-i</code> a <code>.csv</code> file with a header and one row per measurement. Only <code>file_path</code> is required. MS-DIAL matches columns by name, so you can reorder them, omit optional columns, and add columns of your own, as long as their names differ from the eight described below. This example lists a pooled quality control (QC) sample acquired with DDA and a plasma sample acquired with SWATH; each row has its own <code>acquisition_type</code>. Both paths are relative to the directory where you run <code>MSDIALCUI</code>.</p>
-<pre class="csv"><code>file_path,acquisition_type,file_type,class_id
-raw/qc_01.mzML,DDA,QC,pool
-raw/plasma_01.mzML,SWATH,Sample,plasma</code></pre>
-<p>When <code>-i</code> is a folder, MS-DIAL searches it at its top level only, and treats each raw data file or vendor data directory in it as a <code>Sample</code> in a group of its own. A directory given to <code>-i</code> is always searched as a folder, so to process a single vendor data directory such as a <code>.d</code> folder, list it in a CSV. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L37-L55">Reading the -i input</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L254-L298">Folder input</a></p>
+<p>Give <code>-i</code> a <code>.csv</code> file with a header and one row per measurement. <strong>Only <code>file_path</code> is required.</strong> This example lists a pooled quality control (QC) sample acquired with DDA and a plasma sample acquired with SWATH. Each row specifies its own acquisition type.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Table</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Raw CSV</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<div class="table-responsive text-nowrap" role="region" aria-label="QC and plasma measurements" tabindex="0">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>file_path</th>
+<th>acquisition_type</th>
+<th>file_type</th>
+<th>class_id</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raw/qc_01.mzML</td>
+<td>DDA</td>
+<td>QC</td>
+<td>pool</td>
+</tr>
+<tr class="even">
+<td>raw/plasma_01.mzML</td>
+<td>SWATH</td>
+<td>Sample</td>
+<td>plasma</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode csv default code-with-copy"><code class="sourceCode default"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>file_path,acquisition_type,file_type,class_id</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>raw/qc_01.mzML,DDA,QC,pool</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>raw/plasma_01.mzML,SWATH,Sample,plasma</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>Point <code>file_path</code> to an existing raw file or vendor data directory (<code>.d</code> or <code>.raw</code>). Use an absolute path or one relative to the directory where you run <code>MSDIALCUI</code>. To process a single vendor directory, list its path in the CSV. Passing a folder directly to <code>-i</code> scans its top level and treats each raw file or vendor directory found there as a <code>Sample</code> in its own group. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L37-L55">Reading the -i input</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L254-L298">Folder input</a></p>
+<section id="columns-and-defaults" class="level3">
+<h3 class="anchored" data-anchor-id="columns-and-defaults">Columns and defaults</h3>
+<p>MS-DIAL matches columns by name, so you can reorder them and add metadata under other names. If you omit an optional column or end a row before that field, version 5.5.261105 uses the default below. Data row numbers start at 1. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L184-L244">CSV field defaults</a></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>file_path</code></td>
+<td><strong>Required</strong></td>
+</tr>
+<tr class="even">
+<td><code>file_name</code></td>
+<td>Raw filename without its extension</td>
+</tr>
+<tr class="odd">
+<td><code>file_type</code></td>
+<td><code>Sample</code></td>
+</tr>
+<tr class="even">
+<td><code>class_id</code></td>
+<td>One <a href="#multifactor">group</a> per file, labeled <code>0</code>, <code>1</code>, … as text</td>
+</tr>
+<tr class="odd">
+<td><code>acquisition_type</code></td>
+<td><a href="#choosing-an-acquisition-type"><code>DDA</code></a></td>
+</tr>
+<tr class="even">
+<td><code>batch_order</code></td>
+<td>Batch <code>1</code></td>
+</tr>
+<tr class="odd">
+<td><code>analytical_order</code></td>
+<td>Data row number as the injection order</td>
+</tr>
+<tr class="even">
+<td><code>factor</code></td>
+<td>Dilution factor of <code>1.0</code></td>
+</tr>
+</tbody>
+</table>
+<section id="paths-names-and-sample-roles" class="level4">
+<h4 class="anchored" data-anchor-id="paths-names-and-sample-roles">Paths, names and sample roles</h4>
+<ul>
+<li><p>If the header omits <code>file_path</code> or a row has an empty path, the run stops. In 5.5.261105 the error omits the row number.</p></li>
+<li><p>Give each row a unique <code>file_name</code>. MS-DIAL uses it for the intermediate files beside the raw data, the per-file <code>.mdpeak</code> and <code>.mdmsp</code> files, the sample columns in <code>.mdalign</code> and <code>.mdpeakid.tsv</code>, and the mzTab-M <code>assay[n]</code>. With alignment enabled, duplicate names cause the run to fail by the time it exports the alignment. With <code>Together with alignment: False</code>, duplicate names overwrite per-file outputs and, if the raw files share a folder, intermediate files. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IQuantValueAccessor.cs#L43-L58">Names in the quantification tables</a></p></li>
+<li><p>An explicitly empty <code>file_name</code> or <code>class_id</code> stays empty. An empty name produces intermediate files named <code>_&lt;timestamp&gt;</code>. An empty class groups the measurement under an unnamed label.</p></li>
+<li><p>Set <code>file_type</code> to <code>Sample</code> (0), <code>Standard</code> (1), <code>QC</code> (2) or <code>Blank</code> (3). Names ignore case. An empty or unrecognized name defaults to <code>Sample</code>. Mark pooled samples used for quality control as <code>QC</code>. Blank filtering compares only <code>Sample</code> files with <code>Blank</code> files.</p></li>
+</ul>
+</section>
+<section id="batch-injection-order-and-dilution" class="level4">
+<h4 class="anchored" data-anchor-id="batch-injection-order-and-dilution">Batch, injection order and dilution</h4>
+<p>Use integers such as <code>3</code> for batch and injection order. In 5.5.261105, <code>3.0</code>, an empty cell or an unreadable value triggers the default. Zero and negative integers are kept as entered.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> mzTab-M records batch and injection order as <code>assay[n]-custom[1]</code> and <code>assay[n]-custom[2]</code>, respectively. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L1650-L1666">Assay metadata in mzTab-M</a></p>
+<p>During <code>lcms</code>, the dilution factor serves only as metadata in the project saved with <code>-p</code>. To multiply normalized values by this factor, use <code>MSDIALCUI normalize --apply-dilution-factor</code>. Fractional values use the app’s numeric locale. An empty or unreadable factor defaults to <code>1.0</code>. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/NormalizationProcess.cs#L285-L299">Dilution factor in <code>normalize</code></a></p>
+</section>
+</section>
 <section id="choosing-an-acquisition-type" class="level3">
 <h3 class="anchored" data-anchor-id="choosing-an-acquisition-type">Choosing an acquisition type</h3>
-<p>For LC-MS data, set <code>acquisition_type</code> to match how each file was measured. For data-independent acquisition (DIA), choose <code>SWATH</code> or <code>AIF</code> according to the isolation scheme. Entering <code>DIA</code> silently selects <code>DDA</code>.</p>
+<p>For each LC-MS file, enter the name or integer code that matches how it was measured. For data-independent acquisition (DIA), choose <code>SWATH</code> or <code>AIF</code> according to the isolation scheme. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/Common/CommonStandard/Enum/CommonEnums.cs#L34-L36">Acquisition type definitions</a></p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 15%">
+<col style="width: 10%">
+<col style="width: 73%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>CSV value</th>
-<th>Integer code</th>
+<th>Name</th>
+<th>Code</th>
 <th>Acquisition</th>
 </tr>
 </thead>
@@ -442,7 +556,7 @@ raw/plasma_01.mzML,SWATH,Sample,plasma</code></pre>
 <tr class="odd">
 <td><code>DDA</code></td>
 <td><code>0</code></td>
-<td>Data-dependent MS/MS selects individual precursors for fragmentation. Also use <code>DDA</code> for MS1-only files.</td>
+<td>Data-dependent MS/MS selects individual precursors for fragmentation. Also use for MS1-only files.</td>
 </tr>
 <tr class="even">
 <td><code>SWATH</code></td>
@@ -452,7 +566,7 @@ raw/plasma_01.mzML,SWATH,Sample,plasma</code></pre>
 <tr class="odd">
 <td><code>AIF</code></td>
 <td><code>2</code></td>
-<td>All-ion fragmentation. Ions across a broad <em>m/z</em> range are fragmented together.</td>
+<td>All-ion fragmentation across a broad <em>m/z</em> range.</td>
 </tr>
 <tr class="even">
 <td><code>None</code></td>
@@ -461,91 +575,180 @@ raw/plasma_01.mzML,SWATH,Sample,plasma</code></pre>
 </tr>
 </tbody>
 </table>
-<p>Names ignore case and surrounding whitespace, so <code>swath</code> works. A missing column, an empty cell, or an unrecognized name such as <code>SWATH-MS</code> or <code>"SWATH"</code> (including the quotes) defaults to <code>DDA</code> without a warning. The reader accepts integer codes, including undefined values such as <code>99</code>. Both <code>None</code> and undefined codes raise <code>NotSupportedException</code> if MS-DIAL uses them to match an MS/MS precursor. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/Common/CommonStandard/Enum/CommonEnums.cs#L34-L36">Acquisition type definitions</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs#L976-L988">Precursor matching</a></p>
-<p>With CSV input, MS-DIAL uses each row’s acquisition type. Even if the method file specifies <code>Acquisition type: AIF</code>, a blank CSV cell still selects <code>DDA</code>. With a folder or a single raw file as input, the method setting applies to every file and defaults to <code>DDA</code>. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/CommonProcess.cs#L73-L85">Project setup for CSV and raw inputs</a></p>
-<p>A DIA file processed as <code>DDA</code> gets an MS/MS spectrum only for peaks whose <em>m/z</em> lies within <code>MS2 tolerance for centroid</code> of a scan’s recorded precursor <em>m/z</em>; above <em>m/z</em> 500 that tolerance grows in proportion to the <em>m/z</em>. For <code>AIF</code>, MS-DIAL deconvolutes the spectra of each collision energy separately, and stops if no MS2 scan of the file records a collision energy above 0. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs#L509-L514">Precursor tolerance</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialLcMsApi/Process/SpectrumDeconvolutionProcess.cs#L26-L44">AIF deconvolution</a></p>
-</section>
-<section id="columns-and-defaults" class="level3">
-<h3 class="anchored" data-anchor-id="columns-and-defaults">Columns and defaults</h3>
-<p>A missing column or a row that ends before that column uses the default below. Row numbers count only data rows, starting at 1.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Column</th>
-<th>What to enter</th>
-<th>Default in 5.5.261105</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>file_path</code></td>
-<td>Path to an existing raw file or vendor data directory (such as <code>.d</code> or <code>.raw</code>). Use an absolute path or one relative to the working directory.</td>
-<td>Required for every row. In 5.5.261105, a missing column or an empty cell stops the run with an error that does not name the row.</td>
-</tr>
-<tr class="even">
-<td><code>file_name</code></td>
-<td>Analysis name, different for every row. MS-DIAL uses it to name the intermediate files beside the raw data and the per-file <code>.mdpeak</code> and <code>.mdmsp</code> files, to head the sample columns of <code>.mdalign</code> and <code>.mdpeakid.tsv</code>, and as the mzTab-M <code>assay[n]</code>. Do not repeat a name. Unless the method file says <code>Together with alignment: False</code>, a repeated name makes the run fail, at the latest when it exports the alignment. Without alignment nothing checks it, and one row’s per-file outputs overwrite the other’s, as do the intermediate files when both raw files are in the same folder.</td>
-<td>Raw filename without its extension.</td>
-</tr>
-<tr class="odd">
-<td><code>file_type</code></td>
-<td>Sample role, ignoring case. Use <code>Sample</code> (0), <code>Standard</code> (1), <code>QC</code> (2), or <code>Blank</code> (3). Blank filtering compares <code>Sample</code> files with <code>Blank</code> files only, so mark pooled QC files <code>QC</code>.</td>
-<td><code>Sample</code>, also used for an empty cell or unrecognized name.</td>
-</tr>
-<tr class="even">
-<td><code>class_id</code></td>
-<td>Group label, such as <code>feces</code> or <code>plasma</code> in the demo. See <a href="#multifactor">Classes and several factors</a>.</td>
-<td><code>0</code> for the first file, <code>1</code> for the second, and so on, stored as text, so each file is a group of its own.</td>
-</tr>
-<tr class="odd">
-<td><code>acquisition_type</code></td>
-<td>Acquisition for this file, as described above.</td>
-<td><code>DDA</code>.</td>
-</tr>
-<tr class="even">
-<td><code>batch_order</code></td>
-<td>Batch number (integer). mzTab-M records it as <code>assay[n]-custom[1]</code>.</td>
-<td><code>1</code>.</td>
-</tr>
-<tr class="odd">
-<td><code>analytical_order</code></td>
-<td>Injection order (integer). mzTab-M records it as <code>assay[n]-custom[2]</code>.</td>
-<td>Data row number.</td>
-</tr>
-<tr class="even">
-<td><code>factor</code></td>
-<td>Dilution factor of the sample, not an experimental factor. The <code>lcms</code> command keeps it in the project written with <code>-p</code> but does not apply it. <code>MSDIALCUI normalize --apply-dilution-factor</code> multiplies the normalized values by it. Fractional values use the numeric locale of the running app.</td>
-<td><code>1.0</code>.</td>
-</tr>
-</tbody>
-</table>
-<p>An explicitly empty <code>file_name</code> or <code>class_id</code> stays empty, so avoid empty cells there: an empty <code>file_name</code> names the intermediate files <code>_&lt;timestamp&gt;</code>, and an empty <code>class_id</code> makes a group without a name. A blank or unreadable batch, injection order, or dilution factor uses its default. In 5.5.261105, an order written as <code>3.0</code> triggers the default. Write <code>3</code> for the third batch or injection. Zero and negative integers are kept as entered.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L184-L244">CSV field defaults</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IQuantValueAccessor.cs#L43-L58">Names in the quantification tables</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L1650-L1666">Assay metadata in mzTab-M</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/NormalizationProcess.cs#L285-L299">Dilution factor in <code>normalize</code></a></p>
-<p>MS-DIAL includes every data row. The demo’s ninth column, <code>Included</code>, is an extra column that the reader ignores, so even <code>FALSE</code> includes the sample. To exclude a measurement, remove its row or put <code>#</code> at the very start of the line.</p>
+<p><strong>Entering <code>DIA</code> silently selects <code>DDA</code>.</strong> Names ignore case and surrounding whitespace, so <code>swath</code> works. Unrecognized names such as <code>SWATH-MS</code> or <code>"SWATH"</code> (including the quotes) also default to <code>DDA</code>.</p>
+<p>With CSV input, a missing column or an empty cell selects <code>DDA</code>, even when the method file specifies <code>Acquisition type: AIF</code>. With a folder or a single raw file, the method setting applies to every file and defaults to <code>DDA</code>. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/CommonProcess.cs#L73-L85">Project setup for CSV and raw inputs</a></p>
+<details>
+<summary>
+How the acquisition type affects MS/MS processing
+</summary>
+<ul>
+<li><p>A DIA file processed as <code>DDA</code> gets an MS/MS spectrum only for peaks within <code>MS2 tolerance for centroid</code> of a scan’s recorded precursor <em>m/z</em>. Above <em>m/z</em> 500, that tolerance grows in proportion to <em>m/z</em>. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs#L509-L514">Precursor tolerance</a></p></li>
+<li><p>For <code>AIF</code>, MS-DIAL deconvolutes spectra at each collision energy separately. It stops if no MS2 scan in the file records a collision energy above zero. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialLcMsApi/Process/SpectrumDeconvolutionProcess.cs#L26-L44">AIF deconvolution</a></p></li>
+<li><p>The reader accepts undefined integer codes such as <code>99</code>. Both <code>None</code> and undefined codes raise <code>NotSupportedException</code> if MS-DIAL uses them to match an MS/MS precursor. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs#L976-L988">Precursor matching</a></p></li>
+</ul>
+</details>
 </section>
 <section id="csv-formatting" class="level3">
 <h3 class="anchored" data-anchor-id="csv-formatting">CSV formatting</h3>
 <ul>
-<li>The first line that does not start with <code>#</code> is the header. Header names ignore case and surrounding whitespace. Each internal space becomes an underscore, so <code>Acquisition Type</code> matches <code>acquisition_type</code>. If a header is repeated, the first occurrence wins.</li>
-<li>Separate fields with commas and keep each measurement on one line. The reader treats quotes literally. Enter paths containing spaces without quotes, avoid commas inside values, and leave out blank lines. The reader does not trim values, so do not pad cells with spaces. A spreadsheet program set to a decimal-comma region may save the file with <code>;</code> between fields; MS-DIAL splits on commas only.</li>
-<li>Keep the <code>.csv</code> extension. MS-DIAL reads any other file given to <code>-i</code> as raw data.</li>
-<li>For non-ASCII paths or labels, save the CSV as UTF-8 with a byte order mark (BOM), as in the Zenodo demo. Without a BOM the reader uses ASCII. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L113-L175">CSV header and row parser</a></li>
+<li><p>Put the <strong>header</strong> on the first line that does not begin with <code>#</code>. Names ignore case and surrounding whitespace. Each internal space becomes an underscore, so <code>Acquisition Type</code> matches <code>acquisition_type</code>. For duplicate headers, the first occurrence wins.</p></li>
+<li><p><strong>Separate fields with commas.</strong> A spreadsheet set to use decimal commas may export a semicolon (<code>;</code>) as the field separator. Choose comma-delimited output. MS-DIAL treats quotes literally and preserves spaces in cell values. Enter paths containing spaces without quotes, avoid padding cells and keep commas out of values.</p></li>
+<li><p><strong>Rows</strong> hold one measurement per line. Leave out blank lines. To exclude a measurement, remove its row or put <code>#</code> at the very start of the line. MS-DIAL ignores the demo’s extra <code>Included</code> column, so a row marked <code>FALSE</code> is still processed.</p></li>
+<li><p><strong>Keep the <code>.csv</code> extension.</strong> MS-DIAL treats other files given to <code>-i</code> as raw data. For non-ASCII paths or labels, save as UTF-8 with a byte order mark (BOM), as in the Zenodo demo. Without a BOM the reader uses ASCII. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L113-L175">CSV header and row parser</a></p></li>
 </ul>
 </section>
 <section id="multifactor" class="level3">
-<h3 class="anchored" data-anchor-id="multifactor">Classes and several factors</h3>
-<p>Each row has one <code>class_id</code>. The mzTab-M file has one <code>study_variable[n]</code> for each class, in the order the classes first appear in the CSV. <code>abundance_study_variable[n]</code> and <code>abundance_variation_study_variable[n]</code> are the mean and standard deviation of the peak heights of all files in that class, whatever their <code>file_type</code>. The method key <code>N percent detected in one group</code> keeps a feature only when, in at least one class, that percentage of the files detected it; its default, <code>0</code>, keeps every feature. Apart from that filter, peak picking, alignment matching, gap filling, blank filtering and annotation do not use the class. After alignment, MS-DIAL also computes fold changes and, where classes have replicates, a one-way ANOVA between the classes of <code>Sample</code> files, and stores them with the aligned features; no text export writes them. MS-DIAL ignores columns it does not know, so a second factor cannot have a column of its own. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L888-L900">Study variables in mzTab-M</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IQuantValueAccessor.cs#L60-L77">Group means</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs#L57-L75">Detection filter</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/Alignment/AlignmentRefiner.cs#L89-L97">Fold change and ANOVA</a></p>
-<p>For a design with several factors, such as treatment and time, join the levels with an underscore, for example <code>Ctrl_T0</code> or <code>Treat_T24</code>. Use the underscore only between factors (<code>T24</code>, not <code>T_24</code>), keep the factors in the same order in every label, and avoid commas, quotes and <code>|</code>. When you tick <em>Enable multi class export</em> in the alignment export of the MS-DIAL 5 GUI, it can split such labels at <code>_</code> into the rows <code>Parameter1</code>, <code>Parameter2</code>, and so on, filling missing parts with <code>NA</code>. Give blanks and QC samples classes of their own, such as <code>Blank</code> and <code>QC</code>, so they do not enter a group’s mean. With <code>N percent detected in one group</code>, finer classes make the filter more permissive, and <code>Blank</code> and <code>QC</code> count as classes too. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MulticlassFileMetaAccessor.cs#L55-L66">Multi-class split</a></p>
-<p>Keep the full design (subject, treatment, time as a number, and so on) in a sample table keyed by <code>file_name</code>, which is the value of <code>assay[n]</code> in the mzTab-M file. You can keep those columns in the input CSV too, because MS-DIAL ignores them, as long as no header matches one of the eight column names after the header rules above. A column named <code>factor</code>, for example, is read as the dilution factor. mzTab-M can also describe the factors of a study variable in <code>study_variable[n]-factors</code>. MS-DIAL does not write that line, so add it downstream if a tool needs it.</p>
-<pre class="csv"><code>file_path,file_name,file_type,class_id,acquisition_type,batch_order,analytical_order,treatment,time_h
-raw/qc_01.mzML,qc_01,QC,QC,DDA,1,2,NA,NA
-raw/blank_01.mzML,blank_01,Blank,Blank,DDA,1,1,NA,NA
-raw/ctrl_t0_1.mzML,ctrl_t0_1,Sample,Ctrl_T0,DDA,1,5,Ctrl,0
-raw/treat_t0_1.mzML,treat_t0_1,Sample,Treat_T0,DDA,1,3,Treat,0
-raw/ctrl_t6_1.mzML,ctrl_t6_1,Sample,Ctrl_T6,DDA,1,8,Ctrl,6
-raw/treat_t6_1.mzML,treat_t6_1,Sample,Treat_T6,DDA,1,4,Treat,6
-raw/ctrl_t24_1.mzML,ctrl_t24_1,Sample,Ctrl_T24,DDA,1,7,Ctrl,24
-raw/treat_t24_1.mzML,treat_t24_1,Sample,Treat_T24,DDA,1,6,Treat,24</code></pre>
-<p>The rows follow the order in which the groups should be reported, and <code>analytical_order</code> gives the injection order. The first row is also the alignment reference file unless the method file sets <code>Alignment reference file ID</code>, which is why a QC sample comes first here. When automatic alignment RT correction runs, the reference file it uses, set with <code>Automatic RT correction reference file ID</code> or chosen by MS-DIAL, becomes the alignment reference instead. Add the other replicates the same way. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsProcess.cs#L577-L590">Reference file with automatic RT correction</a></p>
+<h3 class="anchored" data-anchor-id="multifactor">Classes for multi-factor experiments</h3>
+<p>Each measurement has one <code>class_id</code>. To group by treatment and time, combine their levels in a fixed order, such as <code>Ctrl_T0</code> or <code>Treat_T24</code>. Reserve underscores for the boundaries between factors and avoid commas, quotes and <code>|</code> in the labels. Give blanks and QC samples their own classes so their peak heights stay out of the treatment means.</p>
+<p>In this example, <code>class_id</code> defines the groups MS-DIAL uses. The extra <code>treatment</code> and <code>time_h</code> columns preserve the two factors for downstream analysis.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Table</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Raw CSV</a></li></ul>
+<div class="tab-content">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<div class="table-responsive text-nowrap" role="region" aria-label="Multi-factor experiment measurements" tabindex="0">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>file_path</th>
+<th>file_name</th>
+<th>file_type</th>
+<th>class_id</th>
+<th>acquisition_type</th>
+<th>batch_order</th>
+<th>analytical_order</th>
+<th>treatment</th>
+<th>time_h</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>raw/qc_01.mzML</td>
+<td>qc_01</td>
+<td>QC</td>
+<td>QC</td>
+<td>DDA</td>
+<td>1</td>
+<td>2</td>
+<td>NA</td>
+<td>NA</td>
+</tr>
+<tr class="even">
+<td>raw/blank_01.mzML</td>
+<td>blank_01</td>
+<td>Blank</td>
+<td>Blank</td>
+<td>DDA</td>
+<td>1</td>
+<td>1</td>
+<td>NA</td>
+<td>NA</td>
+</tr>
+<tr class="odd">
+<td>raw/ctrl_t0_1.mzML</td>
+<td>ctrl_t0_1</td>
+<td>Sample</td>
+<td>Ctrl_T0</td>
+<td>DDA</td>
+<td>1</td>
+<td>5</td>
+<td>Ctrl</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>raw/treat_t0_1.mzML</td>
+<td>treat_t0_1</td>
+<td>Sample</td>
+<td>Treat_T0</td>
+<td>DDA</td>
+<td>1</td>
+<td>3</td>
+<td>Treat</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>raw/ctrl_t6_1.mzML</td>
+<td>ctrl_t6_1</td>
+<td>Sample</td>
+<td>Ctrl_T6</td>
+<td>DDA</td>
+<td>1</td>
+<td>8</td>
+<td>Ctrl</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>raw/treat_t6_1.mzML</td>
+<td>treat_t6_1</td>
+<td>Sample</td>
+<td>Treat_T6</td>
+<td>DDA</td>
+<td>1</td>
+<td>4</td>
+<td>Treat</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>raw/ctrl_t24_1.mzML</td>
+<td>ctrl_t24_1</td>
+<td>Sample</td>
+<td>Ctrl_T24</td>
+<td>DDA</td>
+<td>1</td>
+<td>7</td>
+<td>Ctrl</td>
+<td>24</td>
+</tr>
+<tr class="even">
+<td>raw/treat_t24_1.mzML</td>
+<td>treat_t24_1</td>
+<td>Sample</td>
+<td>Treat_T24</td>
+<td>DDA</td>
+<td>1</td>
+<td>6</td>
+<td>Treat</td>
+<td>24</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode csv default code-with-copy"><code class="sourceCode default"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>file_path,file_name,file_type,class_id,acquisition_type,batch_order,analytical_order,treatment,time_h</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>raw/qc_01.mzML,qc_01,QC,QC,DDA,1,2,NA,NA</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>raw/blank_01.mzML,blank_01,Blank,Blank,DDA,1,1,NA,NA</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>raw/ctrl_t0_1.mzML,ctrl_t0_1,Sample,Ctrl_T0,DDA,1,5,Ctrl,0</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>raw/treat_t0_1.mzML,treat_t0_1,Sample,Treat_T0,DDA,1,3,Treat,0</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>raw/ctrl_t6_1.mzML,ctrl_t6_1,Sample,Ctrl_T6,DDA,1,8,Ctrl,6</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>raw/treat_t6_1.mzML,treat_t6_1,Sample,Treat_T6,DDA,1,4,Treat,6</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>raw/ctrl_t24_1.mzML,ctrl_t24_1,Sample,Ctrl_T24,DDA,1,7,Ctrl,24</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>raw/treat_t24_1.mzML,treat_t24_1,Sample,Treat_T24,DDA,1,6,Treat,24</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>List the rows in the order you want the groups reported. Use <code>analytical_order</code> to record the injection order for each replicate.</p>
+<p>The QC sample comes first so it serves as the default alignment reference. To choose another file, set <code>Alignment reference file ID</code> in the method file. When automatic alignment RT correction runs, its reference also becomes the alignment reference. MS-DIAL chooses the RT reference unless you set <code>Automatic RT correction reference file ID</code>. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsProcess.cs#L577-L590">Reference file with automatic RT correction</a></p>
+<p>Keep the full design, including subject, treatment and numeric time, in a sample table keyed by <code>file_name</code>, the mzTab-M <code>assay[n]</code> value. You can also keep these fields in the input CSV. MS-DIAL ignores extra columns whose headers differ from the eight recognized names after header normalization. Reserve <code>factor</code> for the sample dilution factor.</p>
+<section id="how-ms-dial-uses-classes" class="level4">
+<h4 class="anchored" data-anchor-id="how-ms-dial-uses-classes">How MS-DIAL uses classes</h4>
+<ul>
+<li><p><strong>mzTab-M</strong> creates one <code>study_variable[n]</code> per class, in order of first appearance. <code>abundance_study_variable[n]</code> gives the mean peak height across all files in that class, including every <code>file_type</code>. <code>abundance_variation_study_variable[n]</code> gives the standard deviation. If a downstream tool needs <code>study_variable[n]-factors</code>, add that line after export. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L888-L900">Study variables in mzTab-M</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IQuantValueAccessor.cs#L60-L77">Group means</a></p></li>
+<li><p><strong>Detection filtering</strong> uses <code>N percent detected in one group</code>. A feature passes if at least one class meets the specified percentage. The default, <code>0</code>, keeps every feature. Finer classes can make the filter more permissive, and blank and QC classes count too. Peak picking, alignment matching, gap filling, blank filtering and annotation are independent of <code>class_id</code>. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs#L57-L75">Detection filter</a></p></li>
+<li><p><strong>After alignment</strong>, MS-DIAL computes fold changes between classes of <code>Sample</code> files and a one-way ANOVA where classes have replicates. It stores the results with the aligned features. Text exports omit these statistics. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/Alignment/AlignmentRefiner.cs#L89-L97">Fold change and ANOVA</a></p></li>
+<li><p><strong>In the MS-DIAL 5 GUI</strong>, select <em>Enable multi class export</em> during alignment export to split labels at underscores into <code>Parameter1</code>, <code>Parameter2</code> and so on. Missing parts appear as <code>NA</code>. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MulticlassFileMetaAccessor.cs#L55-L66">Multi-class split</a></p></li>
+</ul>
+</section>
 </section>
 </section>
 <section id="commands-and-options" class="level2">
@@ -600,7 +803,7 @@ Options:
 <section id="getting-a-method-file" class="level2">
 <h2 class="anchored" data-anchor-id="getting-a-method-file">Getting a method file</h2>
 <p>The <code>template</code> command writes a method file holding the built-in defaults of a processing mode. It was added in version 5.5.261018.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./MSDIALCUI</span> template lcms <span class="at">--ionmode</span> Negative <span class="at">-o</span> my_method.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./MSDIALCUI</span> template lcms <span class="at">--ionmode</span> Negative <span class="at">-o</span> my_method.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The mode is one of <code>gcms</code>, <code>lcms</code>, <code>dims</code>, <code>imms</code> and <code>lcimms</code>. <code>--ionmode</code> is <code>Positive</code> (the default) or <code>Negative</code>, and sets the searched adduct to <code>[M+H]+</code> or <code>[M-H]-</code>. Without <code>-o</code> the template is printed to the standard output. An existing file is replaced only with <code>-f</code>.</p>
 <pre><code>$ ./MSDIALCUI template --help
 Description:
@@ -760,9 +963,9 @@ zenodo18336159_method.keys.json              the key report, beside the method f
 <h3 class="anchored" data-anchor-id="matching-aligned-spectra">Matching mzTab-M features to <code>.mdmsp</code> spectra</h3>
 <p>To find the representative MS/MS spectrum for an LC-MS feature, open the <code>AlignResult-&lt;timestamp&gt;.mzTab</code> and <code>AlignResult-&lt;timestamp&gt;.mdmsp</code> files from the same run. Each aligned feature has one <code>SML</code> row, one <code>SMF</code> row and one MSP record. Read the <code>SMF_ID</code> in the mzTab-M feature row, then look for that number after <code>PEAKID=</code> in the MSP record’s <code>COMMENT</code>. Both values are the feature’s alignment ID. The record holds the deconvoluted MS/MS spectrum of the feature’s representative peak, which comes from one sample. The MSP record does not say which sample; the <code>Spectrum reference file name</code> column of <code>AlignResult-&lt;timestamp&gt;.mdalign</code> names it. The lines after <code>Num Peaks</code> give the fragment <em>m/z</em> and intensity, separated by a tab. A count of zero means the record has no fragment peaks. <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsProcess.cs#L875-L880">Representative spectra</a> · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/NistRecordBuilder.cs#L158-L163">MSP record writer</a></p>
 <p>For example, the archived Linux demo contains a feature annotated as <code>FA 5:0</code>. From the directory where you unzipped the demo, these commands print its feature row and its spectrum. <a href="https://doi.org/10.5281/zenodo.18336159">Zenodo demo files</a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="va">result</span><span class="op">=</span>zenodo18336159/output/AlignResult-20261221921</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span> <span class="st">'\t'</span> <span class="st">'$1 == "SMF" &amp;&amp; $2 == 41'</span> <span class="st">"</span><span class="va">$result</span><span class="st">.mzTab"</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-v</span> RS=<span class="st">''</span> <span class="st">'index($0, "|PEAKID=41|")'</span> <span class="st">"</span><span class="va">$result</span><span class="st">.mdmsp"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="va">result</span><span class="op">=</span>zenodo18336159/output/AlignResult-20261221921</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span> <span class="st">'\t'</span> <span class="st">'$1 == "SMF" &amp;&amp; $2 == 41'</span> <span class="st">"</span><span class="va">$result</span><span class="st">.mzTab"</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-v</span> RS=<span class="st">''</span> <span class="st">'index($0, "|PEAKID=41|")'</span> <span class="st">"</span><span class="va">$result</span><span class="st">.mdmsp"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The second command reads blank-line-separated records, which assumes the line endings of the Linux Console app. For files written on Windows, which end each line with a carriage return and a line feed, remove the carriage returns first, for example with <code>tr -d '\r' &lt; "$result.mdmsp" | awk -v RS='' 'index($0, "|PEAKID=41|")'</code>.</p>
 <p>Feature <code>41</code> has precursor <em>m/z</em> 101.060194 and retention time 28.9885 seconds. The matching MSP record gives the time as 0.483142 minutes and lists 12 fragment peaks. The <code>SML</code> row for the same ID gives a peak height of 23,509 in <code>abundance_assay[7]</code>.</p>
 <table class="caption-top table">
@@ -851,8 +1054,8 @@ zenodo18336159_method.keys.json              the key report, beside the method f
 <section id="validating-the-mztab-m-file" class="level3">
 <h3 class="anchored" data-anchor-id="validating-the-mztab-m-file">Validating the mzTab-M file</h3>
 <p>The <a href="https://github.com/lifs-tools/jmzTab-m">jmzTab-M</a> command-line validator checks the structure of the file, and with <code>-s</code>, the controlled vocabulary terms in it:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> jmztabm-cli-<span class="op">&lt;</span>version<span class="op">&gt;</span>.jar <span class="at">-c</span> AlignResult-<span class="op">&lt;</span>timestamp<span class="op">&gt;</span>.mzTab <span class="at">-level</span> Info</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> jmztabm-cli-<span class="op">&lt;</span>version<span class="op">&gt;</span>.jar <span class="at">-c</span> AlignResult-<span class="op">&lt;</span>timestamp<span class="op">&gt;</span>.mzTab <span class="at">-level</span> Info <span class="at">-s</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> jmztabm-cli-<span class="op">&lt;</span>version<span class="op">&gt;</span>.jar <span class="at">-c</span> AlignResult-<span class="op">&lt;</span>timestamp<span class="op">&gt;</span>.mzTab <span class="at">-level</span> Info</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">java</span> <span class="at">-jar</span> jmztabm-cli-<span class="op">&lt;</span>version<span class="op">&gt;</span>.jar <span class="at">-c</span> AlignResult-<span class="op">&lt;</span>timestamp<span class="op">&gt;</span>.mzTab <span class="at">-level</span> Info <span class="at">-s</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>-level</code> is <code>Error</code>, <code>Warn</code> or <code>Info</code>. <code>Info</code> reports the most. The same validator is available on the web at <a href="https://apps.lifs-tools.org/mztabvalidator">https://apps.lifs-tools.org/mztabvalidator</a>.</p>
 <p>This concludes the explanation of the Console app. If there is anything missing from the explanation, please add an issue to <a href="https://github.com/systemsomicslab/msdial5tutorial/issues">https://github.com/systemsomicslab/msdial5tutorial/issues</a>.</p>
 
