@@ -9,15 +9,16 @@ Instrument:
 Authors: 
 License: 
 Comment: 
-Msp file path: C:\Users\knishida\Desktop\MSDIALCUI_demo_lcms_lipidomics\lib\MSMS-Public_all-neg-VS19.msp
-Lbm file path: C:\Users\knishida\Desktop\MSDIALCUI_demo_lcms_lipidomics\lib\Msp20241113163720_NCDK-TUAT-FastLC_converted_dev.lbm2
-Text DB file path: C:\Users\knishida\Desktop\MSDIALCUI_demo_lcms_lipidomics\lib\20200121_MsdialTxtDB_Neg_EquiSPLASH_rapid.txt
+# MS-DIAL 5.5.261105 reads the relative library paths below from the folder of this method file, and from the working directory only when the file is not there. Earlier LC-MS Console versions read them from the working directory. Put the libraries next to this file or edit the paths.
+Msp file path: MSMS-Public_all-neg-VS19.msp
+Lbm file path: Msp20241113163720_NCDK-TUAT-FastLC_converted_dev.lbm2
+Text DB file path: 20200121_MsdialTxtDB_Neg_EquiSPLASH_rapid.txt
 Isotope text DB file path: 
 Compounds library file path for target detection: 
 Compounds library file path for RT correction: 
 
 #Adduct ion setting
-adduct list: [M-H]-,[M-H2O-H]-,[M+Na-2H]-,[M+Cl]-,[M+K-2H]-,[M+HCOO]-,[M+CH3COO]-,[M+C2H3N+Na-2H]-,[M+Br]-,[M+TFA-H]-,[M-C6H10O4-H]-,[M-C6H10O5-H]-,[M-C6H8O6-H]-,[M+CH3COONa-H]-,[2M-H]-,[2M+FA-H]-,[2M+Hac-H]-,[3M-H]-,[M-2H]2-,[M-3H]3-
+Searched adduct ions: [M-H]-,[M-H2O-H]-,[M+Na-2H]-,[M+Cl]-,[M+K-2H]-,[M+HCOO]-,[M+CH3COO]-,[M+C2H3N+Na-2H]-,[M+Br]-,[M+TFA-H]-,[M-C6H10O4-H]-,[M-C6H10O5-H]-,[M-C6H8O6-H]-,[M+CH3COONa-H]-,[2M-H]-,[2M+FA-H]-,[2M+Hac-H]-,[3M-H]-,[M-2H]2-,[M-3H]3-
 
 # MSP-based annotation
 RT tolerance for MSP-based annotation: 100
@@ -161,7 +162,6 @@ N percent detected in one group: 0
 Remove feature based on peak height fold-change: False
 Blank filtering: SampleMaxOverBlankAve
 Sample max / blank average: 5
-Sample average / blank average: 5
 Keep reference matched metabolites: True
 Keep suggested metabolites: False
 Keep removable features and assigned tag for checking: True
