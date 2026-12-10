@@ -51,21 +51,46 @@ This page describes MS-DIAL **5.5.261105**, the latest release of the Console ap
     chmod +x ./MSDIALCUI && ./MSDIALCUI lcms -i zenodo18336159/consoleapp_demo_csvimportfiles.csv -o zenodo18336159/output/ -m zenodo18336159/zenodo18336159_method.txt -p
     ```
 
-The `-i` option accepts a folder of raw data files, a single raw data file, or a CSV file with the `.csv` extension that lists the files and their metadata.
-The demo CSV lists one blank and six samples, all acquired with `DDA`.
+The `-i` option accepts a folder of raw data files, a single raw data file,
+or a `.csv` file listing measurements and their metadata. The demo CSV
+lists one blank, three feces samples and three plasma samples, all acquired
+with `DDA`. Run the demo from the directory containing `zenodo18336159/`
+so the file paths resolve.
 
-|file_path                                |file_name            |file_type|class_id|acquisition_type|batch_order|analytical_order|factor|Included|
-|-----------------------------------------|---------------------|---------|--------|----------------|-----------|----------------|------|--------|
-|zenodo18336159/20230406_blank_NEG_1.mzML |20230406_blank_NEG_1 |Blank    |Blank   |DDA             |1          |1               |1     |TRUE    |
-|zenodo18336159/20230406_feces_1_NEG.mzML |20230406_feces_1_NEG |Sample   |feces   |DDA             |1          |2               |1     |TRUE    |
-|zenodo18336159/20230406_feces_2_NEG.mzML |20230406_feces_2_NEG |Sample   |feces   |DDA             |1          |3               |1     |TRUE    |
-|zenodo18336159/20230406_feces_3_NEG.mzML |20230406_feces_3_NEG |Sample   |feces   |DDA             |1          |4               |1     |TRUE    |
-|zenodo18336159/20230407_plasma_1_NEG.mzML|20230407_plasma_1_NEG|Sample   |plasma  |DDA             |1          |5               |1     |TRUE    |
-|zenodo18336159/20230407_plasma_2_NEG.mzML|20230407_plasma_2_NEG|Sample   |plasma  |DDA             |1          |6               |1     |TRUE    |
-|zenodo18336159/20230407_plasma_3_NEG.mzML|20230407_plasma_3_NEG|Sample   |plasma  |DDA             |1          |7               |1     |TRUE    |
+:::: {.panel-tabset}
+### Table
 
-Run the demo from the directory containing `zenodo18336159/`, because the CSV paths start with that folder name.
-See [Input CSV format](#input-csv-format) to adapt the columns, set the acquisition type for each file, or exclude a sample.
+::: {.table-responsive .text-nowrap role="region" aria-label="Linux demo measurements" tabindex="0"}
+
+| file_path | file_name | file_type | class_id | acquisition_type | batch_order | analytical_order | factor | Included |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| zenodo18336159/20230406_blank_NEG_1.mzML | 20230406_blank_NEG_1 | Blank | Blank | DDA | 1 | 1 | 1 | TRUE |
+| zenodo18336159/20230406_feces_1_NEG.mzML | 20230406_feces_1_NEG | Sample | feces | DDA | 1 | 2 | 1 | TRUE |
+| zenodo18336159/20230406_feces_2_NEG.mzML | 20230406_feces_2_NEG | Sample | feces | DDA | 1 | 3 | 1 | TRUE |
+| zenodo18336159/20230406_feces_3_NEG.mzML | 20230406_feces_3_NEG | Sample | feces | DDA | 1 | 4 | 1 | TRUE |
+| zenodo18336159/20230407_plasma_1_NEG.mzML | 20230407_plasma_1_NEG | Sample | plasma | DDA | 1 | 5 | 1 | TRUE |
+| zenodo18336159/20230407_plasma_2_NEG.mzML | 20230407_plasma_2_NEG | Sample | plasma | DDA | 1 | 6 | 1 | TRUE |
+| zenodo18336159/20230407_plasma_3_NEG.mzML | 20230407_plasma_3_NEG | Sample | plasma | DDA | 1 | 7 | 1 | TRUE |
+
+:::
+
+### Raw CSV
+
+```{.csv .default}
+file_path,file_name,file_type,class_id,acquisition_type,batch_order,analytical_order,factor,Included
+zenodo18336159/20230406_blank_NEG_1.mzML,20230406_blank_NEG_1,Blank,Blank,DDA,1,1,1,TRUE
+zenodo18336159/20230406_feces_1_NEG.mzML,20230406_feces_1_NEG,Sample,feces,DDA,1,2,1,TRUE
+zenodo18336159/20230406_feces_2_NEG.mzML,20230406_feces_2_NEG,Sample,feces,DDA,1,3,1,TRUE
+zenodo18336159/20230406_feces_3_NEG.mzML,20230406_feces_3_NEG,Sample,feces,DDA,1,4,1,TRUE
+zenodo18336159/20230407_plasma_1_NEG.mzML,20230407_plasma_1_NEG,Sample,plasma,DDA,1,5,1,TRUE
+zenodo18336159/20230407_plasma_2_NEG.mzML,20230407_plasma_2_NEG,Sample,plasma,DDA,1,6,1,TRUE
+zenodo18336159/20230407_plasma_3_NEG.mzML,20230407_plasma_3_NEG,Sample,plasma,DDA,1,7,1,TRUE
+```
+
+::::
+
+To adapt the columns, set each file's acquisition type or exclude a
+measurement, see [Input CSV format](#input-csv-format).
 
 The `-o` option specifies the folder for the exported results.
 The intermediate files are written beside the raw data instead, whatever `-o` says (see [Outputs](#outputs)).
@@ -128,147 +153,198 @@ See [https://systemsomicslab.github.io/compms/msdial/main.html#MSP](https://syst
 
 ## Input CSV format {#input-csv-format}
 
-Give `-i` a `.csv` file with a header and one row per measurement. Only
-`file_path` is required. MS-DIAL matches columns by name, so you can reorder
-them, omit optional columns, and add columns of your own, as long as their
-names differ from the eight described below. This example lists a pooled
-quality control (QC) sample acquired with DDA and a plasma sample acquired
-with SWATH; each row has its own `acquisition_type`. Both paths are relative
-to the directory where you run `MSDIALCUI`.
+Give `-i` a `.csv` file with a header and one row per measurement.
+**Only `file_path` is required.** This example lists a pooled quality
+control (QC) sample acquired with DDA and a plasma sample acquired with
+SWATH. Each row specifies its own acquisition type.
 
-```csv
+:::: {.panel-tabset}
+### Table
+
+::: {.table-responsive .text-nowrap role="region" aria-label="QC and plasma measurements" tabindex="0"}
+
+| file_path | acquisition_type | file_type | class_id |
+| --- | --- | --- | --- |
+| raw/qc_01.mzML | DDA | QC | pool |
+| raw/plasma_01.mzML | SWATH | Sample | plasma |
+
+:::
+
+### Raw CSV
+
+```{.csv .default}
 file_path,acquisition_type,file_type,class_id
 raw/qc_01.mzML,DDA,QC,pool
 raw/plasma_01.mzML,SWATH,Sample,plasma
 ```
 
-When `-i` is a folder, MS-DIAL searches it at its top level only, and
-treats each raw data file or vendor data directory in it as a `Sample` in a
-group of its own. A directory given to `-i` is always searched
-as a folder, so to process a single vendor data directory such as a `.d`
-folder, list it in a CSV. [Reading the -i input](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L37-L55) · [Folder input](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L254-L298)
+::::
 
-### Choosing an acquisition type
-
-For LC-MS data, set `acquisition_type` to match how each file was measured.
-For data-independent acquisition (DIA), choose `SWATH` or `AIF` according to
-the isolation scheme. Entering `DIA` silently selects `DDA`.
-
-| CSV value | Integer code | Acquisition |
-|---|---|---|
-| `DDA` | `0` | Data-dependent MS/MS selects individual precursors for fragmentation. Also use `DDA` for MS1-only files. |
-| `SWATH` | `1` | DIA with successive precursor isolation windows. |
-| `AIF` | `2` | All-ion fragmentation. Ions across a broad *m/z* range are fragmented together. |
-| `None` | `3` | Internal value for an unset acquisition type. |
-
-Names ignore case and surrounding whitespace, so `swath` works. A missing
-column, an empty cell, or an unrecognized name such as `SWATH-MS` or
-`"SWATH"` (including the quotes) defaults to `DDA` without a warning.
-The reader accepts integer codes, including undefined values such as `99`.
-Both `None` and undefined codes raise `NotSupportedException` if MS-DIAL
-uses them to match an MS/MS precursor. [Acquisition type definitions](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/Common/CommonStandard/Enum/CommonEnums.cs#L34-L36) · [Precursor matching](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs#L976-L988)
-
-With CSV input, MS-DIAL uses each row's acquisition type. Even if the method
-file specifies `Acquisition type: AIF`, a blank CSV cell still selects `DDA`.
-With a folder or a single raw file as input, the method setting applies to
-every file and defaults to `DDA`. [Project setup for CSV and raw inputs](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/CommonProcess.cs#L73-L85)
-
-A DIA file processed as `DDA` gets an MS/MS spectrum only for peaks whose *m/z* lies within
-`MS2 tolerance for centroid` of a scan's recorded precursor *m/z*; above
-*m/z* 500 that tolerance grows in proportion to the *m/z*. For
-`AIF`, MS-DIAL deconvolutes the spectra of each collision energy separately,
-and stops if no MS2 scan of the file records a collision energy above 0.
-[Precursor tolerance](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs#L509-L514) · [AIF deconvolution](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialLcMsApi/Process/SpectrumDeconvolutionProcess.cs#L26-L44)
+Point `file_path` to an existing raw file or vendor data directory
+(`.d` or `.raw`). Use an absolute path or one relative to the directory
+where you run `MSDIALCUI`. To process a single vendor directory,
+list its path in the CSV. Passing a folder directly to `-i`
+scans its top level and treats each raw file or vendor directory found
+there as a `Sample` in its own group. [Reading the -i input] · [Folder input]
 
 ### Columns and defaults
 
-A missing column or a row that ends before that column uses the default
-below. Row numbers count only data rows, starting at 1.
+MS-DIAL matches columns by name, so you can reorder them and add metadata
+under other names. If you omit an optional column or end a row before
+that field, version 5.5.261105 uses the default below. Data row numbers
+start at 1. [CSV field defaults]
 
-| Column | What to enter | Default in 5.5.261105 |
-|---|---|---|
-| `file_path` | Path to an existing raw file or vendor data directory (such as `.d` or `.raw`). Use an absolute path or one relative to the working directory. | Required for every row. In 5.5.261105, a missing column or an empty cell stops the run with an error that does not name the row. |
-| `file_name` | Analysis name, different for every row. MS-DIAL uses it to name the intermediate files beside the raw data and the per-file `.mdpeak` and `.mdmsp` files, to head the sample columns of `.mdalign` and `.mdpeakid.tsv`, and as the mzTab-M `assay[n]`. Do not repeat a name. Unless the method file says `Together with alignment: False`, a repeated name makes the run fail, at the latest when it exports the alignment. Without alignment nothing checks it, and one row's per-file outputs overwrite the other's, as do the intermediate files when both raw files are in the same folder. | Raw filename without its extension. |
-| `file_type` | Sample role, ignoring case. Use `Sample` (0), `Standard` (1), `QC` (2), or `Blank` (3). Blank filtering compares `Sample` files with `Blank` files only, so mark pooled QC files `QC`. | `Sample`, also used for an empty cell or unrecognized name. |
-| `class_id` | Group label, such as `feces` or `plasma` in the demo. See [Classes and several factors](#multifactor). | `0` for the first file, `1` for the second, and so on, stored as text, so each file is a group of its own. |
-| `acquisition_type` | Acquisition for this file, as described above. | `DDA`. |
-| `batch_order` | Batch number (integer). mzTab-M records it as `assay[n]-custom[1]`. | `1`. |
-| `analytical_order` | Injection order (integer). mzTab-M records it as `assay[n]-custom[2]`. | Data row number. |
-| `factor` | Dilution factor of the sample, not an experimental factor. The `lcms` command keeps it in the project written with `-p` but does not apply it. `MSDIALCUI normalize --apply-dilution-factor` multiplies the normalized values by it. Fractional values use the numeric locale of the running app. | `1.0`. |
+| Column             | Default |
+|--------------------|------------|
+| `file_path`        | **Required** |
+| `file_name`        | Raw filename without its extension |
+| `file_type`        | `Sample` |
+| `class_id`         | One [group](#multifactor) per file, labeled `0`, `1`, … as text |
+| `acquisition_type` | [`DDA`](#choosing-an-acquisition-type) |
+| `batch_order`      | Batch `1` |
+| `analytical_order` | Data row number as the injection order |
+| `factor`           | Dilution factor of `1.0` |
 
-An explicitly empty `file_name` or `class_id` stays empty, so avoid empty
-cells there: an empty `file_name` names the intermediate files
-`_<timestamp>`, and an empty `class_id` makes a group without a name.
-A blank or unreadable batch, injection order, or dilution factor uses its
-default. In 5.5.261105, an order written as `3.0` triggers the default.
-Write `3` for the third batch or injection. Zero and negative integers are
-kept as entered.[^csv-order] [CSV field defaults](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L184-L244) · [Names in the quantification tables](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IQuantValueAccessor.cs#L43-L58) · [Assay metadata in mzTab-M](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L1650-L1666) · [Dilution factor in `normalize`](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/NormalizationProcess.cs#L285-L299)
+#### Paths, names and sample roles
 
-[^csv-order]: Development revision `810a130b` also accepts `3.0` as `3`, requires `analytical_order` to be at least 1, and warns when it replaces an invalid order value. It stops with the line number when `file_path` is missing or empty, and names the intermediate files with a `yyyyMMddHHmm` timestamp. [Order parsing in that revision](https://github.com/systemsomicslab/MsdialWorkbench/blob/810a130ba46dcf2e2928fb6dca2f5325ed380675/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L247-L274)
+- If the header omits `file_path` or a row has an empty path, the run
+  stops. In 5.5.261105 the error omits the row number.
 
-MS-DIAL includes every data row. The demo's ninth column, `Included`, is an
-extra column that the reader ignores, so even `FALSE` includes the sample.
-To exclude a measurement, remove its row or put `#` at the very start of
-the line.
+- Give each row a unique `file_name`. MS-DIAL uses it for the intermediate
+  files beside the raw data, the per-file `.mdpeak` and `.mdmsp` files,
+  the sample columns in `.mdalign` and `.mdpeakid.tsv`, and the mzTab-M
+  `assay[n]`. With alignment enabled, duplicate names cause the run to
+  fail by the time it exports the alignment. With
+  `Together with alignment: False`, duplicate names overwrite per-file
+  outputs and, if the raw files share a folder, intermediate files.
+  [Names in the quantification tables]
+
+- An explicitly empty `file_name` or `class_id` stays empty. An empty
+  name produces intermediate files named `_<timestamp>`. An empty class
+  groups the measurement under an unnamed label.
+
+- Set `file_type` to `Sample` (0), `Standard` (1), `QC` (2) or `Blank`
+  (3). Names ignore case. An empty or unrecognized name defaults to
+  `Sample`. Mark pooled samples used for quality control as `QC`.
+  Blank filtering compares only `Sample` files with `Blank` files.
+
+#### Batch, injection order and dilution
+
+Use integers such as `3` for batch and injection order. In 5.5.261105,
+`3.0`, an empty cell or an unreadable value triggers the default. Zero
+and negative integers are kept as entered.[^csv-order] mzTab-M records
+batch and injection order as `assay[n]-custom[1]` and
+`assay[n]-custom[2]`, respectively. [Assay metadata in mzTab-M]
+
+During `lcms`, the dilution factor serves only as metadata in the project
+saved with `-p`. To multiply normalized values by this factor, use
+`MSDIALCUI normalize --apply-dilution-factor`. Fractional values use
+the app's numeric locale. An empty or unreadable factor defaults to
+`1.0`. [Dilution factor in `normalize`]
+
+[^csv-order]: Development revision `810a130b` also accepts `3.0` as `3`,
+    requires `analytical_order` to be at least 1, and warns when it
+    replaces an invalid order value. It stops with the line number when
+    `file_path` is missing or empty, and names the intermediate files
+    with a `yyyyMMddHHmm` timestamp. [Order parsing in that revision]
+
+### Choosing an acquisition type
+
+For each LC-MS file, enter the name or integer code that matches how it
+was measured. For data-independent acquisition (DIA), choose `SWATH` or
+`AIF` according to the isolation scheme. [Acquisition type definitions]
+
+| Name | Code | Acquisition |
+|----------|-------|------------------------------------------------|
+| `DDA` | `0` | Data-dependent MS/MS selects individual precursors for fragmentation. Also use for MS1-only files. |
+| `SWATH` | `1` | DIA with successive precursor isolation windows. |
+| `AIF` | `2` | All-ion fragmentation across a broad *m/z* range. |
+| `None` | `3` | Internal value for an unset acquisition type. |
+
+**Entering `DIA` silently selects `DDA`.** Names ignore case and
+surrounding whitespace, so `swath` works. Unrecognized names such as
+`SWATH-MS` or `"SWATH"` (including the quotes) also default to `DDA`.
+
+With CSV input, a missing column or an empty cell selects `DDA`, even
+when the method file specifies `Acquisition type: AIF`. With a folder or
+a single raw file, the method setting applies to every file and defaults
+to `DDA`. [Project setup for CSV and raw inputs]
+
+<details>
+<summary>How the acquisition type affects MS/MS processing</summary>
+
+- A DIA file processed as `DDA` gets an MS/MS spectrum only for peaks
+  within `MS2 tolerance for centroid` of a scan's recorded precursor
+  *m/z*. Above *m/z* 500, that tolerance grows in proportion to *m/z*.
+  [Precursor tolerance]
+
+- For `AIF`, MS-DIAL deconvolutes spectra at each collision energy
+  separately. It stops if no MS2 scan in the file records a collision
+  energy above zero. [AIF deconvolution]
+
+- The reader accepts undefined integer codes such as `99`. Both `None`
+  and undefined codes raise `NotSupportedException` if MS-DIAL uses them
+  to match an MS/MS precursor. [Precursor matching]
+
+</details>
 
 ### CSV formatting
 
-- The first line that does not start with `#` is the header. Header names
-  ignore case and surrounding whitespace. Each internal space becomes an
-  underscore, so `Acquisition Type` matches `acquisition_type`. If a header
-  is repeated, the first occurrence wins.
-- Separate fields with commas and keep each measurement on one line. The
-  reader treats quotes literally. Enter paths containing spaces without
-  quotes, avoid commas inside values, and leave out blank lines. The
-  reader does not trim values, so do not pad cells with spaces. A
-  spreadsheet program set to a decimal-comma region may save the file with
-  `;` between fields; MS-DIAL splits on commas only.
-- Keep the `.csv` extension. MS-DIAL reads any other file given to `-i` as
-  raw data.
-- For non-ASCII paths or labels, save the CSV as UTF-8 with a byte order
-  mark (BOM), as in the Zenodo demo. Without a BOM the reader uses ASCII.
-  [CSV header and row parser](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L113-L175)
+- Put the **header** on the first line that does not begin with `#`.
+  Names ignore case and surrounding whitespace. Each internal space
+  becomes an underscore, so `Acquisition Type` matches
+  `acquisition_type`. For duplicate headers, the first occurrence wins.
 
-### Classes and several factors {#multifactor}
+- **Separate fields with commas.** A spreadsheet set to use decimal
+  commas may export a semicolon (`;`) as the field separator. Choose
+  comma-delimited output. MS-DIAL treats quotes literally and preserves
+  spaces in cell values. Enter paths containing spaces without quotes,
+  avoid padding cells and keep commas out of values.
 
-Each row has one `class_id`. The mzTab-M file has one `study_variable[n]`
-for each class, in the order the classes first appear in the CSV.
-`abundance_study_variable[n]` and `abundance_variation_study_variable[n]`
-are the mean and standard deviation of the peak heights of all files in that
-class, whatever their `file_type`. The method key
-`N percent detected in one group` keeps a feature only when, in at least one
-class, that percentage of the files detected it; its default, `0`, keeps
-every feature. Apart from that filter, peak picking, alignment matching, gap
-filling, blank filtering and annotation do not use the class. After
-alignment, MS-DIAL also computes fold changes and, where classes have
-replicates, a one-way ANOVA between the classes of `Sample` files, and
-stores them with the aligned features; no text export writes them. MS-DIAL
-ignores columns it does not know, so a second factor cannot have a column
-of its own.
-[Study variables in mzTab-M](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L888-L900) · [Group means](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IQuantValueAccessor.cs#L60-L77) · [Detection filter](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs#L57-L75) · [Fold change and ANOVA](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/Alignment/AlignmentRefiner.cs#L89-L97)
+- **Rows** hold one measurement per line. Leave out blank lines. To
+  exclude a measurement, remove its row or put `#` at the very start of
+  the line. MS-DIAL ignores the demo's extra `Included` column, so a row
+  marked `FALSE` is still processed.
 
-For a design with several factors, such as treatment and time, join the
-levels with an underscore, for example `Ctrl_T0` or `Treat_T24`. Use the
-underscore only between factors (`T24`, not `T_24`), keep the factors in
-the same order in every label, and avoid commas, quotes and `|`. When you
-tick *Enable multi class export* in the alignment export of the MS-DIAL 5
-GUI, it can split such labels at `_` into the rows `Parameter1`,
-`Parameter2`, and so on, filling missing parts with `NA`. Give blanks and QC
-samples classes of their own, such as `Blank` and `QC`, so they do not enter
-a group's mean. With `N percent detected in one group`, finer classes make
-the filter more permissive, and `Blank` and `QC` count as classes too.
-[Multi-class split](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MulticlassFileMetaAccessor.cs#L55-L66)
+- **Keep the `.csv` extension.** MS-DIAL treats other files given to
+  `-i` as raw data.
+  For non-ASCII paths or labels, save as UTF-8 with a byte order mark
+  (BOM), as in the Zenodo demo. Without a BOM the reader uses ASCII.
+  [CSV header and row parser]
 
-Keep the full design (subject, treatment, time as a number, and so on) in a
-sample table keyed by `file_name`, which is the value of `assay[n]` in the
-mzTab-M file. You can keep those columns in the input CSV too, because
-MS-DIAL ignores them, as long as no header matches one of the eight column
-names after the header rules above. A column named `factor`, for example,
-is read as the dilution factor. mzTab-M can also describe the factors of a
-study variable in `study_variable[n]-factors`. MS-DIAL does not write that
-line, so add it downstream if a tool needs it.
+### Classes for multi-factor experiments {#multifactor}
 
-```csv
+Each measurement has one `class_id`. To group by treatment and time,
+combine their levels in a fixed order, such as `Ctrl_T0` or `Treat_T24`.
+Reserve underscores for the boundaries between factors and avoid commas,
+quotes and `|` in the labels. Give blanks and QC samples their own
+classes so their peak heights stay out of the treatment means.
+
+In this example, `class_id` defines the groups MS-DIAL uses. The extra
+`treatment` and `time_h` columns preserve the two factors for downstream
+analysis.
+
+:::: {.panel-tabset}
+#### Table
+
+::: {.table-responsive .text-nowrap role="region" aria-label="Multi-factor experiment measurements" tabindex="0"}
+
+| file_path | file_name | file_type | class_id | acquisition_type | batch_order | analytical_order | treatment | time_h |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| raw/qc_01.mzML | qc_01 | QC | QC | DDA | 1 | 2 | NA | NA |
+| raw/blank_01.mzML | blank_01 | Blank | Blank | DDA | 1 | 1 | NA | NA |
+| raw/ctrl_t0_1.mzML | ctrl_t0_1 | Sample | Ctrl_T0 | DDA | 1 | 5 | Ctrl | 0 |
+| raw/treat_t0_1.mzML | treat_t0_1 | Sample | Treat_T0 | DDA | 1 | 3 | Treat | 0 |
+| raw/ctrl_t6_1.mzML | ctrl_t6_1 | Sample | Ctrl_T6 | DDA | 1 | 8 | Ctrl | 6 |
+| raw/treat_t6_1.mzML | treat_t6_1 | Sample | Treat_T6 | DDA | 1 | 4 | Treat | 6 |
+| raw/ctrl_t24_1.mzML | ctrl_t24_1 | Sample | Ctrl_T24 | DDA | 1 | 7 | Ctrl | 24 |
+| raw/treat_t24_1.mzML | treat_t24_1 | Sample | Treat_T24 | DDA | 1 | 6 | Treat | 24 |
+
+:::
+
+#### Raw CSV
+
+```{.csv .default}
 file_path,file_name,file_type,class_id,acquisition_type,batch_order,analytical_order,treatment,time_h
 raw/qc_01.mzML,qc_01,QC,QC,DDA,1,2,NA,NA
 raw/blank_01.mzML,blank_01,Blank,Blank,DDA,1,1,NA,NA
@@ -280,14 +356,68 @@ raw/ctrl_t24_1.mzML,ctrl_t24_1,Sample,Ctrl_T24,DDA,1,7,Ctrl,24
 raw/treat_t24_1.mzML,treat_t24_1,Sample,Treat_T24,DDA,1,6,Treat,24
 ```
 
-The rows follow the order in which the groups should be reported, and
-`analytical_order` gives the injection order. The first row is also the
-alignment reference file unless the method file sets
-`Alignment reference file ID`, which is why a QC sample comes first here.
-When automatic alignment RT correction runs, the reference file it uses,
-set with `Automatic RT correction reference file ID` or chosen by MS-DIAL,
-becomes the alignment reference instead. Add the other replicates the same
-way. [Reference file with automatic RT correction](https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsProcess.cs#L577-L590)
+::::
+
+List the rows in the order you want the groups reported. Use
+`analytical_order` to record the injection order for each replicate.
+
+The QC sample comes first so it serves as the default alignment
+reference. To choose another file, set `Alignment reference file ID` in
+the method file. When automatic alignment RT correction runs, its
+reference also becomes the alignment reference. MS-DIAL chooses the RT
+reference unless you set `Automatic RT correction reference file ID`.
+[Reference file with automatic RT correction]
+
+Keep the full design, including subject, treatment and numeric time, in a
+sample table keyed by `file_name`, the mzTab-M `assay[n]` value. You can
+also keep these fields in the input CSV. MS-DIAL ignores extra columns
+whose headers differ from the eight recognized names after header
+normalization. Reserve `factor` for the sample dilution factor.
+
+#### How MS-DIAL uses classes
+
+- **mzTab-M** creates one `study_variable[n]` per class, in order of first
+  appearance. `abundance_study_variable[n]` gives the mean peak height
+  across all files in that class, including every `file_type`.
+  `abundance_variation_study_variable[n]` gives the standard deviation.
+  If a downstream tool needs `study_variable[n]-factors`, add that line
+  after export. [Study variables in mzTab-M] · [Group means]
+
+- **Detection filtering** uses `N percent detected in one group`. A
+  feature passes if at least one class meets the specified percentage.
+  The default, `0`, keeps every feature. Finer classes can make the filter
+  more permissive, and blank and QC classes count too. Peak picking,
+  alignment matching, gap filling, blank filtering and annotation are
+  independent of `class_id`. [Detection filter]
+
+- **After alignment**, MS-DIAL computes fold changes between classes of
+  `Sample` files and a one-way ANOVA where classes have replicates. It
+  stores the results with the aligned features. Text exports omit these
+  statistics. [Fold change and ANOVA]
+
+- **In the MS-DIAL 5 GUI**, select *Enable multi class export* during
+  alignment export to split labels at underscores into `Parameter1`,
+  `Parameter2` and so on. Missing parts appear as `NA`. [Multi-class split]
+
+[Reading the -i input]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L37-L55
+[Folder input]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L254-L298
+[Acquisition type definitions]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/Common/CommonStandard/Enum/CommonEnums.cs#L34-L36
+[Precursor matching]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs#L976-L988
+[Project setup for CSV and raw inputs]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/CommonProcess.cs#L73-L85
+[Precursor tolerance]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs#L509-L514
+[AIF deconvolution]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialLcMsApi/Process/SpectrumDeconvolutionProcess.cs#L26-L44
+[CSV field defaults]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L184-L244
+[Names in the quantification tables]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IQuantValueAccessor.cs#L43-L58
+[Assay metadata in mzTab-M]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L1650-L1666
+[Dilution factor in `normalize`]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/NormalizationProcess.cs#L285-L299
+[Order parsing in that revision]: https://github.com/systemsomicslab/MsdialWorkbench/blob/810a130ba46dcf2e2928fb6dca2f5325ed380675/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L247-L274
+[CSV header and row parser]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Parser/AnalysisFilesParser.cs#L113-L175
+[Study variables in mzTab-M]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MztabFormatExport.cs#L888-L900
+[Group means]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/IQuantValueAccessor.cs#L60-L77
+[Detection filter]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs#L57-L75
+[Fold change and ANOVA]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Algorithm/Alignment/AlignmentRefiner.cs#L89-L97
+[Multi-class split]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/src/MSDIAL5/MsdialCore/Export/MulticlassFileMetaAccessor.cs#L55-L66
+[Reference file with automatic RT correction]: https://github.com/systemsomicslab/MsdialWorkbench/blob/MSDIAL-v5.5.261105/tests/MSDIAL5/MsdialCoreTestApp/Process/LcmsProcess.cs#L577-L590
 
 ## Commands and options
 
