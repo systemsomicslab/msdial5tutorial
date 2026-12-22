@@ -1,0 +1,375 @@
+---
+title: "Console app in Galaxy"
+format:
+  html:
+    toc: true
+editor:
+  markdown:
+    wrap: 72
+---
+
+[Galaxy](https://galaxyproject.org/) is a web platform for running
+command-line tools from forms in the browser. The Galaxy tool
+[`msdial_console`](https://github.com/kozo2/tools-metabolomics/tree/codex/add-msdial-console/tools/msdial_console)
+runs the [MS-DIAL Console app](consoleapp.qmd) on LC-MS data without a
+method file or a command line.
+
+This page shows how to start Galaxy on your own Mac or Ubuntu computer and
+run MS-DIAL in it. [Planemo](https://planemo.readthedocs.io/), the Galaxy
+project's tool development kit, configures Galaxy and adds the MS-DIAL tool
+to it. The result is a single-user Galaxy that only your own computer can
+reach.
+
+::: {.callout-note}
+The tool is under review in
+[workflow4metabolomics/tools-metabolomics#424](https://github.com/workflow4metabolomics/tools-metabolomics/pull/424),
+so this page takes it from the branch of that pull request. Once it is
+merged, clone `https://github.com/workflow4metabolomics/tools-metabolomics.git`
+in [step 3](#get-galaxy) instead, without the `--branch` option.
+:::
+
+## Before you start
+
+- **Computer:** a Mac, or a PC with Ubuntu 22.04 or later. Galaxy, Planemo
+  and the MS-DIAL image take about 2 GB of disk space, plus Docker itself.
+- **Docker:** required. The tool runs MS-DIAL in a Docker image and has no
+  Conda package to fall back on.
+- **Data:** centroid or profile LC-MS runs in **mzML** format. The image
+  holds the MS-DIAL build without vendor libraries, so convert `.raw`,
+  `.wiff` or `.d` data to mzML first.
+
+## 1. Install Docker {#install-docker}
+
+::: {.panel-tabset group="os"}
+
+### macOS
+
+1. Install Apple's command-line tools, which include `git`. If you already
+   have them, the command says so.
+
+    ```bash
+    xcode-select --install
+    ```
+
+2. Install [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/)
+   for your chip (Apple silicon or Intel) and start it.
+
+3. **On Apple silicon**, open Docker Desktop's *Settings* > *General* and
+   make sure that
+   [**Use Rosetta for x86_64/amd64 emulation on Apple Silicon**](https://docs.docker.com/desktop/settings-and-maintenance/settings/)
+   is turned on, because the MS-DIAL image is built for x86-64 only.
+   This setting needs *Apple Virtualization framework* as the virtual machine manager,
+   because [Docker VMM does not support Rosetta](https://docs.docker.com/desktop/features/vmm/).
+
+### Ubuntu
+
+1. Install `git` and `curl`:
+
+    ```bash
+    sudo apt update && sudo apt install -y git curl
+    ```
+
+2. Install Docker Engine from Docker's `apt` repository, following
+   [Docker's instructions for Ubuntu](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository).
+
+3. Let your user run `docker` without `sudo`, because Galaxy calls it that
+   way. Then log out and back in.
+
+    ```bash
+    sudo usermod -aG docker "$USER"
+    ```
+
+    Members of the `docker` group effectively have
+    [root privileges](https://docs.docker.com/engine/install/linux-postinstall/)
+    on the computer.
+
+4. **On an ARM computer only**, add emulation for x86-64 images. Repeat this
+   after a reboot.
+
+    ```bash
+    docker run --privileged --rm tonistiigi/binfmt --install amd64
+    ```
+
+:::
+
+Check that Docker can run MS-DIAL. This also downloads the image, so the
+first Galaxy job does not have to wait for it.
+
+```bash
+docker run --rm --platform linux/amd64 \
+  ghcr.io/systemsomicslab/msdial-console:5.5.261105-r3 \
+  /opt/msdial/MSDIALCUI --version
+```
+
+The command prints `5.5.261208` and a commit number. The image packages
+MS-DIAL 5.5.261105, and the last part of the printed version is the date
+of the rebuild.
+
+## 2. Install Planemo {#install-planemo}
+
+Install [uv](https://docs.astral.sh/uv/), which manages Python and Python
+programs:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Open a new terminal so that `uv` is found, then install Planemo:
+
+```bash
+uv tool install --python 3.12 planemo
+```
+
+## 3. Get Galaxy and the MS-DIAL tool {#get-galaxy}
+
+Create a working folder and download Galaxy 26.1 into it:
+
+```bash
+mkdir -p ~/msdial-galaxy && cd ~/msdial-galaxy
+```
+
+```bash
+git clone --depth 1 --branch release_26.1 https://github.com/galaxyproject/galaxy.git
+```
+
+Create the Python environment that Galaxy will run in. Planemo uses it
+because it is named `.venv` and is in the Galaxy folder.
+
+```bash
+uv venv --python 3.12 galaxy/.venv
+```
+
+Download the MS-DIAL tool:
+
+```bash
+git clone --depth 1 --branch codex/add-msdial-console https://github.com/kozo2/tools-metabolomics.git
+```
+
+Create a Planemo *profile*. It keeps your histories and datasets between
+sessions. Without one, Planemo deletes them when Galaxy stops.
+
+```bash
+planemo profile_create msdial
+```
+
+## 4. Start Galaxy {#start-galaxy}
+
+Make sure Docker is running, then start Galaxy from the working folder:
+
+```bash
+cd ~/msdial-galaxy
+```
+
+```bash
+GALAXY_SLOTS=4 planemo serve --profile msdial --galaxy_root galaxy \
+  --docker --no_dependency_resolution \
+  tools-metabolomics/tools/msdial_console
+```
+
+| Part of the command | Meaning |
+|------------------------------|------------------------------------------|
+| `GALAXY_SLOTS=4` | CPU cores for each MS-DIAL job. Without it, a job gets one. |
+| `--profile msdial` | Use the profile from step 3. |
+| `--galaxy_root galaxy` | Run the Galaxy downloaded in step 3. |
+| `--docker` | Run tools in their Docker image. |
+| `--no_dependency_resolution` | Do not look for Conda packages. |
+| `tools-metabolomics/…` | The tool to show in Galaxy. |
+
+Set `GALAXY_SLOTS` no higher than the number of CPUs that Docker can use, or
+every job fails. This command prints that number:
+
+```bash
+docker info --format '{{.NCPU}}'
+```
+
+The first start installs Galaxy's Python packages and takes a few minutes.
+Later starts take well under a minute. Galaxy is ready when the terminal
+shows `Application startup complete`. Then open <http://127.0.0.1:9090>.
+You are already signed in, as the user `planemo`.
+
+::: {.callout-important}
+**On the very first start, wait for that message and open Galaxy in a single
+tab.** Galaxy creates your user on the first page request. Several requests
+at once can create it incorrectly and cause server errors.
+:::
+
+![The MS-DIAL form in Galaxy, with a finished run in the history on the right](images/Galaxy/msdial_console_form.jpg){fig-alt="Galaxy in a browser. The tool panel on the left lists MS-DIAL and Upload File. The MS-DIAL form in the middle has PestMix1_DDA.mzML selected as the LC-MS run. The history on the right lists the five outputs of a finished run."}
+
+To **stop** Galaxy, press `Ctrl`+`C` in the terminal. To start it again,
+repeat the two commands above.
+
+## 5. Run MS-DIAL {#run-msdial}
+
+This example processes one public run, a pesticide mix measured in positive
+ion mode with data-dependent acquisition (DDA)
+([doi:10.5281/zenodo.20729093](https://doi.org/10.5281/zenodo.20729093), 40 MB).
+
+1. Click **Upload** in the bar on the left, then **Paste/Fetch data**, and
+   paste this address. For your own files, click **Choose local file**
+   instead.
+
+    ```
+    https://zenodo.org/records/20729093/files/PestMix1_DDA.mzML
+    ```
+
+2. Click **Start**, then **Close**. Wait until the dataset turns green in the
+   history on the right.
+
+3. Click **Tools**, then **MS-DIAL**. The run is already selected under
+   *LC-MS runs (mzML)*. To process several runs together, select them all
+   here.
+
+4. Set *Ion mode*, *Acquisition type* and the *MS1* and *MS2 data type* to
+   match your data. The defaults (positive, DDA, centroid) fit this example.
+
+5. Click **Run Tool**. The outputs turn green when the job is done.
+
+*Peak detection*, *Alignment* and *MSP library matching* hold further
+settings, such as the minimum peak height. All other settings keep the
+MS-DIAL defaults. For anything the form does not offer, such as GC-MS data
+or an LBM lipid library, use the [Console app](consoleapp.qmd) directly.
+
+### Outputs
+
+::: {.table-responsive role="region" aria-label="Outputs in Galaxy" tabindex="0"}
+
+| Output in Galaxy | Console app file | Contents |
+|------------------|------------------|--------------------------------------|
+| aligned features (mzTab-M) | [`.mzTab`](consoleapp.qmd#mztab-m-output) | Aligned features, abundances and identification evidence |
+| peak heights | `_Height.txt` | One row per aligned feature, one intensity column per run |
+| aligned spectra (MSP) | `AlignResult-….mdmsp` | One representative spectrum per aligned feature |
+| peaks per run | `.mdpeak` | Collection of peak tables from before alignment, one per run |
+| spectra per run (MSP) | `.mdmsp` | Collection of peak spectra, one file per run |
+
+:::
+
+Click the name of a dataset to open it, and then the disk icon to download
+it. [Outputs of the Console app](consoleapp.qmd#outputs) describes the files.
+
+### Add a spectral library or a sample table {#datatypes}
+
+The form lists only datasets of the right **datatype**. Galaxy recognizes
+mzML files by itself, but it takes most MSP libraries and many small CSV
+files for plain text (`txt`), and those are then missing from the form.
+
+| File | Datatype to set |
+|------------------------|-----------------|
+| mzML run | none (detected) |
+| MSP library | `msp` |
+| CSV sample table | `csv` |
+
+In the upload window, change *Auto-detect* next to the file to this datatype
+before you click **Start**. For a dataset that is already in the history,
+click its pencil icon, open the **Datatypes** tab, choose the *New Type* and
+click **Save**.
+
+- **Spectral library:** select it under *MS/MS reference library (MSP)* to
+  annotate features by their MS/MS spectra.
+
+- **Sample table:** select it under *Sample table (MS-DIAL input CSV)* to
+  give each run its sample type, class or injection order. For two runs named
+  `peak.mzML` and `peak_2.mzML`, it can be as short as this:
+
+    ```{.csv .default}
+    file_path,file_type,class_id
+    peak.mzML,Sample,plasma
+    peak_2.mzML,QC,pool
+    ```
+
+  The columns are those of the [input CSV format](consoleapp.qmd#input-csv-format),
+  with these differences in Galaxy:
+
+    - `file_path` is matched to the name of the run in the history. Any
+      folder in it is ignored.
+    - Every selected run must be listed exactly once, and no two selected
+      runs may share a name.
+    - `file_name` is ignored. Samples are named after the runs in the
+      history.
+    - An unrecognized `acquisition_type`, such as `DIA`, stops the job
+      instead of selecting `DDA`. An empty one takes the acquisition type
+      chosen in the form.
+
+The tool's own small test files are in
+`tools-metabolomics/tools/msdial_console/test-data/`. For a quick trial of
+library matching, upload `peak.mzML` and `example.msp`. The mzTab-M output
+then contains `Test compound`.
+
+## If something goes wrong {#troubleshooting}
+
+To read the messages of a failed job, click the red dataset and then its
+*Dataset Details* icon, and open *Tool Standard Error*.
+
+`exec format error`
+: Docker cannot run x86-64 images. Set up emulation as described in
+  [step 1](#install-docker).
+
+`The requested image's platform (linux/amd64) does not match …`
+: This is only a warning. It is expected on Apple silicon and other ARM
+  computers.
+
+`range of CPUs is from 0.01 to …`
+: `GALAXY_SLOTS` is higher than the number of CPUs that Docker can use.
+  Stop Galaxy and start it with a lower value.
+
+`Cannot connect to the Docker daemon` or `permission denied`
+: Docker is not running, or, on Ubuntu, your user is not in the `docker`
+  group yet. The command in [step 1](#install-docker) that prints the
+  MS-DIAL version must work without `sudo`.
+
+`ensurepip is not available` when Galaxy starts
+: The Python environment in the Galaxy folder is missing. Run the `uv venv`
+  command of [step 3](#get-galaxy) and start Galaxy again.
+
+A file is missing from the form
+: Its datatype is wrong. See
+  [Add a spectral library or a sample table](#datatypes).
+
+`Sample table: …`
+: The sample table does not fit the selected runs. The rest of the message
+  names the row or the run.
+
+Port 9090 is in use
+: Add `--port 9091` to the `planemo serve` command and open
+  <http://127.0.0.1:9091>.
+
+Server errors after the first start
+: Stop Galaxy, run `planemo profile_delete msdial`, which **deletes all
+  histories and datasets of this Galaxy**, and create the profile again.
+  Then open Galaxy in a single tab.
+
+To find out whether a problem lies in your setup or in your data, stop Galaxy
+and run the first of the tool's own tests in `~/msdial-galaxy`:
+
+```bash
+planemo test --galaxy_root galaxy \
+  --docker --no_dependency_resolution --test_index 1 \
+  tools-metabolomics/tools/msdial_console
+```
+
+If it reports `passed`, Galaxy, Docker and MS-DIAL work together.
+
+## Update or remove
+
+To update the MS-DIAL tool, stop Galaxy, run this command in
+`~/msdial-galaxy` and start Galaxy again:
+
+```bash
+git -C tools-metabolomics pull
+```
+
+To remove Galaxy, delete the profile, **including all its histories and
+datasets**, then the working folder and the MS-DIAL image:
+
+```bash
+planemo profile_delete msdial
+```
+
+```bash
+rm -rf ~/msdial-galaxy
+```
+
+```bash
+docker image rm ghcr.io/systemsomicslab/msdial-console:5.5.261105-r3
+```
+
+`uv tool uninstall planemo` removes Planemo.
