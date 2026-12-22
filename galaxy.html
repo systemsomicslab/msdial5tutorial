@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Console app in Galaxy – MS-DIAL 5 tutorial</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a3e212a3e88ec142cac90d7a5c41b7af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">MS-DIAL 5 tutorial</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./lipidomics.html"> 
+<span class="menu-text">Lipidomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./metabolomics.html"> 
+<span class="menu-text">Metabolomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./proteomics.html"> 
+<span class="menu-text">Proteomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./imaging.html"> 
+<span class="menu-text">Mass spectrometry imaging</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./consoleapp.html"> 
+<span class="menu-text">Console app</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./galaxy.html" aria-current="page"> 
+<span class="menu-text">Console app in Galaxy</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-utilities" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Utilities</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-utilities">    
+        <li>
+    <a class="dropdown-item" href="./utils.html">
+ <span class="dropdown-text">Other utilities</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./duplicate_alignment_spotfeature.html">
+ <span class="dropdown-text">Duplicate alignment spot feature to separate isomers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Determining MS data types.html">
+ <span class="dropdown-text">Determining Mass Spectrometry (MS) Data Types in MS-Dial: Centroid or Profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Determine the optimal minimum peak height.html">
+ <span class="dropdown-text">Determining optimal minimum peak height</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./Explanation on each parameter of MS-Dial 5.html">
+ <span class="dropdown-text">Tutorial on MS-Dial 5</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link active" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#install-docker" id="toc-install-docker" class="nav-link" data-scroll-target="#install-docker">1. Install Docker</a></li>
+  <li><a href="#install-planemo" id="toc-install-planemo" class="nav-link" data-scroll-target="#install-planemo">2. Install Planemo</a></li>
+  <li><a href="#get-galaxy" id="toc-get-galaxy" class="nav-link" data-scroll-target="#get-galaxy">3. Get Galaxy and the MS-DIAL tool</a></li>
+  <li><a href="#start-galaxy" id="toc-start-galaxy" class="nav-link" data-scroll-target="#start-galaxy">4. Start Galaxy</a></li>
+  <li><a href="#run-msdial" id="toc-run-msdial" class="nav-link" data-scroll-target="#run-msdial">5. Run MS-DIAL</a>
+  <ul class="collapse">
+  <li><a href="#outputs" id="toc-outputs" class="nav-link" data-scroll-target="#outputs">Outputs</a></li>
+  <li><a href="#datatypes" id="toc-datatypes" class="nav-link" data-scroll-target="#datatypes">Add a spectral library or a sample table</a></li>
+  </ul></li>
+  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">If something goes wrong</a></li>
+  <li><a href="#update-or-remove" id="toc-update-or-remove" class="nav-link" data-scroll-target="#update-or-remove">Update or remove</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Console app in Galaxy</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="https://galaxyproject.org/">Galaxy</a> is a web platform for running command-line tools from forms in the browser. The Galaxy tool <a href="https://github.com/kozo2/tools-metabolomics/tree/codex/add-msdial-console/tools/msdial_console"><code>msdial_console</code></a> runs the <a href="./consoleapp.html">MS-DIAL Console app</a> on LC-MS data without a method file or a command line.</p>
+<p>This page shows how to start Galaxy on your own Mac or Ubuntu computer and run MS-DIAL in it. <a href="https://planemo.readthedocs.io/">Planemo</a>, the Galaxy project’s tool development kit, configures Galaxy and adds the MS-DIAL tool to it. The result is a single-user Galaxy that only your own computer can reach.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The tool is under review in <a href="https://github.com/workflow4metabolomics/tools-metabolomics/pull/424">workflow4metabolomics/tools-metabolomics#424</a>, so this page takes it from the branch of that pull request. Once it is merged, clone <code>https://github.com/workflow4metabolomics/tools-metabolomics.git</code> in <a href="#get-galaxy">step 3</a> instead, without the <code>--branch</code> option.</p>
+</div>
+</div>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<ul>
+<li><strong>Computer:</strong> a Mac, or a PC with Ubuntu 22.04 or later. Galaxy, Planemo and the MS-DIAL image take about 2 GB of disk space, plus Docker itself.</li>
+<li><strong>Docker:</strong> required. The tool runs MS-DIAL in a Docker image and has no Conda package to fall back on.</li>
+<li><strong>Data:</strong> centroid or profile LC-MS runs in <strong>mzML</strong> format. The image holds the MS-DIAL build without vendor libraries, so convert <code>.raw</code>, <code>.wiff</code> or <code>.d</code> data to mzML first.</li>
+</ul>
+</section>
+<section id="install-docker" class="level2">
+<h2 class="anchored" data-anchor-id="install-docker">1. Install Docker</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="os">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">macOS</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Ubuntu</a></li></ul>
+<div class="tab-content" data-group="os">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<ol type="1">
+<li><p>Install Apple’s command-line tools, which include <code>git</code>. If you already have them, the command says so.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">xcode-select</span> <span class="at">--install</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Install <a href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop</a> for your chip (Apple silicon or Intel) and start it.</p></li>
+<li><p><strong>On Apple silicon</strong>, open Docker Desktop’s <em>Settings</em> &gt; <em>General</em> and make sure that <a href="https://docs.docker.com/desktop/settings-and-maintenance/settings/"><strong>Use Rosetta for x86_64/amd64 emulation on Apple Silicon</strong></a> is turned on, because the MS-DIAL image is built for x86-64 only. This setting needs <em>Apple Virtualization framework</em> as the virtual machine manager, because <a href="https://docs.docker.com/desktop/features/vmm/">Docker VMM does not support Rosetta</a>.</p></li>
+</ol>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<ol type="1">
+<li><p>Install <code>git</code> and <code>curl</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> apt install <span class="at">-y</span> git curl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Install Docker Engine from Docker’s <code>apt</code> repository, following <a href="https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository">Docker’s instructions for Ubuntu</a>.</p></li>
+<li><p>Let your user run <code>docker</code> without <code>sudo</code>, because Galaxy calls it that way. Then log out and back in.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> usermod <span class="at">-aG</span> docker <span class="st">"</span><span class="va">$USER</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Members of the <code>docker</code> group effectively have <a href="https://docs.docker.com/engine/install/linux-postinstall/">root privileges</a> on the computer.</p></li>
+<li><p><strong>On an ARM computer only</strong>, add emulation for x86-64 images. Repeat this after a reboot.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--privileged</span> <span class="at">--rm</span> tonistiigi/binfmt <span class="at">--install</span> amd64</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ol>
+</div>
+</div>
+</div>
+<p>Check that Docker can run MS-DIAL. This also downloads the image, so the first Galaxy job does not have to wait for it.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">--platform</span> linux/amd64 <span class="dt">\</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  ghcr.io/systemsomicslab/msdial-console:5.5.261105-r3 <span class="dt">\</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  /opt/msdial/MSDIALCUI <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The command prints <code>5.5.261208</code> and a commit number. The image packages MS-DIAL 5.5.261105, and the last part of the printed version is the date of the rebuild.</p>
+</section>
+<section id="install-planemo" class="level2">
+<h2 class="anchored" data-anchor-id="install-planemo">2. Install Planemo</h2>
+<p>Install <a href="https://docs.astral.sh/uv/">uv</a>, which manages Python and Python programs:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-LsSf</span> https://astral.sh/uv/install.sh <span class="kw">|</span> <span class="fu">sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Open a new terminal so that <code>uv</code> is found, then install Planemo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> tool install <span class="at">--python</span> 3.12 planemo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="get-galaxy" class="level2">
+<h2 class="anchored" data-anchor-id="get-galaxy">3. Get Galaxy and the MS-DIAL tool</h2>
+<p>Create a working folder and download Galaxy 26.1 into it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/msdial-galaxy <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> ~/msdial-galaxy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 <span class="at">--branch</span> release_26.1 https://github.com/galaxyproject/galaxy.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Create the Python environment that Galaxy will run in. Planemo uses it because it is named <code>.venv</code> and is in the Galaxy folder.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> venv <span class="at">--python</span> 3.12 galaxy/.venv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Download the MS-DIAL tool:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 <span class="at">--branch</span> codex/add-msdial-console https://github.com/kozo2/tools-metabolomics.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Create a Planemo <em>profile</em>. It keeps your histories and datasets between sessions. Without one, Planemo deletes them when Galaxy stops.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">planemo</span> profile_create msdial</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="start-galaxy" class="level2">
+<h2 class="anchored" data-anchor-id="start-galaxy">4. Start Galaxy</h2>
+<p>Make sure Docker is running, then start Galaxy from the working folder:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/msdial-galaxy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="va">GALAXY_SLOTS</span><span class="op">=</span>4 <span class="ex">planemo</span> serve <span class="at">--profile</span> msdial <span class="at">--galaxy_root</span> galaxy <span class="dt">\</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--docker</span> <span class="at">--no_dependency_resolution</span> <span class="dt">\</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  tools-metabolomics/tools/msdial_console</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 41%">
+<col style="width: 58%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part of the command</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GALAXY_SLOTS=4</code></td>
+<td>CPU cores for each MS-DIAL job. Without it, a job gets one.</td>
+</tr>
+<tr class="even">
+<td><code>--profile msdial</code></td>
+<td>Use the profile from step 3.</td>
+</tr>
+<tr class="odd">
+<td><code>--galaxy_root galaxy</code></td>
+<td>Run the Galaxy downloaded in step 3.</td>
+</tr>
+<tr class="even">
+<td><code>--docker</code></td>
+<td>Run tools in their Docker image.</td>
+</tr>
+<tr class="odd">
+<td><code>--no_dependency_resolution</code></td>
+<td>Do not look for Conda packages.</td>
+</tr>
+<tr class="even">
+<td><code>tools-metabolomics/…</code></td>
+<td>The tool to show in Galaxy.</td>
+</tr>
+</tbody>
+</table>
+<p>Set <code>GALAXY_SLOTS</code> no higher than the number of CPUs that Docker can use, or every job fails. This command prints that number:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> info <span class="at">--format</span> <span class="st">'{{.NCPU}}'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first start installs Galaxy’s Python packages and takes a few minutes. Later starts take well under a minute. Galaxy is ready when the terminal shows <code>Application startup complete</code>. Then open <a href="http://127.0.0.1:9090" class="uri">http://127.0.0.1:9090</a>. You are already signed in, as the user <code>planemo</code>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>On the very first start, wait for that message and open Galaxy in a single tab.</strong> Galaxy creates your user on the first page request. Several requests at once can create it incorrectly and cause server errors.</p>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Galaxy/msdial_console_form.jpg" class="img-fluid figure-img" alt="Galaxy in a browser. The tool panel on the left lists MS-DIAL and Upload File. The MS-DIAL form in the middle has PestMix1_DDA.mzML selected as the LC-MS run. The history on the right lists the five outputs of a finished run."></p>
+<figcaption>The MS-DIAL form in Galaxy, with a finished run in the history on the right</figcaption>
+</figure>
+</div>
+<p>To <strong>stop</strong> Galaxy, press <code>Ctrl</code>+<code>C</code> in the terminal. To start it again, repeat the two commands above.</p>
+</section>
+<section id="run-msdial" class="level2">
+<h2 class="anchored" data-anchor-id="run-msdial">5. Run MS-DIAL</h2>
+<p>This example processes one public run, a pesticide mix measured in positive ion mode with data-dependent acquisition (DDA) (<a href="https://doi.org/10.5281/zenodo.20729093">doi:10.5281/zenodo.20729093</a>, 40 MB).</p>
+<ol type="1">
+<li><p>Click <strong>Upload</strong> in the bar on the left, then <strong>Paste/Fetch data</strong>, and paste this address. For your own files, click <strong>Choose local file</strong> instead.</p>
+<pre><code>https://zenodo.org/records/20729093/files/PestMix1_DDA.mzML</code></pre></li>
+<li><p>Click <strong>Start</strong>, then <strong>Close</strong>. Wait until the dataset turns green in the history on the right.</p></li>
+<li><p>Click <strong>Tools</strong>, then <strong>MS-DIAL</strong>. The run is already selected under <em>LC-MS runs (mzML)</em>. To process several runs together, select them all here.</p></li>
+<li><p>Set <em>Ion mode</em>, <em>Acquisition type</em> and the <em>MS1</em> and <em>MS2 data type</em> to match your data. The defaults (positive, DDA, centroid) fit this example.</p></li>
+<li><p>Click <strong>Run Tool</strong>. The outputs turn green when the job is done.</p></li>
+</ol>
+<p><em>Peak detection</em>, <em>Alignment</em> and <em>MSP library matching</em> hold further settings, such as the minimum peak height. All other settings keep the MS-DIAL defaults. For anything the form does not offer, such as GC-MS data or an LBM lipid library, use the <a href="./consoleapp.html">Console app</a> directly.</p>
+<section id="outputs" class="level3">
+<h3 class="anchored" data-anchor-id="outputs">Outputs</h3>
+<div class="table-responsive" role="region" aria-label="Outputs in Galaxy" tabindex="0">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Output in Galaxy</th>
+<th>Console app file</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>aligned features (mzTab-M)</td>
+<td><a href="./consoleapp.html#mztab-m-output"><code>.mzTab</code></a></td>
+<td>Aligned features, abundances and identification evidence</td>
+</tr>
+<tr class="even">
+<td>peak heights</td>
+<td><code>_Height.txt</code></td>
+<td>One row per aligned feature, one intensity column per run</td>
+</tr>
+<tr class="odd">
+<td>aligned spectra (MSP)</td>
+<td><code>AlignResult-….mdmsp</code></td>
+<td>One representative spectrum per aligned feature</td>
+</tr>
+<tr class="even">
+<td>peaks per run</td>
+<td><code>.mdpeak</code></td>
+<td>Collection of peak tables from before alignment, one per run</td>
+</tr>
+<tr class="odd">
+<td>spectra per run (MSP)</td>
+<td><code>.mdmsp</code></td>
+<td>Collection of peak spectra, one file per run</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Click the name of a dataset to open it, and then the disk icon to download it. <a href="./consoleapp.html#outputs">Outputs of the Console app</a> describes the files.</p>
+</section>
+<section id="datatypes" class="level3">
+<h3 class="anchored" data-anchor-id="datatypes">Add a spectral library or a sample table</h3>
+<p>The form lists only datasets of the right <strong>datatype</strong>. Galaxy recognizes mzML files by itself, but it takes most MSP libraries and many small CSV files for plain text (<code>txt</code>), and those are then missing from the form.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Datatype to set</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mzML run</td>
+<td>none (detected)</td>
+</tr>
+<tr class="even">
+<td>MSP library</td>
+<td><code>msp</code></td>
+</tr>
+<tr class="odd">
+<td>CSV sample table</td>
+<td><code>csv</code></td>
+</tr>
+</tbody>
+</table>
+<p>In the upload window, change <em>Auto-detect</em> next to the file to this datatype before you click <strong>Start</strong>. For a dataset that is already in the history, click its pencil icon, open the <strong>Datatypes</strong> tab, choose the <em>New Type</em> and click <strong>Save</strong>.</p>
+<ul>
+<li><p><strong>Spectral library:</strong> select it under <em>MS/MS reference library (MSP)</em> to annotate features by their MS/MS spectra.</p></li>
+<li><p><strong>Sample table:</strong> select it under <em>Sample table (MS-DIAL input CSV)</em> to give each run its sample type, class or injection order. For two runs named <code>peak.mzML</code> and <code>peak_2.mzML</code>, it can be as short as this:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode csv default code-with-copy"><code class="sourceCode default"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>file_path,file_type,class_id</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>peak.mzML,Sample,plasma</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>peak_2.mzML,QC,pool</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The columns are those of the <a href="./consoleapp.html#input-csv-format">input CSV format</a>, with these differences in Galaxy:</p>
+<ul>
+<li><code>file_path</code> is matched to the name of the run in the history. Any folder in it is ignored.</li>
+<li>Every selected run must be listed exactly once, and no two selected runs may share a name.</li>
+<li><code>file_name</code> is ignored. Samples are named after the runs in the history.</li>
+<li>An unrecognized <code>acquisition_type</code>, such as <code>DIA</code>, stops the job instead of selecting <code>DDA</code>. An empty one takes the acquisition type chosen in the form.</li>
+</ul></li>
+</ul>
+<p>The tool’s own small test files are in <code>tools-metabolomics/tools/msdial_console/test-data/</code>. For a quick trial of library matching, upload <code>peak.mzML</code> and <code>example.msp</code>. The mzTab-M output then contains <code>Test compound</code>.</p>
+</section>
+</section>
+<section id="troubleshooting" class="level2">
+<h2 class="anchored" data-anchor-id="troubleshooting">If something goes wrong</h2>
+<p>To read the messages of a failed job, click the red dataset and then its <em>Dataset Details</em> icon, and open <em>Tool Standard Error</em>.</p>
+<dl>
+<dt><code>exec format error</code></dt>
+<dd>
+Docker cannot run x86-64 images. Set up emulation as described in <a href="#install-docker">step 1</a>.
+</dd>
+<dt><code>The requested image's platform (linux/amd64) does not match …</code></dt>
+<dd>
+This is only a warning. It is expected on Apple silicon and other ARM computers.
+</dd>
+<dt><code>range of CPUs is from 0.01 to …</code></dt>
+<dd>
+<code>GALAXY_SLOTS</code> is higher than the number of CPUs that Docker can use. Stop Galaxy and start it with a lower value.
+</dd>
+<dt><code>Cannot connect to the Docker daemon</code> or <code>permission denied</code></dt>
+<dd>
+Docker is not running, or, on Ubuntu, your user is not in the <code>docker</code> group yet. The command in <a href="#install-docker">step 1</a> that prints the MS-DIAL version must work without <code>sudo</code>.
+</dd>
+<dt><code>ensurepip is not available</code> when Galaxy starts</dt>
+<dd>
+The Python environment in the Galaxy folder is missing. Run the <code>uv venv</code> command of <a href="#get-galaxy">step 3</a> and start Galaxy again.
+</dd>
+<dt>A file is missing from the form</dt>
+<dd>
+Its datatype is wrong. See <a href="#datatypes">Add a spectral library or a sample table</a>.
+</dd>
+<dt><code>Sample table: …</code></dt>
+<dd>
+The sample table does not fit the selected runs. The rest of the message names the row or the run.
+</dd>
+<dt>Port 9090 is in use</dt>
+<dd>
+Add <code>--port 9091</code> to the <code>planemo serve</code> command and open <a href="http://127.0.0.1:9091" class="uri">http://127.0.0.1:9091</a>.
+</dd>
+<dt>Server errors after the first start</dt>
+<dd>
+Stop Galaxy, run <code>planemo profile_delete msdial</code>, which <strong>deletes all histories and datasets of this Galaxy</strong>, and create the profile again. Then open Galaxy in a single tab.
+</dd>
+</dl>
+<p>To find out whether a problem lies in your setup or in your data, stop Galaxy and run the first of the tool’s own tests in <code>~/msdial-galaxy</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">planemo</span> test <span class="at">--galaxy_root</span> galaxy <span class="dt">\</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--docker</span> <span class="at">--no_dependency_resolution</span> <span class="at">--test_index</span> 1 <span class="dt">\</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  tools-metabolomics/tools/msdial_console</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If it reports <code>passed</code>, Galaxy, Docker and MS-DIAL work together.</p>
+</section>
+<section id="update-or-remove" class="level2">
+<h2 class="anchored" data-anchor-id="update-or-remove">Update or remove</h2>
+<p>To update the MS-DIAL tool, stop Galaxy, run this command in <code>~/msdial-galaxy</code> and start Galaxy again:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">-C</span> tools-metabolomics pull</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To remove Galaxy, delete the profile, <strong>including all its histories and datasets</strong>, then the working folder and the MS-DIAL image:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">planemo</span> profile_delete msdial</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> ~/msdial-galaxy</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> image rm ghcr.io/systemsomicslab/msdial-console:5.5.261105-r3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>uv tool uninstall planemo</code> removes Planemo.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/systemsomicslab\.github\.io\/msdial5tutorial\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
