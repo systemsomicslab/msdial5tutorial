@@ -12,6 +12,7 @@ website:
       - proteomics.qmd
       - imaging.qmd
       - consoleapp.qmd
+      - galaxy.qmd
       - text: "Utilities"
         menu:
           - utils.qmd
