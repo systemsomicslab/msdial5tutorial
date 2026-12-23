@@ -516,7 +516,7 @@ A row stays only when the peak was found in at least this share of **all** files
 - **Larger:** to remove rows that come from single files.
 - **Smaller:** 0 keeps everything. A compound that exists only in a small group is lost with a large value; use the next setting then.
 
-**Take care.** In the settings window the number counts only a hundredth at present: 50 works like 0.5 %, so the box has practically no effect. In a method file 50 is 50 %.
+**Take care with versions up to 5.5.261105.** In their settings window the number counts only a hundredth: 50 works like 0.5 %, so the box has practically no effect. Later versions take the number as you type it, and then the same 50 removes many more rows. In a method file 50 has always been 50 %.
 
 **How to see that it is wrong.** Marker compounds of one group are missing in the table.
 
@@ -538,7 +538,7 @@ A row stays when at least one class has the peak in this share of its files. It 
 - **Larger:** 50 to 80 is common when you compare groups.
 - **Smaller:** 0 switches it off.
 
-**Take care.** In the settings window the number counts only a hundredth at present: 50 works like 0.5 %, so the box has practically no effect. In a method file 50 is 50 %.
+**Take care with versions up to 5.5.261105.** In their settings window the number counts only a hundredth: 50 works like 0.5 %, so the box has practically no effect. Later versions take the number as you type it, and then the same 50 removes many more rows. In a method file 50 has always been 50 %.
 
 **How to see that it is wrong.** Rows with many empty places remain (too small), or known compounds of a small group are gone (too large).
 
