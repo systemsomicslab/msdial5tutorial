@@ -44,7 +44,7 @@ $$S/N = \frac{I_\text{top} - I_\text{low}}{\max(1, N)}$$
 
 {{< setting minimum-peak-height >}}
 
-The lowest peak that you want to keep, measured from the edges of the peak to its top, not from zero. No other setting changes the number of peaks and the run time as much. Counts differ a hundredfold between instruments, so the default cannot fit all. Values around 1000 are common for a Q-TOF, and 10 000 or more for an Orbitrap.
+The lowest peak that you want to keep, measured from the edges of the peak to its top, not from zero. No other setting changes the number of peaks and the run time as much. Counts differ a hundredfold between instruments, so the default cannot fit all. Values around 1000 are common for a Q-TOF, and 10 000 or more for an Orbitrap. In imaging the peaks are found in the sum of all pixels, so there the right value grows with the size of the image.
 
 - **Larger:** when most peaks look like noise, when a file has many more peaks than you expect, or when the run takes too long.
 - **Smaller:** when compounds that you can see in the raw data are missing from the peak list.

@@ -16,3 +16,10 @@ details.maths mjx-container[display="true"] { overflow-x: auto; overflow-y: hidd
 
 /* A link to one setting: keep its heading clear of the fixed menu. */
 main section[id] { scroll-margin-top: 5rem; }
+
+/* Tables: a link breaks between words only, and on a phone a table that is too wide scrolls sideways. */
+.table a { word-break: normal; }
+@media (max-width: 575.98px) {
+  main .table { display: block; overflow-x: auto; font-size: 0.9rem; }
+  main .table > :not(caption) > * > * { padding: 0.4rem 0.35rem; }
+}
