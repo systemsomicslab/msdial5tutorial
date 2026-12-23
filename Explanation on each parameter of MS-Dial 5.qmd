@@ -204,7 +204,7 @@ The following sections will provide detailed instructions on how to set each par
 
 **Sigma window value:** The sigma window value is highly affected by the resolution of deconvolutions. A higher value (0.7-1.0) will reduce the peak top resolutions, i.e. the number of resolved peaks will be decreased. On the other hand, a lower value (0.1-0.3) may also recognize many noise chromatographic peaks. In our demo data, we have chosen 0.5. The value is used for DIA and GC-MS data only; it has no effect on data-dependent (DDA) files.
 
-**MS/MS Abundance Cut-off:** MS/MS Abundance Cut-off refers to the minimum intensity level of the MS/MS (tandem mass spectrometry) signals that must be reached for a fragment ion to be considered significant and included in the analysis. It is most important for data-independent (DIA) data sets, where it also shortens the run. The cut-off filters the spectra of data-dependent files too, so you may set a value there to reduce the noise.
+**MS/MS Abundance Cut-off:** MS/MS Abundance Cut-off refers to the minimum intensity level of the MS/MS (tandem mass spectrometry) signals that must be reached for a fragment ion to be considered significant and included in the analysis. Set it just above the noise in your MS/MS spectra, which often looks like a barcode: a row of many low ions of nearly the same height. This helps for data-dependent (DDA) and data-independent (DIA) files alike. For DIA files it also shortens the run.
 
 **Exclude after precursor ion:** If you want to remove the product ions after the focused precursor ion (recommended for metabolomics and lipidomics), check this box.
 

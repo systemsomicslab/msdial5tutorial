@@ -17,6 +17,18 @@ import urllib.parse
 
 HERE = pathlib.Path(__file__).resolve().parent
 FIELDS = ("slug", "page", "file", "url", "title", "label", "projects", "default", "tier", "since", "works")
+COLUMNS = ("LC-MS lipidomics", "LC-MS metabolomics")  # of the LC-MS table in index.qmd
+
+
+def check_marks(settings, index):
+    """The marks of the LC-MS table and the field needed_for have to say the same."""
+    marks = {}
+    for row in re.findall(r"^\|.*\|$", index.split("{#lc-ms}")[1].split("\n### ")[0], re.M):
+        name, _, *columns = [cell.strip() for cell in row.strip("|").split("|")]
+        for link in re.findall(r"\]\(([^)]+)\)", name):
+            marks[link] = [c for c, mark in zip(COLUMNS, columns) if mark == "●"]
+    return [f"index.qmd: the marks of {s['slug']} do not fit its needed_for in parameters.json" for s in settings
+            if marks.get(f"{s['file']}.qmd#{s['slug']}", []) != s["needed_for"]]
 
 
 def check_sources(settings):
@@ -50,7 +62,7 @@ def check_sources(settings):
     for s in settings:
         if s["tier"] == "basic" and f"({s['file']}.qmd#{s['slug']})" not in index:
             problems.append(f"index.qmd: no link to {s['slug']}, which is usually needed")
-    return problems
+    return problems + check_marks(settings, index)
 
 
 class Page(html.parser.HTMLParser):
