@@ -13,3 +13,6 @@ details.maths { border-left: 3px solid #d5d9de; padding: 0.1rem 0 0.1rem 1rem; m
 details.maths > summary { cursor: pointer; color: #5a5f66; }
 details.maths[open] > summary { margin-bottom: 0.6rem; }
 details.maths mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+/* A link to one setting: keep its heading clear of the fixed menu. */
+main section[id] { scroll-margin-top: 5rem; }
