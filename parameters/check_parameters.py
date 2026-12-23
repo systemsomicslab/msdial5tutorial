@@ -27,6 +27,8 @@ def check_sources(settings):
         problems += [f"parameters.json: {s['slug']} has no {f}" for f in FIELDS if not s.get(f)]
         if s["url"] != f"parameters/{s['file']}.html#{s['slug']}":
             problems.append(f"parameters.json: the url of {s['slug']} does not fit its file")
+        if s.get("unit") == "of 1000" and s.get("method_file_key") and "takes a fraction" not in (s.get("method_file_note") or ""):
+            problems.append(f"parameters.json: {s['slug']} does not say that its key takes a fraction of 1, not of 1000")
     index = (HERE / "index.qmd").read_text(encoding="utf-8")
     pages = {s["file"]: s["page"] for s in settings}
     for file, page in pages.items():
