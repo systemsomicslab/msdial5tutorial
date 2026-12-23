@@ -14,13 +14,15 @@ There is one page for each page of the settings window, and one entry for each s
 Two settings on the page [Measurement parameters](measurement-parameters.qmd) tell MS-DIAL how your data were measured. All files of one project must be of the same kind.
 
 | Your data | [Ionization type](measurement-parameters.qmd#ionization-type) | [Separation type](measurement-parameters.qmd#separation-type) | Then go to |
-|-------------------------|-----------------|--------------------------|----------------|
+|---|---|---|---|
 | **LC-MS/MS**; also CE, SFC, and GC-MS/MS with soft ionization | Soft ionization | Chromatography | [LC-MS](#lc-ms) |
 | **GC-MS** with electron ionization (EI) | Hard ionization | Chromatography (preset, the box is grey) | [GC-MS](#gc-ms) |
 | **Direct infusion** (DI-MS, no column) | Soft ionization | Direct infusion | [Direct infusion](#direct-infusion) |
 | **Ion mobility with LC** | Soft ionization | Chromatography, and tick Ion mobility | [Ion mobility](#ion-mobility) |
 | **Ion mobility without LC** | Soft ionization | Direct infusion, and tick Ion mobility | [Ion mobility](#ion-mobility) |
 | **Imaging** | Soft ionization | Direct infusion, and tick Imaging; tick Ion mobility too if your files hold it | [Imaging](#ion-mobility) |
+
+: {tbl-colwidths="[31,18,33,18]"}
 
 In the window, examples stand in brackets behind these names, for example "Chromatography (GC, LC, CE, or SFC)". Imaging can only be ticked after Direct infusion is chosen.
 
@@ -37,7 +39,7 @@ SWATH and AIF are the two kinds of **DIA** (data-independent). Every file starts
 ● = set or check it in every study. **MSP** is a text format for libraries of spectra. A **pooled QC** is a mixture of a little of every sample, measured again and again during the run.
 
 | Setting | What to do | Lipids | Metabolites |
-|---------------------------------|--------------------------------------------|:-------:|:-----------:|
+|---|---|:---:|:---:|
 | [Data type (MS1)](measurement-parameters.qmd#data-type-ms1) and [(MS/MS)](measurement-parameters.qmd#data-type-ms2) | Profile or centroid, as your files are | ● | ● |
 | [Ion mode](measurement-parameters.qmd#ion-mode) | Positive or negative | ● | ● |
 | [Target omics](measurement-parameters.qmd#target-omics) | Choose Lipidomics for lipids | ● | |
@@ -51,10 +53,12 @@ SWATH and AIF are the two kinds of **DIA** (data-independent). Every file starts
 | [Retention time tolerance of the alignment](alignment-parameters.qmd#alignment-rt-tolerance) | A little more than the shift between your files | ● | ● |
 | [Remove features based on blank information](alignment-parameters.qmd#blank-filter) | Switch it on when you measured blanks | ● | ● |
 
+: {tbl-colwidths="[31,46,9,14]"}
+
 ### GC-MS {#gc-ms}
 
 | Setting | What to do |
-|-----------------------------|---------------------------------------------------------------|
+|---|---|
 | [Data type (MS1)](measurement-parameters.qmd#data-type-ms1) | Profile or centroid, as your files are |
 | [Accurate MS](peak-detection.qmd#gcms-accuracy-type) | Check it for a TOF or an Orbitrap. Leave it unchecked for a quadrupole |
 | [Minimum peak height](peak-detection.qmd#minimum-peak-height) | Fit it to the noise of your instrument |
@@ -65,6 +69,8 @@ SWATH and AIF are the two kinds of **DIA** (data-independent). Every file starts
 | [Use RI or RT](alignment-parameters.qmd#gcms-alignment-index-type) of the alignment | RI when every file has its index table. A new project starts with RT |
 | [Index tolerance](alignment-parameters.qmd#gcms-alignment-ri-tolerance) or [time tolerance](alignment-parameters.qmd#alignment-rt-tolerance) of the alignment | Index: 20 for alkanes, 2000 to 3000 for FAMEs. Time: a little more than the shift between your files |
 
+: {tbl-colwidths="[32,68]"}
+
 Set the [reference file](alignment-parameters.qmd#alignment-reference-file) and the [blank filter](alignment-parameters.qmd#blank-filter) as for LC-MS.
 
 ### Direct infusion {#direct-infusion}
@@ -72,17 +78,21 @@ Set the [reference file](alignment-parameters.qmd#alignment-reference-file) and 
 Use the table for [LC-MS](#lc-ms). The retention time tolerance does not exist here, and two settings need special care:
 
 | Setting | What to do |
-|-----------------------------|---------------------------------------------------------------|
+|---|---|
 | [MS1 selection method](data-collection.qmd#ms1-selection-method) | Says which scans make the one MS1 spectrum of a file. TIC takes the one scan with the largest total signal. Take the average of all scans when the infusion was stable |
 | [Minimum peak height](peak-detection.qmd#minimum-peak-height) | Fit it after you have chosen the method above: in a sum of scans all peaks are higher |
+
+: {tbl-colwidths="[32,68]"}
 
 ### Ion mobility and imaging {#ion-mobility}
 
 | Your data | Set it like | And |
-|----------------------|----------------------|------------------------------------------------|
+|---|---|---|
 | **Ion mobility with LC** | [LC-MS](#lc-ms) | Choose your instrument under [Mobility type](mobility-parameters.qmd#ion-mobility-type) |
 | **Ion mobility without LC** | [Direct infusion](#direct-infusion) | Choose your instrument under [Mobility type](mobility-parameters.qmd#ion-mobility-type) |
 | **Imaging** | [Direct infusion](#direct-infusion) | Skip the MS1 selection method and the alignment page: images are not aligned. With ion mobility, choose the [Mobility type](mobility-parameters.qmd#ion-mobility-type) too |
+
+: {tbl-colwidths="[28,20,52]"}
 
 ### For all kinds of data {#all-data}
 
