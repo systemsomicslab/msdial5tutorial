@@ -81,7 +81,7 @@ Use the table for [LC-MS](#lc-ms). The retention time tolerance does not exist h
 
 | What | What to do |
 |---|---|
-| **MS1 spectra as profile** | The peaks are found on the shape of each ion along the m/z axis. In a centroid spectrum an ion is a single line, and many ions are missed without a message. So do not use peak picking for MS1 when you convert to mzML or imzML. Orbitrap raw files are always read as centroid: convert them to mzML, again without peak picking. The setting Data type (MS1) cannot replace this |
+| **MS1 spectra as profile** | The peaks are found on the shape of each ion along the m/z axis. In a centroid spectrum an ion is a single line, and many ions are missed without a message. Check one file in the RawDataViewer with the method type DI-MS/MS: every ion must be a group of close lines. Do not use peak picking for MS1 when you convert to mzML or imzML. Orbitrap raw files are always read as centroid: convert them to mzML, again without peak picking. The setting Data type (MS1) cannot replace this |
 | MS1 selection method | Says which scans make the one MS1 spectrum of a file. TIC takes the one scan with the largest total signal. Average and Sum use all scans, which lowers the noise when the infusion was stable. They need a smaller Width of mz to average than the default 0.01: about 0.005 for a resolution of 20 000, 0.002 for 60 000 and 0.001 for 140 000 |
 | [Minimum peak height](peak-detection.qmd#minimum-peak-height) | Fit it after you have chosen the method above: in a sum of scans all peaks are higher |
 
