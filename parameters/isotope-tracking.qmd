@@ -1,0 +1,79 @@
+---
+title: "Isotope tracking"
+description: "Grouping the labelled forms of a compound."
+---
+
+For experiments in which cells or animals got a labelled nutrient, for example ^13^C-glucose. The unlabelled and the labelled forms of a compound are put together into one group. If you did no labelling, leave this page alone.
+
+## Settings {#group-settings}
+
+### Tracking of isotope labels {#isotope-tracking}
+
+{{< setting isotope-tracking >}}
+
+Groups rows that elute together and whose masses differ by whole numbers of labels.
+
+**What to choose.** Switch it on for labelling experiments only.
+
+**How to see that it is wrong.** Rows of an unlabelled study are grouped by chance, or the labelled forms of a known compound are missing in its group.
+
+<details class="maths">
+<summary>The maths</summary>
+
+After the alignment, for a row at $m$ with charge $z$, the rows at
+
+$$m + n\,\frac{\Delta}{z}, \qquad n = 1, 2, 3, \ldots$$
+
+are searched within the [MS1 tolerance](alignment-parameters.qmd#alignment-ms1-tolerance) and the [Retention time tolerance](alignment-parameters.qmd#alignment-rt-tolerance). For rows with a name the time window is twice as wide. $\Delta$ is the mass of one label, see [Labeled element](#isotope-label-element).
+
+</details>
+
+### Labeled element {#isotope-label-element}
+
+{{< setting isotope-label-element >}}
+
+The element that was labelled.
+
+**What to choose.** The one of your tracer.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The mass of one label in the program: 1.003355 for ^13^C, 0.997035 for ^15^N, 1.995796 for ^34^S, 1.006277 for deuterium and 1.997954 for ^18^O. There are also combinations, such as ^13^C + ^15^N.
+
+**Take care with ^18^O.** The true mass difference is 2.004246, so the program is 0.0063 off for each label. With the default tolerance of 0.015 two labels are still found; for more of them make the [MS1 tolerance](alignment-parameters.qmd#alignment-ms1-tolerance) larger.
+
+</details>
+
+### Non-labeled reference file {#isotope-non-labeled-file}
+
+{{< setting isotope-non-labeled-file >}}
+
+A file of a sample **without** label. It shows which row of a group is the unlabelled compound.
+
+**What to choose.** Do change it: the default is the first file of the list, whatever it is. A pool of unlabelled samples is best.
+
+**How to see that it is wrong.** Names that you expect are missing after the alignment. Rows that are typical for another file lose their names, so a labelled or poor file here deletes good names.
+
+### Set fully-labeled reference file {#isotope-fully-labeled-file}
+
+{{< setting isotope-fully-labeled-file >}}
+
+A file of a sample in which everything is labelled. With it the program can see which ion is unlabelled and which is fully labelled.
+
+**What to choose.** Give it only when you have such a sample.
+
+<details class="maths">
+<summary>The maths</summary>
+
+A row counts as the unlabelled form when it is found in the unlabelled file and not in the fully labelled one, or when it is at least 4 times higher in the unlabelled one.
+
+</details>
+
+### Use target formula library {#isotope-target-formula-library}
+
+{{< setting isotope-target-formula-library >}}
+
+This box does nothing at present: the path is stored, but no part of the program reads the list.
+
+**What to choose.** Leave it. The result is always the untargeted one.

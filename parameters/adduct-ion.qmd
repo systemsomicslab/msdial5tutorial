@@ -1,0 +1,32 @@
+---
+title: "Adduct ion"
+description: "Which ions of one compound are linked."
+---
+
+One compound often appears as several ions, for example [M+H]^+^ and [M+Na]^+^. This page tells the program which of them to expect.
+
+## Settings {#group-settings}
+
+### Adducts to search {#searched-adducts}
+
+{{< setting searched-adducts >}}
+
+The kinds of ions that are searched. Peaks at the same retention time whose masses differ by exactly the difference of two checked ions are linked as one compound.
+
+- **Larger:** many checked ions give more links, also wrong ones.
+- **Smaller:** few leave the other ions of one compound as separate unknown rows.
+
+**What to choose.** Check the ions that your mobile phase can form. Positive mode: [M+H]^+^, [M+Na]^+^, [M+NH4]^+^ (with an ammonium buffer) and [M+H-H2O]^+^. Negative mode: [M-H]^-^ and, by the salt you used, [M+HCOO]^-^ (formate) or [M+CH3COO]^-^ (acetate). By default only the first one is checked, so do add yours. In lipidomics the ions come from the [table of lipid classes](identification.qmd#lipid-classes-and-adducts).
+
+**How to see that it is wrong.** One known compound appears in several rows at the same retention time, each called [M+H]^+^.
+
+<details class="maths">
+<summary>The maths</summary>
+
+A peak at $m_1$ that is the ion $A$ comes from a compound of the mass $M$. The other checked ion $B$ of this compound must then lie at $m_B$:
+
+$$M = z_A m_1 - \Delta_A, \qquad m_B = \frac{M + \Delta_B}{z_B}$$
+
+$z$ is the charge and $\Delta$ the mass that the ion adds (1.00728 for [M+H]^+^). A peak within 0.0177 min and within the [MS1 tolerance](data-collection.qmd#ms1-tolerance) of $m_B$ is linked. The tolerance is a constant share of the mass here: the typed value at m/z 200, twice as much at m/z 400. Ions with two molecules, such as [2M+H]^+^, are treated in the same way with $2M$. Peaks without a partner get the first checked ion. The ion of a peak with a library match is taken from the library entry.
+
+</details>

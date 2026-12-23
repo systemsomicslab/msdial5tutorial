@@ -149,7 +149,7 @@ Only the checked pairs of class and adduct are loaded from the library.
 
 {{< setting lipid-collision-type >}}
 
-The fragmentation method for lipids. It is the same setting as the Collision type of the first page, shown again.
+The fragmentation method for lipids. It is the same setting as the [Collision type](measurement-parameters.qmd#collision-type) of the first page, shown again.
 
 **What to choose.** Leave it as it is; correct it on the first page.
 
@@ -161,7 +161,7 @@ The fragmentation method for lipids. It is the same setting as the Collision typ
 
 How far the m/z of a peak may be from the m/z in the library.
 
-- **Larger:** when the masses of your instrument are shifted and right names are lost. It is better to correct the shift with the mass recalibration.
+- **Larger:** when the masses of your instrument are shifted and right names are lost. It is better to correct the shift with the [mass recalibration](mass-recalibration.qmd#mass-recalibration).
 - **Smaller:** when you get many different names for one m/z; 0.005 suits a well calibrated high-resolution instrument.
 
 **How to see that it is wrong.** Plot measured − library m/z of the annotated peaks. They should form a narrow group near zero, well inside the tolerance.
@@ -171,7 +171,7 @@ How far the m/z of a peak may be from the m/z in the library.
 
 Candidate when $|\Delta m/z| \le \tau$. Above m/z 500 the tolerance grows with the mass, $\tau(m) = \tau \cdot m/500$, so 0.01 becomes 0.02 at m/z 1000. The same $\tau(m)$ is used in the m/z similarity.
 
-The MS1 tolerance and the [MS1 tolerance](alignment-parameters.qmd#alignment-ms1-tolerance) are other settings with other defaults.
+The [MS1 tolerance](data-collection.qmd#ms1-tolerance) and the [MS1 tolerance](alignment-parameters.qmd#alignment-ms1-tolerance) are other settings with other defaults.
 
 </details>
 
@@ -219,7 +219,7 @@ How far the collision cross section may be from the one in the library. It does 
 - **Larger:** when the library holds predicted values, which are off by several percent.
 - **Smaller:** when it holds measured values.
 
-**How to see that it is wrong.** Plot measured − library CCS of safe annotations; the tolerance should enclose them. If all are shifted to one side, check the Mobility type.
+**How to see that it is wrong.** Plot measured − library CCS of safe annotations; the tolerance should enclose them. If all are shifted to one side, check the [Mobility type](mobility-parameters.qmd#ion-mobility-type).
 
 <details class="maths">
 <summary>The maths</summary>
@@ -230,7 +230,7 @@ $S_\text{CCS} = \exp(-\frac12(\Delta CCS/\tau)^2)$; a match needs $|\Delta CCS| 
 
 ## MS2 spectrum cut-off {#group-spectrum-cutoff}
 
-These four settings clean the measured spectrum once more, just before it is compared. The deconvolution page has the same filters; you normally set them there and leave these at 0.
+These four settings clean the measured spectrum once more, just before it is compared. The [deconvolution page](spectrum-deconvolution.qmd) has the same filters; you normally set them there and leave these at 0.
 
 ### Spectrum amplitude cutoff (relative) {#identification-relative-amplitude-cutoff}
 

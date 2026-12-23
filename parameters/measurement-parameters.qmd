@@ -1,0 +1,85 @@
+---
+title: "Measurement parameters"
+description: "Facts about your measurement: ionisation, data type, polarity."
+---
+
+This page describes your measurement. These are facts, not things to tune, but a wrong answer here spoils everything that follows. All of them hold for the whole project; to change one you start a new project.
+
+## The experiment {#group-experiment}
+
+### Ionization type {#ionization-type}
+
+{{< setting ionization-type >}}
+
+Tells whether your data are LC-type data with soft ionisation (ESI, APCI, MALDI) or GC-MS data with electron ionisation.
+
+**What to choose.** Soft ionization for LC-MS, direct infusion and imaging. Hard ionization for GC-MS with EI. The choice decides which pages and defaults you see afterwards.
+
+### Separation type {#separation-type}
+
+{{< setting separation-type >}}
+
+Tells how the compounds were separated before the mass spectrometer.
+
+**What to choose.** Chromatography for LC and GC, direct infusion when there was no column. Add ion mobility when the files hold a mobility axis, and imaging for tissue images.
+
+**How to see that it is wrong.** Ion mobility files opened as plain LC-MS load slowly or give odd peaks.
+
+### Collision type {#collision-type}
+
+{{< setting collision-type >}}
+
+The way the ions were fragmented. It matters for **lipidomics**, because every method breaks lipids in another way and MS-DIAL has its own rules for each. For metabolomics with an MSP library it changes nothing.
+
+**What to choose.** CID/HCD is right for nearly all instruments. Choose EIEIO, OAD or EID only when your instrument used it (it is written in the acquisition method).
+
+**How to see that it is wrong.** Hardly any lipid gets a name although the spectra look good.
+
+### Target omics {#target-omics}
+
+{{< setting target-omics >}}
+
+Tells what you are looking for. It decides how names are given and which defaults the identification page starts with.
+
+**What to choose.** Metabolomics for general small molecules with an MSP library. Lipidomics for lipids: names then rest on the fragments that a lipid class must show. Proteomics for peptides with a FASTA file.
+
+**How to see that it is wrong.** A lipid study run as metabolomics has names from one spectrum library only and no lipid classes in the table.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The rules of both kinds are in the table on the page [Identification](identification.qmd#group-annotation-cutoff).
+
+</details>
+
+## The data {#group-data}
+
+### Data type (MS1) {#data-type-ms1}
+
+{{< setting data-type-ms1 >}}
+
+Tells how the MS1 spectra are stored in the files. **Profile** spectra show each ion as a small curve of many points, **centroid** spectra as one line.
+
+**What to choose.** It is a property of the files. Many vendor files hold profile data; an mzML file is centroid when peak picking was used in the conversion. See [Determining MS data types](<../Determining MS data types.qmd>).
+
+**How to see that it is wrong.** Profile data read as centroid: far too many peaks with nearly the same m/z. Centroid data read as profile: ions are missing.
+
+### Data type (MS/MS) {#data-type-ms2}
+
+{{< setting data-type-ms2 >}}
+
+The same for the MS/MS spectra. The two can differ: some instruments store MS1 as profile and MS/MS as centroid.
+
+**What to choose.** Look at the files, as for MS1.
+
+**How to see that it is wrong.** MS/MS spectra with groups of ions a few thousandths apart (profile data read as centroid), or spectra with very few ions (the other way round).
+
+### Ion mode {#ion-mode}
+
+{{< setting ion-mode >}}
+
+The polarity of this project. Only scans, library entries and adducts of this polarity are used.
+
+**What to choose.** One project holds one polarity. Files with switching polarity are analysed twice, once in each mode.
+
+**How to see that it is wrong.** No peaks at all, or no names at all.

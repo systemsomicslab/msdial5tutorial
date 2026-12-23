@@ -1,0 +1,112 @@
+---
+title: "Mobility parameters"
+description: "From the measured mobility to the CCS."
+---
+
+For data with ion mobility. The measured mobility depends on the instrument; this page turns it into the collision cross section (CCS), which can be compared with a library. You choose the kind of instrument; the calibration is read from the raw files when they hold it.
+
+## Settings {#group-settings}
+
+### Mobility type {#ion-mobility-type}
+
+{{< setting ion-mobility-type >}}
+
+The kind of the ion mobility cell. Each kind needs its own formula.
+
+**What to choose.** TIMS for Bruker timsTOF, DTIMS for Agilent drift tubes, TWIMS for Waters travelling wave instruments.
+
+**How to see that it is wrong.** The CCS values of known compounds are far from the literature, all in the same direction.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$z$ is the charge, $m$ the mass of the ion, $\mu = \dfrac{28.0134\,m}{m + 28.0134}$ the reduced mass with nitrogen, and $t$ the measured drift time.
+
+| Kind | CCS (Å²) |
+|---|---|
+| TIMS | $\dfrac{18509.86\;z\,(1/K_0)}{\sqrt{305\,\mu}}$ |
+| DTIMS | $\dfrac{(t - T_\text{Fix})\,z}{\beta}\sqrt{\dfrac{m + 28.0134}{m}}$ |
+| TWIMS | $\dfrac{C\,(t + T_0)^{X}\,z}{\sqrt{\mu}}$ |
+
+Example: $m = 400$, $z = 1$ and $1/K_0 = 0.9$ give 186.4 Å².
+
+</details>
+
+## Calibration for each file {#group-calibration}
+
+The table has one row for each file and is filled from the raw data. When it stays empty for a DTIMS or TWIMS file, the CCS values are wrong; then type the numbers of the calibration report of your instrument.
+
+### Beta (DTIMS) {#ccs-dtims-beta}
+
+{{< setting ccs-dtims-beta >}}
+
+DTIMS: the slope of the calibration line.
+
+**What to choose.** Take it from the calibration of your instrument.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$\beta$ in the DTIMS formula of the [Mobility type](#ion-mobility-type).
+
+</details>
+
+### TFix (DTIMS) {#ccs-dtims-tfix}
+
+{{< setting ccs-dtims-tfix >}}
+
+DTIMS: the time that the ions spend outside the drift tube, in milliseconds.
+
+**What to choose.** Take it from the calibration of your instrument.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$T_\text{Fix}$ in the DTIMS formula of the [Mobility type](#ion-mobility-type).
+
+</details>
+
+### Coefficient (TWIMS) {#ccs-twims-coefficient}
+
+{{< setting ccs-twims-coefficient >}}
+
+TWIMS: the factor of the calibration curve.
+
+**What to choose.** Take it from the calibration of your instrument.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$C$ in the TWIMS formula of the [Mobility type](#ion-mobility-type).
+
+</details>
+
+### T0 (TWIMS) {#ccs-twims-t0}
+
+{{< setting ccs-twims-t0 >}}
+
+TWIMS: the time offset of the calibration curve.
+
+**What to choose.** Take it from the calibration of your instrument.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$T_0$ in the TWIMS formula of the [Mobility type](#ion-mobility-type).
+
+</details>
+
+### Exponent (TWIMS) {#ccs-twims-exponent}
+
+{{< setting ccs-twims-exponent >}}
+
+TWIMS: the exponent of the calibration curve.
+
+**What to choose.** Take it from the calibration of your instrument.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$X$ in the TWIMS formula of the [Mobility type](#ion-mobility-type).
+
+</details>

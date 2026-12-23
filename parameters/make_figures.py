@@ -288,8 +288,28 @@ def dot_products():
     save(fig, "dot-products")
 
 
+def deconvolution():
+    t = np.arange(0, 41)
+    first, second, background = gauss(t, 16, 3, 1000), gauss(t, 23, 3, 620), 60 + 3.0 * t
+    measured = first + second + background + np.random.default_rng(5).normal(0, 15, len(t))
+    fig, ax = plt.subplots(figsize=(7, 3))
+    ax.fill_between(t, first, color=BLUE, alpha=0.25, lw=0)
+    ax.plot(t, measured, ".", color=INK, ms=6)
+    ax.plot(t, first, color=BLUE)
+    ax.plot(t, second, color=ORANGE)
+    ax.plot(t, background, color=GREEN)
+    ax.annotate("measured fragment trace", (19, measured[19]), (24, 1130), va="center", arrowprops=dict(arrowstyle="-", color=INK, lw=0.8))
+    ax.text(12, 720, "your compound:\ngoes into its spectrum", ha="right", va="center")
+    ax.annotate("neighbour", (25.2, second[25]), (28.5, 600), va="center", arrowprops=dict(arrowstyle="-", color=INK, lw=0.8))
+    ax.text(40, 230, "background", ha="right")
+    ax.set_ylim(0, 1300)
+    bare(ax)
+    save(fig, "deconvolution")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for draw in (peak_height, smoothing, mass_slices, tail_spike, ladder, gaussian, alignment_window, gap_filling, rt_anchors, dot_products):
+    for draw in (peak_height, smoothing, mass_slices, tail_spike, ladder, gaussian, alignment_window, gap_filling, rt_anchors, dot_products,
+                 deconvolution):
         draw()
     print(*sorted(p.name for p in OUT.glob("*.svg")))

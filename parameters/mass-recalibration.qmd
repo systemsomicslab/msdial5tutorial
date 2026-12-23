@@ -1,0 +1,53 @@
+---
+title: "Mass recalibration"
+description: "Correcting a drifted mass calibration."
+---
+
+An instrument whose calibration has drifted measures all masses a little too high or too low. This page corrects it with the compounds that were already found in your data. LC-MS only.
+
+## Settings {#group-settings}
+
+### Recalibrate MS1 and MS2 m/z {#mass-recalibration}
+
+{{< setting mass-recalibration >}}
+
+Looks at the difference between measured and library m/z of the safest names in every file, describes it by a smooth curve and corrects MS1 and MS/MS. Then the names are searched again.
+
+**What to choose.** Try it when the masses are off by 3 ppm or more. The run takes longer, because the search is done twice. A file without enough safe names, or with an error that is too small, stays as it is.
+
+**How to see that it is wrong.** Plot measured − library m/z of your names, in ppm, against m/z. After the correction the points should lie around zero. Before you use this correction, make sure that the tolerances are wide enough for the first search to find the compounds.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The error in ppm is described by
+
+$$e(m, t) = a + c\left(\frac{1}{\sqrt m} - \frac{1}{\sqrt{m_0}}\right) + \sum_k s_k\,h_k(\ln m) + d\,(t - t_0)$$
+
+with $h_k$ straight pieces in $\ln m$ and $t$ the retention time. In DIA files each isolation window can have its own offset. Which terms are used is decided by cross-validation: a term stays only when it predicts points that were left out better. Outliers get a low weight. The corrected mass is
+
+$$m' = \frac{m}{1 + e \cdot 10^{-6}}$$
+
+The correction is applied only when the largest $|e|$ is at least the [Minimum correction](#mass-recalibration-minimum-correction) and at least 3 times its standard error, and when the scatter of the points does not grow.
+
+</details>
+
+### Search window {#mass-recalibration-search-window}
+
+{{< setting mass-recalibration-search-window >}}
+
+How far from the expected m/z a measured fragment may be to serve as a reference point.
+
+- **Larger:** when the masses are off by a lot.
+- **Smaller:** when wrong ions are taken as references.
+
+**What to choose.** Leave it at 100 ppm.
+
+### Minimum correction {#mass-recalibration-minimum-correction}
+
+{{< setting mass-recalibration-minimum-correction >}}
+
+Smaller errors are not corrected, because they are within the usual scatter.
+
+- **Larger:** to correct only files with a clear error.
+- **Smaller:** to correct small errors as well.
