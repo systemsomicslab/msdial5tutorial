@@ -11,7 +11,7 @@ This page of the settings window decides what counts as a peak. Usually you set 
 2. The chromatogram is smoothed ([Smoothing method](#smoothing-method), [Smoothing level](#smoothing-level)).
 3. A peak starts where the smoothed signal begins to climb and ends where it has stopped falling.
 4. A peak that is too low, too narrow or no better than the noise is dropped ([Minimum peak height](#minimum-peak-height), [Minimum peak width](#minimum-peak-width)).
-5. For every peak that is left, a second chromatogram is made at its own m/z ± the MS1 tolerance. The height, the area and the final edges come from this second one.
+5. For every peak that is left, a second chromatogram is made at its own m/z ± the [MS1 tolerance](data-collection.qmd#ms1-tolerance). The height, the area and the final edges come from this second one.
 
 ![A peak on a smoothed chromatogram. Invented data.](../images/parameters/peak-height.svg){fig-alt="A chromatogram peak with its left and right edge, the height above the higher edge and the number of scans between the edges."}
 
@@ -56,7 +56,7 @@ The lowest peak that you want to keep, measured from the edges of the peak to it
 
 First pass, on the slice chromatogram: top − higher edge ≥ the value. Second pass, at the m/z of the peak: top − lower edge ≥ the value.
 
-The value is used in two more places. In DIA data, the chromatograms of the product ions have to pass the same limit before they can serve as a model in the deconvolution. In LC-ion mobility data, mobility peaks have to pass a quarter of it.
+The value is used in two more places. In DIA data, the chromatograms of the product ions have to pass the same limit before they can serve as a model in the [deconvolution](spectrum-deconvolution.qmd). In LC-ion mobility data, mobility peaks have to pass a quarter of it.
 
 </details>
 
@@ -64,7 +64,7 @@ The value is used in two more places. In DIA data, the chromatograms of the prod
 
 {{< setting mass-slice-width >}}
 
-The step in m/z with which MS-DIAL walks through the data when it looks for peaks. It is a search grid only: the final height and area come from the MS1 tolerance. The default suits all common high-resolution instruments.
+The step in m/z with which MS-DIAL walks through the data when it looks for peaks. It is a search grid only: the final height and area come from the [MS1 tolerance](data-collection.qmd#ms1-tolerance). The default suits all common high-resolution instruments.
 
 - **Larger:** hardly ever. The run gets faster, but a small peak next to a large one of nearly the same m/z is lost.
 - **Smaller:** 0.05 is often used for Orbitrap data. It helps when you miss a weak compound whose m/z is close to a strong one, but the run takes about twice as long.
@@ -74,7 +74,7 @@ The step in m/z with which MS-DIAL walks through the data when it looks for peak
 <details class="maths">
 <summary>The maths</summary>
 
-Slice $k$ sums all ions with $|m/z - (m_0 + kw)| \le w$, where $w$ is this setting and $m_0$ the lowest m/z of the file or of the MS1 mass range. Neighbouring slices overlap by half, so every ion lies in two of them.
+Slice $k$ sums all ions with $|m/z - (m_0 + kw)| \le w$, where $w$ is this setting and $m_0$ the lowest m/z of the file or of the [MS1 mass range](data-collection.qmd#ms1-mass-range-begin). Neighbouring slices overlap by half, so every ion lies in two of them.
 
 ![Slices of a width of 0.1. Invented data.](../images/parameters/mass-slices.svg){fig-alt="Six overlapping m/z slices; an ion at m/z 300.23 lies in two of them."}
 
@@ -88,7 +88,7 @@ A peak that is found in two neighbouring slices is kept once, the higher one, wh
 
 Tells whether the EI spectra have accurate masses. Leave it unchecked for a quadrupole and check it for a TOF or an Orbitrap.
 
-**What to choose.** It is a property of your instrument. Unchecked, all m/z are rounded to whole numbers and the slices are 1 Da wide. Checked, the [Mass slice width](#mass-slice-width) and the MS1 tolerance are used as typed.
+**What to choose.** It is a property of your instrument. Unchecked, all m/z are rounded to whole numbers and the slices are 1 Da wide. Checked, the [Mass slice width](#mass-slice-width) and the [MS1 tolerance](data-collection.qmd#ms1-tolerance) are used as typed.
 
 **How to see that it is wrong.** Accurate-mass data show whole-number quantification masses. Then the box should have been checked.
 

@@ -1,0 +1,196 @@
+---
+title: "Spectrum deconvolution"
+description: "How MS/MS spectra are cleaned and separated."
+---
+
+In DIA and GC-MS data many compounds are fragmented together. Deconvolution sorts the fragments: those that rise and fall together belong to one compound. In data-dependent files (DDA) nothing is deconvoluted, but the cut-offs on this page clean those spectra too. So look at the [MS/MS abundance cut off](#msms-abundance-cutoff) in every study.
+
+## How the spectra are separated {#how-spectra-are-separated}
+
+1. For every fragment ion a chromatogram is made around the peak.
+2. The tops of all fragment chromatograms are collected. Where many sharp tops meet, there is one compound.
+3. The sharpest chromatograms of that place are averaged; this is the **model peak**.
+4. Every fragment chromatogram is described as a sum of the model peaks and a sloping background. The share of a model is the intensity of the fragment in the spectrum of that compound.
+
+![One fragment chromatogram and its parts. Invented data.](../images/parameters/deconvolution.svg){fig-alt="A measured fragment trace is the sum of two model peaks and a sloping background; only the share of the first model goes into the spectrum of the first compound."}
+
+<details class="maths">
+<summary>The maths: sharpness, components and the fit</summary>
+
+**Sharpness** of a fragment peak with top $I_t$ (the largest value over the scans $j$ of its rising side, and the same for the falling side; the mean of both is used):
+
+$$s = \max_j \frac{I_t - I_j}{|t-j|\,\sqrt{I_t}}$$
+
+Only peaks that rise and fall steadily (ideal slope above 0.9) count.
+
+**Components.** At every scan the largest sharpness is written down. The series is filtered with
+
+$$w_j = \left(1 - \frac{j^2}{\sigma^2}\right)\exp\left(-\frac{j^2}{2\sigma^2}\right), \quad j = -10 \ldots 10$$
+
+where $\sigma$ is the [Sigma window value](#sigma-window-value). Each region above zero, cut at its local minima, is one component. Its model peak is the mean of the fragment chromatograms that have at least 90 % of the largest sharpness in the region (in GC-MS, of the largest sharpness × height).
+
+**The fit.** $M_0$ is the model of your compound and $M_k$ are the models of up to two neighbours on each side. For every fragment ion the numbers $a$, $b_k$, $c$ and $d$ are found by least squares:
+
+$$I(t) = a\,M_0(t) + \sum_k b_k M_k(t) + c\,t + d$$
+
+The fragment goes into the spectrum with the height $a\,M_0(\text{top})$, but never higher than it was measured. When $a$ is not positive, the fragment is left out, unless its chromatogram has a clear top of its own at this place.
+
+In DIA data the component nearest to the MS1 peak is used when the two tops are not more than 2 scans apart. Otherwise the raw spectrum is kept.
+
+</details>
+
+## Main settings {#group-main}
+
+### Sigma window value {#sigma-window-value}
+
+{{< setting sigma-window-value >}}
+
+How finely compounds that elute close together are separated. It works for DIA and GC-MS; for DDA files it does nothing.
+
+- **Larger:** when one compound is split into two, for example 0.7 to 1.
+- **Smaller:** when fragments of two neighbours are mixed in one spectrum. The box accepts values from 0.1.
+
+**How to see that it is wrong.** Look at the chromatograms of the fragments of a known compound. Fragments with another shape than the precursor belong to a neighbour.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The value $\sigma$ of the [filter](#how-spectra-are-separated), in scans.
+
+</details>
+
+### MS/MS abundance cut off {#msms-abundance-cutoff}
+
+{{< setting msms-abundance-cutoff >}}
+
+Fragments below this intensity are not used, in DDA files as well as in DIA files.
+
+Many files hold a row of low ions of nearly the same height in every MS/MS spectrum. It looks like a **barcode** and is noise. This is common in Q-TOF files, for example of Agilent and SCIEX instruments. The noise fills the spectra and spoils the comparison with the library, so set the cut-off just above it.
+
+![An MS/MS spectrum with a barcode. The cut-off of 70 removes the noise and keeps the fragments. Invented data.](../images/parameters/msms-barcode.svg){fig-alt="An MS/MS spectrum with five tall fragments and a row of about a hundred low ions, all between 40 and 60 high. A dashed line at 70, the cut-off, runs just above the row."}
+
+**How to find the value.** Open a file in the [RawDataViewer](<../Determine the optimal minimum peak height.qmd>) and click some MS/MS scans in the table, from strong and from weak compounds. Read the height of the barcode on the intensity axis and type a slightly larger number.
+
+- **Larger:** when low ions of equal height are left in the spectra. In DIA data a larger value also shortens the run, because every fragment that is left needs its own chromatogram.
+- **Smaller:** when real fragments of weak compounds are lost. 0 keeps everything; that is fine when the spectra are clean.
+
+**How to see that it is wrong.** Spectra full of low ions of equal height (too small), or spectra with only one or two ions although the raw spectrum has more (too large).
+
+In GC-MS projects the box is called **EI spectra cut off** and cleans the EI spectra in the same way.
+
+<details class="maths">
+<summary>The maths</summary>
+
+An ion is used when its intensity is above $\max(\text{this value},\ r \cdot I_\text{max},\ 0.1)$, where $I_\text{max}$ is the strongest ion and $r$ the [MS/MS relative abundance cut off](#msms-relative-abundance-cutoff) as a fraction.
+
+</details>
+
+### MS/MS relative abundance cut off {#msms-relative-abundance-cutoff}
+
+{{< setting msms-relative-abundance-cutoff >}}
+
+Fragments below this percentage of the strongest one are not used. It adapts to strong and weak spectra by itself.
+
+- **Larger:** 1 % is mild and removes much noise.
+- **Smaller:** 0 switches it off. More than a few percent also removes the fragments that show the chains of a lipid.
+
+<details class="maths">
+<summary>The maths</summary>
+
+See the [MS/MS abundance cut off](#msms-abundance-cutoff); the higher one of the two limits counts.
+
+</details>
+
+## Precursor region {#group-precursor}
+
+### Exclude after precursor ion {#exclude-after-precursor}
+
+{{< setting exclude-after-precursor >}}
+
+Removes ions that are heavier than the precursor. A singly charged compound cannot have heavier fragments, so these ions are noise or come from other compounds.
+
+**What to choose.** Leave it on for small molecules. Switch it off for peptides and other ions with several charges, whose fragments can lie above the precursor m/z.
+
+**How to see that it is wrong.** Spectra of doubly charged ions that stop at the precursor.
+
+### Keep the isotopic ions until {#keep-isotopes-until}
+
+{{< setting keep-isotopes-until >}}
+
+How far above the precursor ions are kept, so that its isotope peaks stay in the spectrum.
+
+- **Larger:** for compounds with many chlorine or bromine atoms.
+- **Smaller:** when ions of a heavier neighbour disturb.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Ions up to precursor m/z + this value are kept when [Exclude after precursor ion](#exclude-after-precursor) is on.
+
+</details>
+
+### Keep the isotopic ions w/o MS2Dec {#keep-isotopes-without-ms2dec}
+
+{{< setting keep-isotopes-without-ms2dec >}}
+
+For DIA: takes the isotope ions of the precursor from the raw spectrum, not from the deconvoluted one. For DDA and direct infusion it does nothing.
+
+**What to choose.** Switch it on when you need the exact isotope pattern of the precursor in the MS/MS spectrum, for example in labelling studies.
+
+### Run RT deconvolution {#run-rt-deconvolution}
+
+{{< setting run-rt-deconvolution >}}
+
+This box does nothing, and versions after 5.5.261105 do not show it. DIA files are always deconvoluted and DDA files never, whatever it says; the type given for each file decides.
+
+**What to choose.** Leave it.
+
+## Entropy cleanup {#group-entropy}
+
+A spectrum with a few clear fragments has a low entropy, a spectrum full of small noise ions a high one. This cleanup, off by default, removes the weakest ions of spectra with a very high entropy.
+
+### MS/MS entropy cleanup {#msms-entropy-cleanup}
+
+{{< setting msms-entropy-cleanup >}}
+
+Removes the weakest fragments one after another until the entropy of the spectrum is no longer above the limit. LC-MS only.
+
+**What to choose.** Try it when your spectra hold more than about a hundred small ions. For most data the [MS/MS relative abundance cut off](#msms-relative-abundance-cutoff) does the same job and is easier to explain.
+
+**How to see that it is wrong.** Compare some spectra before and after. Real fragments must not disappear.
+
+<details class="maths">
+<summary>The maths</summary>
+
+With $p_i = I_i / \sum I$, the entropy is
+
+$$S = -\sum_i p_i \ln p_i$$
+
+The strongest ions are kept as long as the entropy of the kept ones is at most the limit. If fewer than 3 ions would be left, the spectrum is not changed.
+
+</details>
+
+### Maximum spectral entropy {#msms-max-entropy}
+
+{{< setting msms-max-entropy >}}
+
+The limit. A spectrum of $n$ equally strong ions has the entropy $\ln n$, so 4.5 means about 90 ions of the same strength.
+
+- **Larger:** to clean fewer spectra.
+- **Smaller:** to clean more spectra, for example 3.5 (about 33 ions).
+
+<details class="maths">
+<summary>The maths</summary>
+
+See the [MS/MS entropy cleanup](#msms-entropy-cleanup).
+
+</details>
+
+### Never drop ions above {#msms-entropy-protected-percent}
+
+{{< setting msms-entropy-protected-percent >}}
+
+Fragments above this percentage of the strongest one are never removed, even when the entropy stays above the limit.
+
+- **Larger:** to protect only strong ions.
+- **Smaller:** to protect weaker ions as well. 0 switches the protection off.

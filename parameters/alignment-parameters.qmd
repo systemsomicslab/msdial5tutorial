@@ -24,7 +24,7 @@ $$S = f_{RT}\exp\left(-\tfrac12\left(\frac{\Delta RT}{\tau_{RT}}\right)^2\right)
 
 and a row takes one peak from each file, the one with the highest $S$. The factors $f$ are [Retention time factor](#alignment-rt-factor) and [MS1 factor](#alignment-ms1-factor).
 
-**Gap filling.** The centre is the mean retention time of the detected peaks and the m/z of the highest one. In the chromatogram at this m/z ± the MS1 tolerance, smoothed like all others, the local maximum nearest to the centre and within ± $\tau_{RT}$ is taken. Its edges run down on both sides until the signal rises again. S/N uses the largest noise of the detected peaks.
+**Gap filling.** The centre is the mean retention time of the detected peaks and the m/z of the highest one. In the chromatogram at this m/z ± the [MS1 tolerance](data-collection.qmd#ms1-tolerance), smoothed like all others, the local maximum nearest to the centre and within ± $\tau_{RT}$ is taken. Its edges run down on both sides until the signal rises again. S/N uses the largest noise of the detected peaks.
 
 ![Three cases of gap filling. Invented data.](../images/parameters/gap-filling.svg){fig-alt="A detected peak, a small peak that is filled from its maximum, and a falling background that is only filled by compulsion."}
 
@@ -81,7 +81,7 @@ How far a peak may be from the retention time of the row. It has to be a little 
 <details class="maths">
 <summary>The maths</summary>
 
-Peaks of different **files** are compared here, not a sample and a library. The value is used in the [joining, the gap filling and the removal of double rows](#how-the-table-is-made) and in the isotope tracking.
+Peaks of different **files** are compared here, not a sample and a library. The value is used in the [joining, the gap filling and the removal of double rows](#how-the-table-is-made) and in the [isotope tracking](isotope-tracking.qmd).
 
 </details>
 
@@ -109,7 +109,7 @@ The mobility adds a third term to the [score of the joining](#how-the-table-is-m
 
 How far the m/z of a peak may be from the row.
 
-- **Larger:** when the masses drift between the files; a mass recalibration is the better cure.
+- **Larger:** when the masses drift between the files; a [mass recalibration](mass-recalibration.qmd#mass-recalibration) is the better cure.
 - **Smaller:** when compounds with nearly the same m/z and retention time are mixed.
 
 **How to see that it is wrong.** The same compound has two rows with a small m/z difference (too small), or one row holds two different ions (too large).
@@ -176,7 +176,7 @@ When the retention times drift during a long sequence, this step finds compounds
 
 Switches the correction on.
 
-**What to choose.** Use it when known compounds move by more than their peak width between the first and the last file. It cannot be combined with the user-defined correction of the data collection page.
+**What to choose.** Use it when known compounds move by more than their peak width between the first and the last file. It cannot be combined with the [user-defined correction](data-collection.qmd#execute-rt-correction) of the data collection page.
 
 **How to see that it is wrong.** After the run, look at the correction report: the shift should change slowly along the run, and most files should have several anchors. A curve that jumps shows a wrong anchor.
 
@@ -704,7 +704,7 @@ The rise of a row is the largest value over its detected peaks of
 
 $$100 \times \frac{\text{top} - \text{higher valley beside it}}{\text{top}}$$
 
-with the valleys searched within one peak width beyond the edges. A row is **shallow** when its rise is below [Maximum rise (of the peak's height)](#ladder-row-max-rise). It is removed when it is shallow, was detected in at most $\min(F, \lfloor n/4 \rfloor)$ of the $n$ files with $F$ = [Maximum number of files with the peak](#ladder-row-max-files), and when at least [Minimum number of shallow rows at the m/z](#ladder-row-min-rows) shallow rows lie at its m/z (± half of the MS1 tolerance). Rows with a library match that also fits the retention time stay.
+with the valleys searched within one peak width beyond the edges. A row is **shallow** when its rise is below [Maximum rise (of the peak's height)](#ladder-row-max-rise). It is removed when it is shallow, was detected in at most $\min(F, \lfloor n/4 \rfloor)$ of the $n$ files with $F$ = [Maximum number of files with the peak](#ladder-row-max-files), and when at least [Minimum number of shallow rows at the m/z](#ladder-row-min-rows) shallow rows lie at its m/z (± half of the [MS1 tolerance](data-collection.qmd#ms1-tolerance)). Rows with a library match that also fits the retention time stay.
 
 </details>
 

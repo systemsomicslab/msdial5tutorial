@@ -1,0 +1,362 @@
+---
+title: "Data collection"
+description: "Which data are read, mass tolerances, threads."
+---
+
+This page says which part of the raw data is read and how exact the masses are. For most studies the only thing to change is the [Number of threads](#number-of-threads), which makes the run faster and changes no result.
+
+## Mass accuracy {#group-mass-accuracy}
+
+The page calls these two numbers "centroid parameter", but they do not take part in the centroiding. They are the widths of the windows with which the program collects the ions of one compound.
+
+### MS1 tolerance {#ms1-tolerance}
+
+{{< setting ms1-tolerance >}}
+
+How far the m/z of one compound may scatter from scan to scan. All MS1 ions within this distance of a peak are summed into its chromatogram, so height and area depend on it.
+
+- **Larger:** when the mass accuracy is low, or when the chromatograms have holes.
+- **Smaller:** for example 0.005 for an Orbitrap, when ions of nearly the same m/z are summed into one peak.
+
+**How to see that it is wrong.** The chromatogram of a strong compound has gaps or falls to zero between good scans (too small), or a peak has a shoulder that belongs to another m/z (too large).
+
+<details class="maths">
+<summary>The maths</summary>
+
+The chromatogram of a peak at $m$ is, for every scan, $\sum I$ over all ions with $|m/z - m| \le \tau$. The same $\tau$ is the window for isotope ions, adducts and gap filling, and half of it for merging duplicate peaks.
+
+For some of these steps $\tau$ is a constant share of the mass, not a constant number. "Constant ppm above m/z 500" means $\tau(m) = \tau$ up to 500 and $\tau \cdot m/500$ above.
+
+The [library tolerance](identification.qmd#identification-ms1-tolerance) and the [alignment tolerance](alignment-parameters.qmd#alignment-ms1-tolerance) are separate settings.
+
+</details>
+
+### MS2 tolerance {#ms2-tolerance}
+
+{{< setting ms2-tolerance >}}
+
+In data-dependent files (DDA): how far the isolated m/z of an MS/MS scan may be from a peak, so that the scan belongs to it. In DIA files: the width of the fragment chromatograms.
+
+- **Larger:** when peaks that were clearly fragmented show no MS/MS spectrum; some instruments write only a rounded isolation m/z.
+- **Smaller:** when peaks show the spectrum of a neighbour of nearly the same m/z.
+
+**How to see that it is wrong.** Many good peaks without a spectrum in a DDA file.
+
+<details class="maths">
+<summary>The maths</summary>
+
+DDA: a scan belongs to the peak when $|m_\text{isolated} - m| < \tau_2$ and its time lies between the edges of the peak; the scan nearest to the top is shown. $\tau_2$ is constant in ppm above m/z 500: at m/z 1000 it is twice the typed value. DIA: a scan belongs to the peak when the peak lies in its isolation window, widened by $\tau_2$ on both sides, and the chromatogram of a fragment sums all ions within ± the typed value. The library comparison has [its own tolerance](identification.qmd#identification-ms2-tolerance).
+
+</details>
+
+## Which scans and ions are read {#group-ranges}
+
+### Retention time begin {#retention-time-begin}
+
+{{< setting retention-time-begin >}}
+
+Peaks are searched only after this time.
+
+- **Larger:** to leave out the start of the run with salts and unretained compounds.
+- **Smaller:** 0 reads everything.
+
+**How to see that it is wrong.** Dozens of broad peaks in the first minute.
+
+### Retention time range end {#retention-time-end}
+
+{{< setting retention-time-end >}}
+
+Peaks are searched only before this time.
+
+- **Larger:** for runs longer than 100 min. The default cuts them.
+- **Smaller:** to leave out the washing step and the re-equilibration, where only background is found. The run gets faster too.
+
+**How to see that it is wrong.** The peak list ends at 100 min although the run is longer.
+
+### Accumulation retention time range {#accumulated-rt-range}
+
+{{< setting accumulated-rt-range >}}
+
+For LC with ion mobility: over how many minutes the mobility spectra of a peak are added up.
+
+- **Larger:** for weak signals. The mobility peaks get smoother.
+- **Smaller:** when compounds of nearly the same m/z elute close together. Their mobility peaks are mixed otherwise.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The mobility trace of a peak at time $t$ is the sum of all frames with $|t' - t| \le \text{range}/2$. The gap filling uses the range as its time window.
+
+</details>
+
+### Drift time begin {#drift-time-begin}
+
+{{< setting drift-time-begin >}}
+
+Lowest mobility that is searched, for direct infusion with ion mobility. With LC and ion mobility the box is shown but does nothing.
+
+**What to choose.** Leave it, unless a range of the mobility holds only noise.
+
+### Drift time end {#drift-time-end}
+
+{{< setting drift-time-end >}}
+
+Highest mobility that is searched, for direct infusion with ion mobility. With LC and ion mobility the box is shown but does nothing.
+
+**What to choose.** Leave it, unless a range of the mobility holds only noise.
+
+### MS1 mass range begin {#ms1-mass-range-begin}
+
+{{< setting ms1-mass-range-begin >}}
+
+Peaks are searched only above this m/z.
+
+- **Larger:** to leave out a region with nothing but solvent ions. The run gets faster.
+- **Smaller:** 0 uses the whole range of your files.
+
+### MS1 mass range end {#ms1-mass-range-end}
+
+{{< setting ms1-mass-range-end >}}
+
+Peaks are searched only below this m/z.
+
+- **Larger:** when your files go beyond m/z 2000. The default cuts there.
+- **Smaller:** to leave out a high region that holds only noise.
+
+### MS/MS mass range begin {#ms2-mass-range-begin}
+
+{{< setting ms2-mass-range-begin >}}
+
+Fragments below this m/z are not read into the spectra.
+
+**What to choose.** Leave it at 0. Small fragments, such as the head groups of lipids, are often the most telling ones.
+
+### MS/MS mass range end {#ms2-mass-range-end}
+
+{{< setting ms2-mass-range-end >}}
+
+Fragments above this m/z are not read into the spectra.
+
+**What to choose.** Leave it, unless your MS/MS scans go beyond m/z 2000.
+
+## MS1 spectrum without chromatography {#group-ms1-selection}
+
+In direct infusion there is no chromatogram. The program makes one MS1 spectrum for each file, and these settings say how.
+
+### MS1 selection method {#ms1-selection-method}
+
+{{< setting ms1-selection-method >}}
+
+How the one MS1 spectrum of a file is made.
+
+**What to choose.** **TIC** takes the single scan with the largest total signal and is the default. **BPI** takes the scan with the largest single ion. **Average** and **Sum** use all scans, which lowers the noise; use Average for a stable infusion of many scans. In direct infusion both need a smaller [width](#ms1-average-mz-width) than the default. Imaging with ion mobility shows this setting but does not use it: there the sum of all pixels is taken.
+
+**How to see that it is wrong.** Intensities jump between replicates although the infusion was stable. Then Average is better than a single scan.
+
+<details class="maths">
+<summary>The maths</summary>
+
+For $n$ scans, Sum adds the ions of all scans in m/z bins of the [width](#ms1-average-mz-width), and Average divides the sum by $n$. Heights of Sum are $n$ times larger, so the [Minimum peak height](peak-detection.qmd#minimum-peak-height) has to follow.
+
+</details>
+
+### MS1 scan time range {#ms1-scan-time-range}
+
+{{< setting ms1-scan-time-range >}}
+
+Only the MS1 scans in this time range are used.
+
+**What to choose.** Choose the stable part of the infusion and leave out its start and its end.
+
+**How to see that it is wrong.** The total signal of the file rises or falls strongly inside the range.
+
+### Width of mz to average {#ms1-average-mz-width}
+
+{{< setting ms1-average-mz-width >}}
+
+For Average and Sum: the step in m/z in which the scans are added. All data points within one step become one point.
+
+- **Smaller:** in direct infusion with high-resolution data. The peaks are found on the shape of the ion, so the ion needs several points. Take a quarter of its width at half height: about 0.005 for a resolution of 20 000, 0.002 for 60 000 and 0.001 for 140 000.
+- **Larger:** hardly ever. With ion mobility leave the default, because the peaks are found along the mobility axis.
+
+**How to see that it is wrong.** Average gives far fewer peaks than TIC (too large).
+
+<details class="maths">
+<summary>The maths</summary>
+
+The width of an ion at half height is $m/R$ for a resolution $R$; the numbers above are for $m = 500$. In direct infusion the step is the typed value up to m/z 500 and grows in proportion to the mass above; with ion mobility it is the same everywhere.
+
+</details>
+
+### Width of drift time to average {#ms1-average-drift-width}
+
+{{< setting ms1-average-drift-width >}}
+
+For Average with ion mobility: the width of the mobility steps in which the scans are added.
+
+- **Larger:** for weak signals.
+- **Smaller:** to keep the full mobility resolution.
+
+## Isotopes and charges {#group-isotopes}
+
+Isotope peaks (M+1, M+2, …) are recognised so that they are not counted as compounds of their own.
+
+### Maximum number of isotopes {#max-isotopes-ms1}
+
+{{< setting max-isotopes-ms1 >}}
+
+How many isotope peaks are written into the isotope pattern of a compound. It does not change which peaks are recognised as isotopes.
+
+- **Larger:** when you want to work out formulas with the exported pattern.
+- **Smaller:** no need to.
+
+### Maximum charged number {#max-charge-number}
+
+{{< setting max-charge-number >}}
+
+The highest charge that is tried.
+
+- **Larger:** when you expect peptides or other ions with three or more charges.
+- **Smaller:** 1 for small molecules only; wrong charges then cannot happen.
+
+**How to see that it is wrong.** Small molecules with a charge of 2, or peptides split into a row of single peaks.
+
+<details class="maths">
+<summary>The maths</summary>
+
+For $z = 1 \ldots$ this number, isotope peaks are searched at $m + 1.003355\,k/z$ within the [MS1 tolerance](#ms1-tolerance) and 0.06 min of the top. The charge with the best agreement is taken. Below 800 Da each isotope peak must be lower than the one before it.
+
+</details>
+
+### Consider Cl and Br elements {#consider-cl-br}
+
+{{< setting consider-cl-br >}}
+
+Allows for the strong M+2 peak of compounds with chlorine or bromine. Off, this M+2 peak is reported as a separate compound.
+
+**What to choose.** Check it when you look for halogenated compounds, such as drugs, pesticides or marine natural products.
+
+**How to see that it is wrong.** Chlorinated compounds have a partner 1.997 higher in the peak list, at the same retention time and a third of the height.
+
+<details class="maths">
+<summary>The maths</summary>
+
+On, an M+2, M+4, … peak may be up to four times as high as the one two steps below it, and the spacing of the bromine isotopes, 1.998, is tried too. A true other compound 2 Da heavier at the same time can then be taken for an isotope.
+
+</details>
+
+## Speed {#group-speed}
+
+### Number of threads {#number-of-threads}
+
+{{< setting number-of-threads >}}
+
+How many tasks run at the same time. It changes only the run time, never the result.
+
+- **Larger:** up to the number of processor cores of your computer. The default of 2 leaves most of a present computer idle.
+- **Smaller:** when the computer runs out of memory or you want to work on it meanwhile.
+
+<details class="maths">
+<summary>The maths</summary>
+
+In LC-MS, threads / 2 files are processed at the same time, each with 2 threads.
+
+</details>
+
+## User-defined RT correction {#group-rt-correction}
+
+This older correction moves the retention times **before** the peak detection, with a table of standards that you give. In most cases the newer [Automatic RT correction (Execute for alignment)](alignment-parameters.qmd#auto-rt-correction) on the alignment page is easier; the two cannot be combined.
+
+### Execute retention time corrections {#execute-rt-correction}
+
+{{< setting execute-rt-correction >}}
+
+Opens the correction with your own standards. The times of every scan are shifted, so all peaks have corrected times from the start.
+
+**What to choose.** Use it when internal standards are spread over the whole run and the shift is large.
+
+**How to see that it is wrong.** After the correction the standards should lie on top of each other in the result window. If one does not, a wrong peak was taken for it.
+
+<details class="maths">
+<summary>The maths</summary>
+
+For the standards $k$ in one file, $d_k = RT_\text{sample} - RT_\text{reference}$. Between two standards the difference is interpolated linearly, and
+
+$$RT' = RT - d(RT)$$
+
+If this would turn the order of two scans around, the later one is set just after the earlier one.
+
+</details>
+
+### Table of standards (Browse Ref file) {#rt-standards-table}
+
+{{< setting rt-standards-table >}}
+
+The table of the standards: name, retention time, m/z, their tolerances and the lowest height. In each file the highest peak in the window is taken.
+
+**What to choose.** Choose compounds that are in every file and are alone at their m/z; spread them over the run.
+
+**How to see that it is wrong.** A standard is not found: widen its window or lower its height. A wrong peak is found: narrow the window.
+
+### Calculation method of RT difference {#rt-diff-calculation}
+
+{{< setting rt-diff-calculation >}}
+
+What the files are compared with: the average time of each standard over all files, or the time typed in the table.
+
+**What to choose.** The average is right within one study. Take the table when results have to fit an earlier study or a library.
+
+### Interpolation method {#rt-interpolation-method}
+
+{{< setting rt-interpolation-method >}}
+
+How the shift between two standards is calculated. Linear is the only choice.
+
+**What to choose.** Nothing to choose.
+
+### Extrapolation method to RT begin {#rt-extrapolation-begin}
+
+{{< setting rt-extrapolation-begin >}}
+
+What happens before the first standard.
+
+**What to choose.** FirstPoint keeps the shift of the first standard and is the safest. UserSetting draws a line to the value typed at [Intercepts at 0 min](#rt-intercept). LinearExtrapolation extends the line of the first two standards; it can go wrong when they lie close together.
+
+### Intercepts at 0 min {#rt-intercept}
+
+{{< setting rt-intercept >}}
+
+The shift at 0 min, used with UserSetting.
+
+**What to choose.** 0 is right when the void volume does not move, which is the usual case.
+
+### Extrapolation method to RT end {#rt-extrapolation-end}
+
+{{< setting rt-extrapolation-end >}}
+
+What happens after the last standard.
+
+**What to choose.** LastPoint keeps the last shift and is the safest. LinearExtrapolation extends the line of the last two standards.
+
+### Smoothing (simple moving average, 50 datapoints) {#rt-correction-smoothing}
+
+{{< setting rt-correction-smoothing >}}
+
+Smooths the shift curve, so that it has no corners at the standards.
+
+**What to choose.** Off is fine. Smoothing also makes the correction at the standards themselves a little less exact.
+
+<details class="maths">
+<summary>The maths</summary>
+
+A simple moving average over 50 points on each side.
+
+</details>
+
+### Do not confirm the RT correction result {#rt-correction-skip-confirmation}
+
+{{< setting rt-correction-skip-confirmation >}}
+
+Skips the window that shows the result of the correction.
+
+**What to choose.** Leave it off. The window is the only place where you see a wrong standard before the long run starts.
