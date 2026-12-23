@@ -726,7 +726,7 @@ See the [formulas](#how-a-name-is-given).
 
 {{< setting gcms-identification-score-cutoff >}}
 
-The lowest total score of a match. It is the one limit that most users change in GC-MS.
+The lowest total score of a match. When the names look wrong, change this limit first.
 
 - **Larger:** when wrong names appear among the matches.
 - **Smaller:** when compounds that you know stay without a match.
