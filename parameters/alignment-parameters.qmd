@@ -89,10 +89,12 @@ Peaks of different **files** are compared here, not a sample and a library. The 
 
 {{< setting alignment-drift-tolerance >}}
 
-How far the ion mobility of a peak may be from the row.
+How far the ion mobility of a peak may be from the row, in the unit of your instrument.
 
-- **Larger:** for drift-tube data in milliseconds. The default 0.02 is made for 1/K0 values.
+- **Larger:** for mobility in milliseconds (drift tube, travelling wave). Take a little more than the shift between your files; the default 0.02 is made for 1/K0 values.
 - **Smaller:** when conformers that are separated end up in one row.
+
+**How to see that it is wrong.** One ion stands in two rows with the same m/z and nearly the same mobility (too small).
 
 <details class="maths">
 <summary>The maths</summary>

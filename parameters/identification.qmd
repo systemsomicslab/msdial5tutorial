@@ -569,7 +569,7 @@ How many variable modifications one peptide may carry.
 
 Chooses whether the retention index (RI) or the retention time is compared with the library.
 
-**What to choose.** RI when you measured alkanes or FAMEs with your samples and the library holds indices. Retention time only with a library of your own method. This choice is separate from the one for the alignment, [Use RI or RT](alignment-parameters.qmd#gcms-alignment-index-type).
+**What to choose.** RI when you measured alkanes or FAMEs with your samples and the library holds indices. Retention time with a library of your own method. When you have neither, choose retention time and [compare the spectra only](#gcms-use-retention-for-scoring). A new project starts with RI, and **Next** and **Run** stay grey until the [index files](#gcms-ri-index-files) are set. This choice is separate from the one for the alignment, [Use RI or RT](alignment-parameters.qmd#gcms-alignment-index-type).
 
 **How to see that it is wrong.** No compound is matched although the spectra fit: the library has no values of this kind, or its scale is another one.
 
@@ -643,7 +643,7 @@ $S_\text{RI} = \exp(-\frac12(\Delta RI/\tau)^2)$. Entries within $\tau$ are sear
 
 How far the retention time may be from the library, when retention time is used instead of the index.
 
-- **Larger:** when the times drift between batches.
+- **Larger:** when the times drift between batches. Very large, for example 1000, when you want to [compare the spectra only](#gcms-use-retention-for-scoring).
 - **Smaller:** when the library was measured in the same batch.
 
 <details class="maths">
@@ -757,7 +757,7 @@ Without [retention scoring](#gcms-use-retention-for-scoring) $S_\text{total} = S
 
 Lets the retention index or time take part in the score, with a weight of 40 %.
 
-**What to choose.** Leave it on when library and samples use the same scale. When the library has another scale or no index, do two things: switch it off **and** type a very large [tolerance](#gcms-ri-tolerance), for example 2000000. The tolerance limits the [search](#gcms-use-retention-for-filtering) even when this box is off, so with the usual value these entries are never compared.
+**What to choose.** Leave it on when library and samples use the same scale. When the library has another scale or no retention values, compare the spectra only. This takes two things: switch the box off **and** type a very large tolerance, for example 1000 for the [retention time](#gcms-rt-tolerance) or 2000000 for the [retention index](#gcms-ri-tolerance), whichever you chose under [RI or RT](#gcms-retention-type). The tolerance limits the [search](#gcms-use-retention-for-filtering) even when this box is off, so with the usual value these entries are never compared.
 
 **How to see that it is wrong.** No compound gets a name although the library holds it.
 
