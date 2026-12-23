@@ -141,7 +141,7 @@ For DIA: takes the isotope ions of the precursor from the raw spectrum, not from
 
 {{< setting run-rt-deconvolution >}}
 
-This box does nothing at present. DIA files are always deconvoluted and DDA files never, whatever it says; the type given for each file decides.
+This box does nothing, and versions after 5.5.261105 do not show it. DIA files are always deconvoluted and DDA files never, whatever it says; the type given for each file decides.
 
 **What to choose.** Leave it.
 

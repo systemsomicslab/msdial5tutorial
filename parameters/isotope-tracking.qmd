@@ -76,6 +76,6 @@ A row counts as the unlabelled form when it is found in the unlabelled file and 
 
 {{< setting isotope-target-formula-library >}}
 
-This box does nothing at present: the path is stored, but no part of the program reads the list.
+This box does nothing: the path is stored, but no part of the program reads the list. Versions after 5.5.261105 do not show it.
 
 **What to choose.** Leave it. The result is always the untargeted one.
