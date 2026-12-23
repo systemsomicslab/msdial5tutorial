@@ -15,6 +15,8 @@ Groups rows that elute together and whose masses differ by whole numbers of labe
 
 **What to choose.** Switch it on for labelling experiments only.
 
+**Take care with versions up to 5.5.261105.** Their alignment does not assign any labelled form, whatever you choose here.
+
 **How to see that it is wrong.** Rows of an unlabelled study are grouped by chance, or the labelled forms of a known compound are missing in its group.
 
 <details class="maths">
@@ -39,9 +41,9 @@ The element that was labelled.
 <details class="maths">
 <summary>The maths</summary>
 
-The mass of one label in the program: 1.003355 for ^13^C, 0.997035 for ^15^N, 1.995796 for ^34^S, 1.006277 for deuterium and 1.997954 for ^18^O. There are also combinations, such as ^13^C + ^15^N.
+The mass of one label in the program: 1.003355 for ^13^C, 0.997035 for ^15^N, 1.995796 for ^34^S, 1.006277 for deuterium and 2.004246 for ^18^O. There are also combinations, such as ^13^C + ^15^N.
 
-**Take care with ^18^O.** The true mass difference is 2.004246, so the program is 0.0063 off for each label. How many labels are still found depends on the mass, because the [MS1 tolerance](alignment-parameters.qmd#alignment-ms1-tolerance) is a constant share of it here: the typed value at m/z 200, half of it at m/z 100, twice as much at m/z 400. With the default of 0.015 one label is found at m/z 100, two at m/z 200 and four at m/z 400. For more labels type a larger tolerance: 0.0063 × number of labels × 200 / (m/z), and a little more for the scatter of your data.
+**Take care with ^18^O in versions up to 5.5.261105.** They use 1.997954, which is 0.0063 too small for each label.
 
 </details>
 
