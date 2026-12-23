@@ -1,0 +1,789 @@
+---
+title: "Identification"
+description: "Libraries, tolerances and score cut-offs."
+---
+
+This page connects your peaks with a library. In metabolomics you choose one or more library files. In lipidomics the lipid library of the program is already there; you choose the [solvent](#lipid-solvent-type) and the [lipid classes](#lipid-classes-and-adducts). The cut-offs in the expanders have good defaults.
+
+## How a name is given {#how-a-name-is-given}
+
+1. Library entries whose precursor m/z fits the peak are the candidates ([Accurate mass tolerance (MS1)](#identification-ms1-tolerance)).
+2. The measured MS/MS spectrum is compared with each candidate and gets several scores between 0 and 1.
+3. When the scores pass the cut-offs, the candidate is called **reference matched**. When only the m/z fits, it is called **suggested** (shown as "w/o MS2").
+4. The candidate with the best total score gives the name.
+
+A name is a proposal. Two isomers often have the same m/z and nearly the same spectrum, and no setting on this page can tell them apart.
+
+<details class="maths">
+<summary>The maths: the scores</summary>
+
+**m/z, retention time and CCS** use one curve. $\Delta$ is the difference between the measured and the library value, $\tau$ the tolerance:
+
+$$S = \exp\left(-\tfrac12 \left(\Delta/\tau\right)^2\right)$$
+
+It is 1 for no difference and 0.61 at the edge of the tolerance.
+
+![The similarity curve.](../images/parameters/gaussian-similarity.svg){fig-alt="A bell curve: similarity 1 at no difference, 0.61 at one tolerance, 0.14 at two tolerances."}
+
+**MS/MS.** $M_i$ and $R_i$ are the summed intensities of the measured and the library spectrum within ± [the MS2 tolerance](#identification-ms2-tolerance) around $m_i$, each divided by the largest value of its spectrum.
+
+$$S_\text{simple} = \frac{\sum_i \sqrt{M_i R_i}}{\sqrt{\sum_i M_i \sum_i R_i}} \qquad
+S_\text{weighted} = \sqrt{c}\;\frac{\sum_i m_i\sqrt{M_i R_i}}{\sqrt{\sum_i m_i M_i \sum_i m_i R_i}}$$
+
+- The **simple** dot product uses every ion of both spectra.
+- The **weighted** one gives ions of high m/z more weight and leaves out rows with $M_i < 0.01$.
+- The **reverse** one is the weighted formula, but only at the m/z of library ions with $R_i \ge 0.01$. Foreign ions in the measured spectrum do not lower it.
+- $c$ lowers the weighted and the reverse score of library spectra with few ions: 0.75, 0.88, 0.94 or 0.97 when 1, 2, 3 or 4 ions are above 10 % of the strongest.
+- **Matched share** = library ions (1 % or more of the strongest) that are also in the measured spectrum, divided by all such library ions.
+
+![Two measured spectra (blue, foreign ions orange) against one library spectrum (green). Invented data.](../images/parameters/dot-products.svg){fig-alt="Mirror plots. Without foreign ions the simple, weighted and reverse scores are 1.00, 0.98 and 0.98. With foreign ions they are 0.71, 0.70 and 0.98."}
+
+**Total score, LC-MS.** It ranks the candidates; it is not a cut-off, and it can be larger than 1.
+
+$$S_\text{MS/MS} = \frac{a\,S_\text{weighted} + a\,S_\text{simple} + 2\,S_\text{reverse} + b\,S_\text{share}}{2a + 2 + b}$$
+
+$$S_\text{total} = \operatorname{mean}\left(S_{m/z},\; 3S_\text{MS/MS},\; f\,S_\text{RT},\; f\,S_\text{CCS}\right)$$
+
+| | $a$ | $b$ | $f$ |
+|---|---:|---:|---:|
+| Metabolomics | 3 | 1 | 1 |
+| Lipidomics, CID/HCD | 1 | 3 | 0.5 |
+| Lipidomics, other fragmentation | 1 | 2 | 0.5 |
+
+Only the terms that could be measured enter the mean, and RT and CCS only when their "for scoring" box is checked. An entry without InChIKey gets 90 % of its score. For lipids the matched share is replaced by 1 when the ions of the lipid class are found and by 2 when the ions of the chains are found as well.
+
+</details>
+
+## Libraries {#group-libraries}
+
+### List of annotation methods {#annotation-method-list}
+
+{{< setting annotation-method-list >}}
+
+The list of libraries to search and the order in which they count. The method higher in the list wins, whatever its score is.
+
+**What to choose.** Put the library that you trust most on top, for example the one with your own standards. Inside one library a reference match goes before a suggestion, and then the score decides.
+
+**How to see that it is wrong.** A compound gets a name without MS/MS support although an MS/MS library holds it. Then a library without spectra, such as a text list, stands above the MS/MS library.
+
+<details class="maths">
+<summary>The maths</summary>
+
+For one peak: first the position in the list, then "reference matched" before "suggested", then the total score. The Console application builds the list from its library paths in a fixed order.
+
+</details>
+
+### Database type {#database-type}
+
+{{< setting database-type >}}
+
+The kind of the library: MSP (spectra), LBM (the lipid library of MS-DIAL), Text (a list of names, m/z and retention times) or FASTA (proteins).
+
+**What to choose.** The program reads it from the file extension. Correct it only when a file has an unusual extension.
+
+**How to see that it is wrong.** The library cannot be read, or no peak gets a name at all.
+
+### Database path {#database-path}
+
+{{< setting database-path >}}
+
+The library file. In metabolomics no peak gets a name without one; MS-DIAL offers MSP files for download on its web page.
+
+**What to choose.** Choose the file of the polarity of your project. A positive library in a negative project gives no names.
+
+**How to see that it is wrong.** Nothing is annotated: check the path and the polarity first.
+
+### Database name {#database-name}
+
+{{< setting database-name >}}
+
+A free name for the library. It is shown in the result tables and has no effect on the results.
+
+**What to choose.** Keep the proposal, or type a short name that you will recognise later.
+
+### Annotation method name {#annotation-method-name}
+
+{{< setting annotation-method-name >}}
+
+A free name for this search. It is shown in the result tables and has no effect on the results.
+
+**What to choose.** Keep the proposal unless you search one library twice with different settings.
+
+## Lipid classes {#group-lipids}
+
+### Solvent type {#lipid-solvent-type}
+
+{{< setting lipid-solvent-type >}}
+
+The salt in your mobile phase. In negative mode many lipids (PC, SM, Cer, HexCer) are seen as adducts of the salt, so the program has to know which one you used. In positive mode it changes nothing.
+
+**What to choose.** CH3COONH4 for ammonium acetate or acetic acid, HCOONH4 for ammonium formate or formic acid, NH4HCO3 for ammonium hydrogen carbonate.
+
+**How to see that it is wrong.** In negative mode PC and SM are nearly absent although the sample must contain them.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Library entries whose adduct belongs to one of the other salts are left out.
+
+</details>
+
+### Lipid classes and adducts (Select) {#lipid-classes-and-adducts}
+
+{{< setting lipid-classes-and-adducts >}}
+
+The lipid classes, each with its adducts, that are searched. Every class that you add can only produce names, so a class that cannot be in your sample can only produce false names.
+
+**What to choose.** Check the classes that your sample and your extraction can give, and the adducts that your mobile phase forms. Uncheck the rest.
+
+**How to see that it is wrong.** The result holds classes that do not occur in your organism, or ions that your solvents cannot form.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Only the checked pairs of class and adduct are loaded from the library.
+
+</details>
+
+### Collision type (lipid window) {#lipid-collision-type}
+
+{{< setting lipid-collision-type >}}
+
+The fragmentation method for lipids. It is the same setting as the Collision type of the first page, shown again.
+
+**What to choose.** Leave it as it is; correct it on the first page.
+
+## Tolerances {#group-tolerances}
+
+### Accurate mass tolerance (MS1) {#identification-ms1-tolerance}
+
+{{< setting identification-ms1-tolerance >}}
+
+How far the m/z of a peak may be from the m/z in the library.
+
+- **Larger:** when the masses of your instrument are shifted and right names are lost. It is better to correct the shift with the mass recalibration.
+- **Smaller:** when you get many different names for one m/z; 0.005 suits a well calibrated high-resolution instrument.
+
+**How to see that it is wrong.** Plot measured − library m/z of the annotated peaks. They should form a narrow group near zero, well inside the tolerance.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Candidate when $|\Delta m/z| \le \tau$. Above m/z 500 the tolerance grows with the mass, $\tau(m) = \tau \cdot m/500$, so 0.01 becomes 0.02 at m/z 1000. The same $\tau(m)$ is used in the m/z similarity.
+
+The MS1 tolerance and the [MS1 tolerance](alignment-parameters.qmd#alignment-ms1-tolerance) are other settings with other defaults.
+
+</details>
+
+### Accurate mass tolerance (MS2) {#identification-ms2-tolerance}
+
+{{< setting identification-ms2-tolerance >}}
+
+How far a measured fragment may be from a library fragment to count as the same ion.
+
+- **Larger:** for data of lower mass accuracy.
+- **Smaller:** for accurate data, for example 0.01 for an Orbitrap, so that fewer ions agree by chance.
+
+**How to see that it is wrong.** Open a spectrum that should match. Fragments that stand side by side but are not joined mean that the value is too small.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Both spectra are summed in windows of ± this value around the ions; see the [formulas of the dot products](#how-a-name-is-given).
+
+</details>
+
+### Retention time tolerance {#identification-rt-tolerance}
+
+{{< setting identification-rt-tolerance >}}
+
+How far the retention time may be from the one in the library. It does nothing until you check [Use retention time for scoring](#use-rt-for-scoring) or [Use retention time for filtering](#use-rt-for-filtering).
+
+**What to choose.** Set it only when the library holds retention times of **your** method. It is then a little larger than the usual shift between runs, for example 0.1 to 0.5 min. Retention times of another laboratory are of no use here.
+
+**How to see that it is wrong.** Compounds that you know are not "reference matched" although their MS/MS fits. Compare their retention time with the library.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Filtering: candidates with $|\Delta RT| > \tau$ are left out. Scoring: $S_\text{RT} = \exp(-\frac12(\Delta RT/\tau)^2)$ enters the total score, and a reference match needs $|\Delta RT| \le \min(\tau,\ 2\text{ min})$. Entries without a retention time are never judged by it.
+
+</details>
+
+### Collision cross section tolerance {#identification-ccs-tolerance}
+
+{{< setting identification-ccs-tolerance >}}
+
+How far the collision cross section may be from the one in the library. It does nothing until one of the two CCS boxes is checked.
+
+- **Larger:** when the library holds predicted values, which are off by several percent.
+- **Smaller:** when it holds measured values.
+
+**How to see that it is wrong.** Plot measured − library CCS of safe annotations; the tolerance should enclose them. If all are shifted to one side, check the Mobility type.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$S_\text{CCS} = \exp(-\frac12(\Delta CCS/\tau)^2)$; a match needs $|\Delta CCS| \le \tau$.
+
+</details>
+
+## MS2 spectrum cut-off {#group-spectrum-cutoff}
+
+These four settings clean the measured spectrum once more, just before it is compared. The deconvolution page has the same filters; you normally set them there and leave these at 0.
+
+### Spectrum amplitude cutoff (relative) {#identification-relative-amplitude-cutoff}
+
+{{< setting identification-relative-amplitude-cutoff >}}
+
+Leaves out fragments below this percentage of the strongest one.
+
+- **Larger:** when many tiny noise ions lower the scores. More than a few percent also removes the fragments that show the chains of a lipid.
+- **Smaller:** 0 uses every ion.
+
+### Spectrum amplitude cutoff (absolute) {#identification-absolute-amplitude-cutoff}
+
+{{< setting identification-absolute-amplitude-cutoff >}}
+
+Leaves out fragments below this intensity.
+
+- **Larger:** to the noise level of the MS/MS scans when noise ions lower the scores.
+- **Smaller:** 0 uses every ion.
+
+### Mass range begin {#identification-mass-range-begin}
+
+{{< setting identification-mass-range-begin >}}
+
+Fragments below this m/z are not compared.
+
+- **Larger:** when the instrument cannot see small fragments, so that their absence should not count against a match.
+- **Smaller:** 0 compares all of them.
+
+### Mass range end {#identification-mass-range-end}
+
+{{< setting identification-mass-range-end >}}
+
+Fragments above this m/z are not compared.
+
+**What to choose.** Leave it. A smaller value ignores large fragments, which usually say most about the compound.
+
+## Annotation cut-off {#group-annotation-cutoff}
+
+Scores are typed as numbers from 0 to 1000 (1000 = identical).
+
+**Which rule applies?**
+
+| Project | A reference match needs |
+|---|---|
+| Metabolomics | all three dot products **and** the matched percentage **and** the number of matched ions |
+| Lipidomics, LC-MS | **one** of the three dot products **and** the fragments that the lipid class must show |
+| Lipidomics, direct infusion and ion mobility | all of the above **and** the lipid fragments |
+
+### Dot product score {#dot-product-cutoff}
+
+{{< setting dot-product-cutoff >}}
+
+The lowest simple dot product, the likeness of all ions of both spectra.
+
+- **Larger:** when names look wrong in the mirror plot.
+- **Smaller:** when good matches are only "suggested", for example because the measured spectra hold ions of other compounds.
+
+**How to see that it is wrong.** Look at the mirror plots of the matches with the lowest scores. All fine: the value may be lower. Many wrong: raise it.
+
+<details class="maths">
+<summary>The maths</summary>
+
+See the [formulas](#how-a-name-is-given). In lipidomics the default is 150 for CID/HCD; the lipid rules do the real work there. EtherTG and EtherDG always need this one.
+
+**Older versions.** Up to version 5.5.250530 the box took the *square* of the score. An old value $v$ corresponds to $\sqrt{v \times 1000}$ now: 360 then is 600 now.
+
+</details>
+
+### Weighted dot product score {#weighted-dot-product-cutoff}
+
+{{< setting weighted-dot-product-cutoff >}}
+
+The lowest weighted dot product. Fragments of high m/z count more, because they say more about the compound.
+
+- **Larger:** to get fewer and safer names.
+- **Smaller:** to get more names, also more false ones.
+
+**How to see that it is wrong.** As for the [Dot product score](#dot-product-cutoff).
+
+<details class="maths">
+<summary>The maths</summary>
+
+See the [formulas](#how-a-name-is-given). The remark on older versions at the [Dot product score](#dot-product-cutoff) holds here too.
+
+</details>
+
+### Reverse dot product score {#reverse-dot-product-cutoff}
+
+{{< setting reverse-dot-product-cutoff >}}
+
+The lowest reverse dot product. It asks only whether the library ions are there and ignores foreign ions, so it stays high for mixed spectra. That is why its default is higher.
+
+- **Larger:** to get fewer and safer names.
+- **Smaller:** when the library holds spectra of a very different collision energy.
+
+**How to see that it is wrong.** As for the [Dot product score](#dot-product-cutoff).
+
+<details class="maths">
+<summary>The maths</summary>
+
+See the [formulas](#how-a-name-is-given). The remark on older versions at the [Dot product score](#dot-product-cutoff) holds here too.
+
+</details>
+
+### Matched spectrum percentage {#matched-spectrum-percentage}
+
+{{< setting matched-spectrum-percentage >}}
+
+The share of the library fragments that must be found in your spectrum. LC-MS lipidomics does not test it, although the box is shown.
+
+- **Larger:** when matches rest on one or two common fragments.
+- **Smaller:** when your spectra are weak, so that small fragments are missing.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Matched share × 100, see the [formulas](#how-a-name-is-given). In the method file it is a fraction: 0.25, not 25.
+
+</details>
+
+### Minimum number of matched spectrum {#minimum-matched-spectrum}
+
+{{< setting minimum-matched-spectrum >}}
+
+The number of library fragments that must be found in your spectrum. The label says "spectrum", but ions are counted. LC-MS lipidomics does not test it.
+
+- **Larger:** to 4 or more for safer names.
+- **Smaller:** to 1 or 2 when your compounds give few fragments. With the default 3 a compound with two library fragments can never be matched.
+
+**How to see that it is wrong.** Small molecules such as organic acids stay "suggested" although both of their fragments fit.
+
+## Retention time and CCS {#group-rt-ccs}
+
+### Use retention time for scoring {#use-rt-for-scoring}
+
+{{< setting use-rt-for-scoring >}}
+
+Lets the retention time take part in the decision. A candidate with the wrong retention time can then only be "suggested".
+
+**What to choose.** Check it when the library holds retention times of your own method; it is the strongest help against wrong isomers. Leave it off for public libraries.
+
+**How to see that it is wrong.** Known compounds lose their reference match after you check it: the library times do not fit your method.
+
+<details class="maths">
+<summary>The maths</summary>
+
+See [Retention time tolerance](#identification-rt-tolerance). The tolerance counts up to 2 min; a larger number does not widen the match. Entries without a retention time are not affected.
+
+</details>
+
+### Use retention time for filtering {#use-rt-for-filtering}
+
+{{< setting use-rt-for-filtering >}}
+
+Removes candidates with the wrong retention time completely, so not even a suggestion remains.
+
+**What to choose.** Use it instead of scoring only when you fully trust the retention times. Entries without a retention time stay.
+
+**How to see that it is wrong.** Peaks that you know have no name at all.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Candidates with $|\Delta RT| > \tau$ are left out before any spectrum is compared, $\tau$ = [Retention time tolerance](#identification-rt-tolerance).
+
+</details>
+
+### Use collision cross section for scoring {#use-ccs-for-scoring}
+
+{{< setting use-ccs-for-scoring >}}
+
+Lets the collision cross section take part in the decision. It is stricter than the retention time box: a candidate outside the tolerance is neither matched nor suggested.
+
+**What to choose.** Check it when the library holds CCS values and your calibration is right.
+
+<details class="maths">
+<summary>The maths</summary>
+
+See [Collision cross section tolerance](#identification-ccs-tolerance).
+
+</details>
+
+### Use collision cross section for filtering {#use-ccs-for-filtering}
+
+{{< setting use-ccs-for-filtering >}}
+
+Removes candidates outside the CCS tolerance before any spectrum is compared.
+
+**What to choose.** Normally the box for scoring is enough.
+
+## Proteomics {#group-proteomics}
+
+### Andromeda delta {#andromeda-delta}
+
+{{< setting andromeda-delta >}}
+
+Each MS/MS spectrum is cut into windows of this width, and only the strongest ions of a window are used for the peptide score.
+
+**What to choose.** Keep 100 Da.
+
+<details class="maths">
+<summary>The maths</summary>
+
+With $q$ = [Andromeda max peaks](#andromeda-max-peaks) ions kept per window of this width, the chance of one random hit is $p = q/\text{width}$. For $n$ theoretical ions, $k$ of them found:
+
+$$S = -10 \log_{10} \sum_{j=k}^{n} \binom{n}{j} p^{\,j} (1-p)^{\,n-j}$$
+
+</details>
+
+### Andromeda max peaks {#andromeda-max-peaks}
+
+{{< setting andromeda-max-peaks >}}
+
+How many ions are kept in each window.
+
+- **Larger:** keeps weak fragments, but random hits become more likely and the score of every peptide falls.
+- **Smaller:** keeps only the strongest fragments.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The value $q$ in the formula of the [Andromeda delta](#andromeda-delta).
+
+</details>
+
+### False discovery rate for peptide {#peptide-fdr}
+
+{{< setting peptide-fdr >}}
+
+The accepted share of wrong peptides, in percent. Wrong ones are estimated with decoy sequences.
+
+**What to choose.** Keep 1 %.
+
+<details class="maths">
+<summary>The maths</summary>
+
+In each file the matches are sorted by their error probability. From the point where the decoys exceed this share, the matches become "suggested". With fewer than 200 matches the limit is not applied.
+
+</details>
+
+### False discovery rate for protein {#protein-fdr}
+
+{{< setting protein-fdr >}}
+
+This box does nothing at present: the number is stored, but no part of the program reads it.
+
+**What to choose.** Leave it. Do not report a protein-level limit on the basis of this box.
+
+### Minimum peptide mass {#peptide-min-mass}
+
+{{< setting peptide-min-mass >}}
+
+Lighter peptides are not put into the search list.
+
+**What to choose.** Keep the default. A larger value makes the search a little faster.
+
+### Max peptide mass {#peptide-max-mass}
+
+{{< setting peptide-max-mass >}}
+
+Heavier peptides are not put into the search list.
+
+**What to choose.** Keep the default.
+
+### Minimum peptide length {#peptide-min-length}
+
+{{< setting peptide-min-length >}}
+
+Shorter peptides are not put into the search list. Short peptides occur in many proteins and say little.
+
+**What to choose.** Keep 7 amino acids.
+
+### MS2 mass range begin {#peptide-ms2-mass-begin}
+
+{{< setting peptide-ms2-mass-begin >}}
+
+The lowest m/z of the theoretical fragments.
+
+**What to choose.** Set it to the lowest m/z that your MS/MS scans record.
+
+### MS2 mass range end {#peptide-ms2-mass-end}
+
+{{< setting peptide-ms2-mass-end >}}
+
+The highest m/z of the theoretical fragments.
+
+**What to choose.** Set it to the highest m/z that your MS/MS scans record.
+
+### Enzyme setting {#digestion-enzymes}
+
+{{< setting digestion-enzymes >}}
+
+The enzyme that cut the proteins. It decides where the sequences are cut in the computer.
+
+**What to choose.** Choose the enzyme of your protocol. With a wrong enzyme hardly any peptide is found.
+
+### Max missed cleavage {#max-missed-cleavage}
+
+{{< setting max-missed-cleavage >}}
+
+How many cleavage sites may be left uncut in one peptide.
+
+- **Larger:** when the digestion was incomplete. The search list grows quickly.
+- **Smaller:** for a faster search.
+
+### Modification setting {#peptide-modifications}
+
+{{< setting peptide-modifications >}}
+
+Chemical changes of the amino acids that are searched: fixed ones are always there (such as carbamidomethylated cysteine), variable ones may be there (such as oxidised methionine).
+
+**What to choose.** Take only what your protocol makes likely. Every variable modification multiplies the search list and the chance of wrong hits.
+
+### Max number of modifications per peptide {#max-modifications-per-peptide}
+
+{{< setting max-modifications-per-peptide >}}
+
+How many variable modifications one peptide may carry.
+
+**What to choose.** Keep 2. A larger number makes the search list much longer.
+
+## GC-MS: retention index {#group-gcms-retention}
+
+### RI or RT {#gcms-retention-type}
+
+{{< setting gcms-retention-type >}}
+
+Chooses whether the retention index (RI) or the retention time is compared with the library.
+
+**What to choose.** RI when you measured alkanes or FAMEs with your samples and the library holds indices. Retention time only with a library of your own method. This choice is separate from the one for the alignment, [Use RI or RT](alignment-parameters.qmd#gcms-alignment-index-type).
+
+**How to see that it is wrong.** No compound is matched although the spectra fit: the library has no values of this kind, or its scale is another one.
+
+### Index type {#gcms-ri-compound-type}
+
+{{< setting gcms-ri-compound-type >}}
+
+The standards that define the index: alkanes (Kovats index) or FAMEs (Fiehn index).
+
+**What to choose.** Take the scale of your library. The two scales are very different: Kovats values are around 1000 to 3500, Fiehn values are in the hundred thousands.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The choice also changes the default [Retention index tolerance](#gcms-ri-tolerance) (20 or 20 000) and the widest accepted difference (150 or 50 000).
+
+</details>
+
+### Index files {#gcms-ri-index-files}
+
+{{< setting gcms-ri-index-files >}}
+
+For each sample file, the table with the retention times of the standards.
+
+**What to choose.** Give every file the table of its own batch, measured close in time.
+
+**How to see that it is wrong.** The indices of known compounds are shifted in some files only: these files have the wrong table.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Each table is a tab-separated text with one header line and two columns, the number of carbon atoms $c$ and the retention time $t$. For alkanes, with the standards before and after the peak:
+
+$$RI = 100\left(c_1 + (c_2 - c_1)\,\frac{t - t_1}{t_2 - t_1}\right)$$
+
+Outside the range of the standards the line through the first and the last one is used. For FAMEs a polynomial through the standards gives the index.
+
+</details>
+
+## GC-MS: library search {#group-gcms-library}
+
+### MSP file {#gcms-msp-file}
+
+{{< setting gcms-msp-file >}}
+
+The library of EI spectra in MSP format. No compound gets a name without it.
+
+**What to choose.** Choose a library whose spectra have the same derivatives (such as TMS) and whose retention index has the same scale as yours.
+
+### Retention index tolerance {#gcms-ri-tolerance}
+
+{{< setting gcms-ri-tolerance >}}
+
+How far the retention index may be from the library.
+
+- **Larger:** when the library was measured on another column or gradient.
+- **Smaller:** when it was measured with your own method.
+
+**How to see that it is wrong.** Compare measured and library index of compounds that you know.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$S_\text{RI} = \exp(-\frac12(\Delta RI/\tau)^2)$. Entries within $\tau$ are searched, within $2\tau$ when [filtering](#gcms-use-retention-for-filtering) is off. A match needs $|\Delta RI| \le \min(\tau, 150)$ for Kovats and $\min(\tau, 50\,000)$ for Fiehn.
+
+</details>
+
+### Retention time tolerance (GC-MS) {#gcms-rt-tolerance}
+
+{{< setting gcms-rt-tolerance >}}
+
+How far the retention time may be from the library, when retention time is used instead of the index.
+
+- **Larger:** when the times drift between batches.
+- **Smaller:** when the library was measured in the same batch.
+
+<details class="maths">
+<summary>The maths</summary>
+
+As for the [Retention index tolerance](#gcms-ri-tolerance); a match needs $|\Delta RT| \le \min(\tau,\ 2\text{ min})$.
+
+</details>
+
+### m/z range begin (GC-MS) {#gcms-identification-mass-begin}
+
+{{< setting gcms-identification-mass-begin >}}
+
+EI ions below this m/z are not compared.
+
+- **Larger:** when the library starts at a higher m/z than your data, for example 85.
+- **Smaller:** 0 compares all ions.
+
+### m/z range end (GC-MS) {#gcms-identification-mass-end}
+
+{{< setting gcms-identification-mass-end >}}
+
+EI ions above this m/z are not compared.
+
+**What to choose.** Leave it.
+
+### m/z tolerance (GC-MS) {#gcms-identification-mz-tolerance}
+
+{{< setting gcms-identification-mz-tolerance >}}
+
+How far an ion may be from the library ion to count as the same.
+
+**What to choose.** 0.5 for a quadrupole. Set it to about 0.01 yourself for accurate-mass data **and** an accurate-mass library; most EI libraries hold whole-number masses.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The windows of the [dot products](#how-a-name-is-given) are ± this value.
+
+</details>
+
+### Weighted dot product score cut off (GC-MS) {#gcms-weighted-dot-product-cutoff}
+
+{{< setting gcms-weighted-dot-product-cutoff >}}
+
+The lowest weighted dot product for an EI match.
+
+- **Larger:** to get fewer and safer names.
+- **Smaller:** to get more names, also more false ones.
+
+<details class="maths">
+<summary>The maths</summary>
+
+A spectrum match needs all three dot products, 25 % of the library ions and at least 3 matched ions. The last two are fixed and not shown on the page. See the [formulas](#how-a-name-is-given).
+
+</details>
+
+### Dot product score cut off (GC-MS) {#gcms-dot-product-cutoff}
+
+{{< setting gcms-dot-product-cutoff >}}
+
+The lowest simple dot product for an EI match.
+
+**What to choose.** Keep the default and work with the [Identification score cut off](#gcms-identification-score-cutoff) first.
+
+<details class="maths">
+<summary>The maths</summary>
+
+See the [formulas](#how-a-name-is-given).
+
+</details>
+
+### Reverse dot product score cut off (GC-MS) {#gcms-reverse-dot-product-cutoff}
+
+{{< setting gcms-reverse-dot-product-cutoff >}}
+
+The lowest reverse dot product for an EI match. It ignores foreign ions in the measured spectrum.
+
+**What to choose.** Keep the default and work with the [Identification score cut off](#gcms-identification-score-cutoff) first.
+
+<details class="maths">
+<summary>The maths</summary>
+
+See the [formulas](#how-a-name-is-given).
+
+</details>
+
+### Identification score cut off {#gcms-identification-score-cutoff}
+
+{{< setting gcms-identification-score-cutoff >}}
+
+The lowest total score of a match. It is the one limit that most users change in GC-MS.
+
+- **Larger:** when wrong names appear among the matches.
+- **Smaller:** when compounds that you know stay without a match.
+
+**How to see that it is wrong.** Sort the matches by the score and look at the lowest ones.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$$S_\text{EI} = \frac{3 S_\text{weighted} + 2 S_\text{reverse} + S_\text{share}}{6}, \qquad S_\text{total} = 0.6\,S_\text{EI} + 0.4\,S_\text{RI or RT}$$
+
+Without [retention scoring](#gcms-use-retention-for-scoring), or for an entry without a retention value, $S_\text{total} = S_\text{EI}$. The box takes $1000 \times S_\text{total}$, and the score must be above it.
+
+</details>
+
+### Use retention information for scoring {#gcms-use-retention-for-scoring}
+
+{{< setting gcms-use-retention-for-scoring >}}
+
+Lets the retention index or time take part in the score, with a weight of 40 %.
+
+**What to choose.** Leave it on when library and samples use the same scale. Switch it off when the library has another scale or none.
+
+<details class="maths">
+<summary>The maths</summary>
+
+See the [Identification score cut off](#gcms-identification-score-cutoff).
+
+</details>
+
+### Use retention information for filtering {#gcms-use-retention-for-filtering}
+
+{{< setting gcms-use-retention-for-filtering >}}
+
+Restricts the search to entries within the tolerance.
+
+**What to choose.** Off does not mean that retention is ignored: entries more than twice the tolerance away are still left out. Use a very large tolerance if you want to search the whole library.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Search window: ± $\tau$ when on, ± $2\tau$ when off.
+
+</details>
+
+### Use quant masses defined in MSP format file {#gcms-use-msp-quant-mass}
+
+{{< setting gcms-use-msp-quant-mass >}}
+
+Quantifies a matched compound at the ion that the library names (the field QUANTMASS), when that ion is in the spectrum.
+
+**What to choose.** Switch it on when your library holds well chosen quantification ions. It makes results of different studies easier to compare.
+
+### Only report the top hit {#gcms-only-top-hit}
+
+{{< setting gcms-only-top-hit >}}
+
+When two peaks of one file match the same compound, only the better one keeps the match.
+
+**What to choose.** Leave it on for a clean list. Switch it off when you look for isomers, which have nearly the same EI spectrum and share a name.

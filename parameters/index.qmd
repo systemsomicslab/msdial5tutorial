@@ -1,0 +1,113 @@
+---
+title: "Parameter reference"
+description: "What every setting of MS-DIAL 5 does, and which ones you can leave alone."
+---
+
+MS-DIAL 5 has 190 settings, but a normal study needs about ten of them. This section says which ones, and explains all others for the day you need them.
+
+There is one page for each page of the settings window, and one entry for each setting. An entry tells in plain words what the setting does, when to make it larger or smaller, and how to see that it is wrong. The formulas are folded away under **The maths**.
+
+This is the first part: peak detection, identification and alignment. Names of settings without a link belong to pages that are still to come.
+
+## You usually need only these {#basic}
+
+For LC-MS data. ● = set or check it in every study.
+
+| Setting | What to do | Lipids, DDA | Metabolites, DDA | Metabolites, DIA |
+|---|---|:---:|:---:|:---:|
+| Data type (MS1) and (MS/MS) | Profile or centroid, as your files are | ● | ● | ● |
+| Ion mode | Positive or negative | ● | ● | ● |
+| Target omics | Choose Lipidomics for lipids | ● | | |
+| [Minimum peak height](peak-detection.qmd#minimum-peak-height) | Fit it to the noise of your instrument | ● | ● | ● |
+| MS/MS abundance cut off | The noise level of the MS/MS scans | | | ● |
+| [Solvent type](identification.qmd#lipid-solvent-type) | The salt in your mobile phase | ● | | |
+| [Lipid classes and adducts (Select)](identification.qmd#lipid-classes-and-adducts) | The classes that can be in your sample | ● | | |
+| [Database path](identification.qmd#database-path) | Your MSP library | | ● | ● |
+| Adducts to search | The ions that your mobile phase forms | | ● | ● |
+| [Reference file of the alignment](alignment-parameters.qmd#alignment-reference-file) | A pooled QC from the middle of the sequence | ● | ● | ● |
+| [Retention time tolerance of the alignment](alignment-parameters.qmd#alignment-rt-tolerance) | A little more than the shift between your files | ● | ● | ● |
+| [Remove features based on blank information](alignment-parameters.qmd#blank-filter) | Switch it on when you measured blanks | ● | ● | ● |
+
+The Number of threads changes no result, but the run gets faster when you raise it.
+
+**GC-MS.** Choose hard ionization under Ionization type. Then set [Accurate MS](peak-detection.qmd#gcms-accuracy-type), the [minimum peak height](peak-detection.qmd#minimum-peak-height), the [MSP file](identification.qmd#gcms-msp-file), and for the retention index [RI or RT](identification.qmd#gcms-retention-type), the [index type](identification.qmd#gcms-ri-compound-type) and the [index files](identification.qmd#gcms-ri-index-files). Judge the names with the [Identification score cut off](identification.qmd#gcms-identification-score-cutoff) and [the retention scoring](identification.qmd#gcms-use-retention-for-scoring). On the alignment page, set [Use RI or RT](alignment-parameters.qmd#gcms-alignment-index-type) and the [tolerance of the index](alignment-parameters.qmd#gcms-alignment-ri-tolerance).
+
+**Direct infusion, ion mobility, imaging.** Set the Separation type first, then the MS1 selection method when there is no chromatography, and the Mobility type when there is ion mobility.
+
+## Only in a special case {#special}
+
+| When … | look at |
+|---|---|
+| lipids were fragmented with EIEIO, OAD or EID | Collision type |
+| the library holds retention times of your own method | [Use retention time for scoring](identification.qmd#use-rt-for-scoring), [Retention time tolerance](identification.qmd#identification-rt-tolerance) |
+| you search more than one library | [List of annotation methods](identification.qmd#annotation-method-list) |
+| retention times shift by more than a peak width between files | [Automatic RT correction (Execute for alignment)](alignment-parameters.qmd#auto-rt-correction) |
+| all masses are off by several ppm | mass recalibration |
+| peaks have fewer than five points | [Minimum peak width](peak-detection.qmd#minimum-peak-width) |
+| known background ions disturb | [Exclusion mass list](peak-detection.qmd#exclusion-mass-list) |
+| DIA spectra are mixed with those of neighbours | Sigma window value |
+| you compare groups | [N% detected in at least one group](alignment-parameters.qmd#n-percent-in-one-group) |
+| the run starts or ends with a dirty part, or is longer than 100 min | Retention time begin, Retention time range end |
+| you look for compounds with chlorine or bromine | Consider Cl and Br elements |
+| you expect ions with three or more charges | Maximum charged number |
+| there are many tiny peaks on tails, or at one m/z | [tail spikes](peak-detection.qmd#remove-tail-spikes), [ladder noise](peak-detection.qmd#remove-ladder-noise) |
+| you used a labelled nutrient | Tracking of isotope labels |
+| the file type of the library is not recognised | [Database type](identification.qmd#database-type) |
+
+All settings for special cases:
+
+{{< settings-list advanced >}}
+
+## Leave these alone {#expert}
+
+These have defaults that fit nearly all data, or they belong to a step that is off. If a result looks wrong, the reason is hardly ever here.
+
+{{< settings-list expert >}}
+
+## These do nothing at present {#no-effect}
+
+They are shown in the settings window, but no part of the program reads them.
+
+{{< settings-list no >}}
+
+## Settings that look alike {#look-alikes}
+
+Some things can be set in two or three places. The places are independent unless the last column says otherwise.
+
+| What | Places | What each one does |
+|---|---|---|
+| MS1 tolerance | data collection, [identification](identification.qmd#identification-ms1-tolerance), [alignment](alignment-parameters.qmd#alignment-ms1-tolerance) | collects the ions of one peak; compares a peak with the library; compares the peaks of two files |
+| Retention time tolerance | [identification](identification.qmd#identification-rt-tolerance), [alignment](alignment-parameters.qmd#alignment-rt-tolerance) | compares a peak with the library; compares the peaks of two files |
+| MS/MS tolerance | data collection, [identification](identification.qmd#identification-ms2-tolerance) | gives a scan to its peak; compares fragments with the library |
+| MS/MS intensity limits | deconvolution (absolute, relative), identification ([absolute](identification.qmd#identification-absolute-amplitude-cutoff), [relative](identification.qmd#identification-relative-amplitude-cutoff)) | the first two clean the spectra that are stored; the other two clean them once more for the search |
+| MS/MS mass range | data collection (begin, end), identification ([begin](identification.qmd#identification-mass-range-begin), [end](identification.qmd#identification-mass-range-end)) | what is read from the files; what is compared |
+| Reference file | [alignment](alignment-parameters.qmd#alignment-reference-file), [automatic RT correction](alignment-parameters.qmd#auto-rt-reference-file) | starts the table; is the target of the shift, and replaces the first one when the correction is on |
+| RT correction | data collection, [alignment](alignment-parameters.qmd#auto-rt-correction) | with your own table, before the peaks are searched; automatic, for the alignment only. Use one of them |
+| Ladder noise | [peak detection](peak-detection.qmd#remove-ladder-noise), [alignment](alignment-parameters.qmd#remove-ladder-noise-at-alignment) | cleans each file; cleans the table. Switched together in the window, separately in the method file |
+| Collision type | measurement, [lipid window](identification.qmd#lipid-collision-type) | the same setting shown twice |
+| RI or RT, GC-MS | [identification](identification.qmd#gcms-retention-type), [alignment](alignment-parameters.qmd#gcms-alignment-index-type) | for the names; for the alignment. The defaults differ |
+| Retention factor, GC-MS | [time](alignment-parameters.qmd#alignment-rt-factor), [index](alignment-parameters.qmd#gcms-alignment-ri-factor) | one stored number behind two boxes; the box of the index is used |
+
+## How to read an entry {#how-to-read}
+
+- [usually needed]{.tier .tier-basic}, [for special cases]{.tier .tier-advanced} and [leave it alone]{.tier .tier-expert} say how often a setting has to be changed.
+- **Default** is the value of a new project. The program may choose another one for GC-MS or lipidomics; this is given in brackets.
+- **Method file** is the name of the setting in the parameter file of the [Console app](../consoleapp.qmd).
+- **Since** is the first version that shows the setting. "The release after 5.5.261105" is not out yet.
+- **Code** leads to the file of the source code where the number is used. The formulas on these pages were read from this code.
+- The figures are drawn with invented numbers.
+
+Every entry has a fixed address, such as `parameters/peak-detection.html#minimum-peak-height`. All addresses and facts are in one file for programs, [parameters.json](parameters.json).
+
+## All pages {#pages}
+
+- Measurement parameters: ionisation, data type, polarity
+- Data collection: which data are read, mass tolerances, threads
+- [Peak detection](peak-detection.qmd): what counts as a peak
+- Spectrum deconvolution: how MS/MS spectra are cleaned and separated
+- [Identification](identification.qmd): libraries, tolerances, score cut-offs
+- Mass recalibration: correcting a drifted calibration
+- Adduct ion: which ions of one compound are linked
+- [Alignment parameters](alignment-parameters.qmd): one table for all files
+- Isotope tracking: labelled compounds
+- Mobility parameters: from the mobility to the CCS

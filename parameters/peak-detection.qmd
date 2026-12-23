@@ -1,0 +1,468 @@
+---
+title: "Peak detection"
+description: "What counts as a peak: height, width, smoothing, cleanup."
+---
+
+This page of the settings window decides what counts as a peak. Usually you set one number here, [Minimum peak height](#minimum-peak-height), and leave the rest alone.
+
+## How MS-DIAL finds a peak {#how-a-peak-is-found}
+
+1. The m/z axis is cut into narrow slices, and each slice gives one chromatogram ([Mass slice width](#mass-slice-width)).
+2. The chromatogram is smoothed ([Smoothing method](#smoothing-method), [Smoothing level](#smoothing-level)).
+3. A peak starts where the smoothed signal begins to climb and ends where it has stopped falling.
+4. A peak that is too low, too narrow or no better than the noise is dropped ([Minimum peak height](#minimum-peak-height), [Minimum peak width](#minimum-peak-width)).
+5. For every peak that is left, a second chromatogram is made at its own m/z ± the MS1 tolerance. The height, the area and the final edges come from this second one.
+
+![A peak on a smoothed chromatogram. Invented data.](../images/parameters/peak-height.svg){fig-alt="A chromatogram peak with its left and right edge, the height above the higher edge and the number of scans between the edges."}
+
+<details class="maths">
+<summary>The maths: the edges, the noise and S/N</summary>
+
+**Edges.** $x_i$ is the smoothed intensity of scan $i$, smoothed twice more at level 1 for this step only. The slope and the curvature are taken over five scans:
+
+$$D_i = \frac{-2x_{i-2} - x_{i-1} + x_{i+1} + 2x_{i+2}}{10}, \qquad C_i = \frac{2x_{i-2} - x_{i-1} - 2x_i - x_{i+1} + 2x_{i+2}}{14}$$
+
+$D_\text{noise}$ is the median of all $|D_i|$ that are below 5 % of the largest one. A peak starts when $D_i > 2D_\text{noise}$ in two consecutive scans. The top is where $D_i$ changes its sign and $C_i$ is clearly negative. The right edge is where the fall has ended, $D_i > -2D_\text{noise}$, or where the signal rises again. A peak that is still open 20 scans after its top is cut at the first local minimum.
+
+**Noise of a chromatogram.** The baseline is the smoothed trace, smoothed again at level 20. What lies above the baseline is cut into pieces of 50 scans; $N$ is the median of (largest − smallest value) of these pieces. With fewer than 10 usable pieces $N$ is 0.
+
+**Tests.** With $I_\text{top}$, $I_\text{low}$ and $I_\text{high}$ for the top, the lower edge and the higher edge, a peak stays when
+
+$$I_\text{top} - I_\text{high} \ge \text{minimum peak height}, \qquad I_\text{top} - I_\text{low} \ge 3N, \qquad I_\text{top} - I_\text{high} \ge 4A$$
+
+$A$ is the typical step between two neighbouring scans (the median of the steps below 5 % of the largest step). A peak between 15 or more spikes of a third of its own height or more is dropped as well.
+
+**Reported values.** Height = $I_\text{top}$ of the second chromatogram, counted from zero. Area = sum of the trapezoids between the edges × 60, so its unit is intensity × seconds.
+
+$$S/N = \frac{I_\text{top} - I_\text{low}}{\max(1, N)}$$
+
+</details>
+
+## Main settings {#group-main}
+
+### Minimum peak height {#minimum-peak-height}
+
+{{< setting minimum-peak-height >}}
+
+The lowest peak that you want to keep, measured from the edges of the peak to its top, not from zero. No other setting changes the number of peaks and the run time as much. Counts differ a hundredfold between instruments, so the default cannot fit all. Values around 1000 are common for a Q-TOF, and 10 000 or more for an Orbitrap.
+
+- **Larger:** when most peaks look like noise, when a file has many more peaks than you expect, or when the run takes too long.
+- **Smaller:** when compounds that you can see in the raw data are missing from the peak list.
+
+**How to see that it is wrong.** Look at the weakest peaks in the peak list. If they are clearly real, the value is too high; if you would never call them peaks, it is too low. In many studies 3000 to 5000 peaks in one file are reasonable; [this tutorial](<../Determine the optimal minimum peak height.qmd>) shows how to find the value with the RawDataViewer.
+
+<details class="maths">
+<summary>The maths</summary>
+
+First pass, on the slice chromatogram: top − higher edge ≥ the value. Second pass, at the m/z of the peak: top − lower edge ≥ the value.
+
+The value is used in two more places. In DIA data, the chromatograms of the product ions have to pass the same limit before they can serve as a model in the deconvolution. In LC-ion mobility data, mobility peaks have to pass a quarter of it.
+
+</details>
+
+### Mass slice width {#mass-slice-width}
+
+{{< setting mass-slice-width >}}
+
+The step in m/z with which MS-DIAL walks through the data when it looks for peaks. It is a search grid only: the final height and area come from the MS1 tolerance. The default suits all common high-resolution instruments.
+
+- **Larger:** hardly ever. The run gets faster, but a small peak next to a large one of nearly the same m/z is lost.
+- **Smaller:** 0.05 is often used for Orbitrap data. It helps when you miss a weak compound whose m/z is close to a strong one, but the run takes about twice as long.
+
+**How to see that it is wrong.** In the raw data you see two compounds less than 0.1 apart at the same retention time, and only the stronger one is in the peak list.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Slice $k$ sums all ions with $|m/z - (m_0 + kw)| \le w$, where $w$ is this setting and $m_0$ the lowest m/z of the file or of the MS1 mass range. Neighbouring slices overlap by half, so every ion lies in two of them.
+
+![Slices of a width of 0.1. Invented data.](../images/parameters/mass-slices.svg){fig-alt="Six overlapping m/z slices; an ion at m/z 300.23 lies in two of them."}
+
+A peak that is found in two neighbouring slices is kept once, the higher one, when the two m/z differ by $w/2$ or less and the tops lie within a quarter of the summed peak widths (at most 0.03 min). Nominal-mass GC-MS data always use a step of 1 with ± 0.5.
+
+</details>
+
+### Accurate MS (GC-MS) {#gcms-accuracy-type}
+
+{{< setting gcms-accuracy-type >}}
+
+Tells whether the EI spectra have accurate masses. Leave it unchecked for a quadrupole and check it for a TOF or an Orbitrap.
+
+**What to choose.** It is a property of your instrument. Unchecked, all m/z are rounded to whole numbers and the slices are 1 Da wide. Checked, the [Mass slice width](#mass-slice-width) and the MS1 tolerance are used as typed.
+
+**How to see that it is wrong.** Accurate-mass data show whole-number quantification masses. Then the box should have been checked.
+
+## Smoothing and peak width {#group-advanced}
+
+### Smoothing method {#smoothing-method}
+
+{{< setting smoothing-method >}}
+
+How the noise between neighbouring scans is averaged out before peaks are searched. Heights and areas are read from the smoothed curve. The default is a good choice for nearly all data.
+
+**What to choose.** Keep the linear weighted moving average. The time-based version is worth a try when the time between two MS1 scans changes a lot, as in data-dependent acquisition with many MS/MS scans.
+
+**How to see that it is wrong.** The smoothed curve in the peak viewer does not follow the points: tops are cut off, or single scans still stick out.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$L$ is the [Smoothing level](#smoothing-level), $x_i$ the measured and $y_i$ the smoothed intensity of scan $i$.
+
+| Method | $y_i$ |
+|---|---|
+| Linear weighted moving average | $\sum_{j=-L}^{L} \dfrac{L+1-\lvert j\rvert}{(L+1)^2}\, x_{i+j}$ |
+| Simple moving average | $\dfrac{1}{2L+1}\sum_{j=-L}^{L} x_{i+j}$ |
+| Savitzky-Golay | $\sum_{j=-L}^{L} \dfrac{3\,(3n^2-7-20j^2)}{4n\,(n^2-4)}\, x_{i+j}$ with $n = 2L+1$ |
+| Binomial | $\sum_{j=-L}^{L} \dfrac{1}{2^{2L}}\dbinom{2L}{L+j}\, x_{i+j}$ |
+| Time-based linear weighted | $\dfrac{\sum_k w_k x_k}{\sum_k w_k}$ with $w_k = \max\left(0,\; L+1-\lvert t_i-t_k\rvert / \bar{t}\right)$ and $\bar{t}$ the mean time between two scans |
+
+At the ends of the chromatogram a missing neighbour is replaced by $x_i$ itself.
+
+</details>
+
+### Smoothing level {#smoothing-level}
+
+{{< setting smoothing-level >}}
+
+How many scans on each side are averaged. The default, 3, averages 7 scans.
+
+- **Larger:** when single peaks are split in two by noise and your peaks have 20 scans or more.
+- **Smaller:** when your peaks are narrow (fewer than about 10 scans). Too much smoothing makes them lower and wider and melts neighbours into one.
+
+**How to see that it is wrong.** The smoothed curve stays clearly below the measured points at the top of narrow peaks (too large), or one peak gets two or three entries (too small).
+
+<details class="maths">
+<summary>The maths</summary>
+
+See the table at [Smoothing method](#smoothing-method). Because a narrow peak gets lower, a large level also pushes weak narrow peaks below the [Minimum peak height](#minimum-peak-height).
+
+![The same data with three levels, linear weighted moving average. Invented data.](../images/parameters/smoothing.svg){fig-alt="A narrow and a broad peak at smoothing level 1, 3 and 8. The narrow peak loses more than half of its height at level 8."}
+
+</details>
+
+### Minimum peak width {#minimum-peak-width}
+
+{{< setting minimum-peak-width >}}
+
+The smallest number of MS1 scans that a peak must have between its two edges. It removes spikes that last only one or two scans.
+
+- **Larger:** when many spikes are reported as peaks.
+- **Smaller:** when the gradient is fast or the instrument makes many MS/MS scans between two MS1 scans, so that a real peak has only a few points. 3 is then a sensible value.
+
+**How to see that it is wrong.** Count the points of a typical real peak in the chromatogram viewer. If good peaks have fewer points than this value, they are being thrown away.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The number of scans from the left to the right edge must reach the value in both passes. After the top the search for the right edge starts only after half of this width (after one scan when the value is 3 or less). In GC-MS the value is 20 and the page does not show it.
+
+</details>
+
+### Average peak width (GC-MS) {#gcms-average-peak-width}
+
+{{< setting gcms-average-peak-width >}}
+
+The typical number of scans of a GC peak. The deconvolution uses it to decide how far from the top a model peak may be cut.
+
+- **Larger:** when your peaks are wide, so that a small dent near the top does not cut the model.
+- **Smaller:** when your peaks are narrow and neighbours elute close together.
+
+**How to see that it is wrong.** Compounds that elute close to each other share one spectrum (too large), or spectra of single broad peaks are cut into pieces (too small).
+
+<details class="maths">
+<summary>The maths</summary>
+
+A model peak is cut at its first local minimum that is more than half of this value away from the top.
+
+</details>
+
+## Peak cleanup: spikes on tails {#group-tail-spikes}
+
+A strong peak with a long tail often carries small bumps that are reported as peaks. This cleanup, off by default, takes them out after the peak detection. It never changes the peaks that stay.
+
+### Remove small spike peaks on unresolved tails {#remove-tail-spikes}
+
+{{< setting remove-tail-spikes >}}
+
+Removes small bumps on the falling tail of a much larger peak. LC-MS only. What was removed is written to a list beside the results (`…mdremovedpeaks.tsv`), so you can check it.
+
+**What to choose.** Switch it on when you see rows of tiny peaks behind strong ones. A weak compound that really elutes on such a tail can be lost, so keep the preset at Conservative unless you have looked at the list.
+
+**How to see that it is wrong.** Open the list of removed peaks and look at some of them in the raw data. If real compounds are among them, use a milder preset or switch it off.
+
+<details class="maths">
+<summary>The maths</summary>
+
+![The quantities of the test. Invented data.](../images/parameters/tail-spike.svg){fig-alt="A large peak with a long tail and a small spike on it, with the heights H and h, the width W, the distance d and the baseline b."}
+
+$b$ is the lower edge of the larger peak, $H$ its height above $b$ and $W$ its width at half height. $h$ is the height of the small peak above $b$, and $p$ its prominence: its top minus the lowest point between the two tops. The small peak is removed only when **all** of these hold:
+
+| Condition | Setting |
+|---|---|
+| $h \le a H$ | $a$: [Maximum height (of the larger peak)](#tail-spike-max-height) |
+| $p \le r\,h$ | $r$: [Maximum prominence (of the spike's height)](#tail-spike-max-prominence) |
+| width at half of $p$ $\le w W$ | $w$: [Maximum width (of the larger peak's width)](#tail-spike-max-width) |
+| distance of the tops $\le d\,W$ | $d$: [Maximum distance (from the larger peak)](#tail-spike-max-distance) |
+| mean of the first third − mean of the last third of the trace before it $\ge m\,h$ | $m$: [Minimum decline before the spike (of its height)](#tail-spike-min-decline) |
+| height in the raw, unsmoothed data $< s\,\sigma$ | $s$: [Keep when the raw signal stands out by](#tail-spike-min-raw-support) |
+| the trace does not return to $b$ between the two tops | – |
+
+$\sigma$ is the local noise: 1.4826 × the median absolute deviation of raw − smoothed within one $W$ on each side. With fewer than 12 points there the small peak is kept.
+
+</details>
+
+### Preset {#tail-spike-preset}
+
+{{< setting tail-spike-preset >}}
+
+Fills the six numbers below in one go.
+
+**What to choose.** Conservative removes the fewest peaks. Balanced and Strong also take larger, wider and more distant bumps. When you change a single number, the preset shows Custom.
+
+<details class="maths">
+<summary>The maths</summary>
+
+| Preset | Height | Prominence | Width | Distance | Decline | Raw signal |
+|---|---:|---:|---:|---:|---:|---:|
+| Conservative | 20 % | 20 % | 50 % | 6 | 10 % | 3 |
+| Balanced | 30 % | 40 % | 100 % | 8 | 8 % | 3 |
+| Strong | 50 % | 60 % | 150 % | 10 | 4 % | 3 |
+
+</details>
+
+### Maximum height (of the larger peak) {#tail-spike-max-height}
+
+{{< setting tail-spike-max-height >}}
+
+A bump is removed only when it is lower than this share of the larger peak.
+
+- **Larger:** to remove taller bumps too.
+- **Smaller:** to keep every peak that is more than a few percent of its large neighbour.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The value $a$ in the [test of tail spikes](#remove-tail-spikes).
+
+</details>
+
+### Maximum prominence (of the spike's height) {#tail-spike-max-prominence}
+
+{{< setting tail-spike-max-prominence >}}
+
+A bump is removed only when it rises above the valley before it by less than this share of its own height. A well separated peak rises by nearly 100 %.
+
+- **Larger:** to remove bumps that are better separated from the tail.
+- **Smaller:** to remove only the flattest ones.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The value $r$ in the [test of tail spikes](#remove-tail-spikes).
+
+</details>
+
+### Maximum width (of the larger peak's width) {#tail-spike-max-width}
+
+{{< setting tail-spike-max-width >}}
+
+A bump is removed only when it is narrower than this share of the width of the larger peak. Spikes are narrow; real compounds usually have about the width of their neighbours.
+
+- **Larger:** to remove wide bumps too.
+- **Smaller:** to remove only sharp spikes.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The value $w$ in the [test of tail spikes](#remove-tail-spikes).
+
+</details>
+
+### Maximum distance (from the larger peak) {#tail-spike-max-distance}
+
+{{< setting tail-spike-max-distance >}}
+
+How far behind the large peak a bump may lie, counted in widths of the large peak.
+
+- **Larger:** when the tail is very long.
+- **Smaller:** to look only at the first part of the tail.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The value $d$ in the [test of tail spikes](#remove-tail-spikes).
+
+</details>
+
+### Minimum decline before the spike (of its height) {#tail-spike-min-decline}
+
+{{< setting tail-spike-min-decline >}}
+
+The signal must still be falling before the bump; this is how the program knows that it lies on a tail.
+
+- **Larger:** to remove fewer bumps, only those on a steep tail.
+- **Smaller:** to include bumps on a nearly flat tail.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The value $m$ in the [test of tail spikes](#remove-tail-spikes).
+
+</details>
+
+### Keep when the raw signal stands out by {#tail-spike-min-raw-support}
+
+{{< setting tail-spike-min-raw-support >}}
+
+Protects real small peaks: a bump that stands out clearly in the raw, unsmoothed signal is kept.
+
+- **Larger:** to remove more bumps.
+- **Smaller:** to keep more of them.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The value $s$ in the [test of tail spikes](#remove-tail-spikes).
+
+</details>
+
+## Peak cleanup: ladder noise {#group-ladder}
+
+At some m/z the background goes up and down through the whole run and gives dozens of small peaks, like the rungs of a ladder. This cleanup, off by default, removes them. A second step works on the [aligned table](alignment-parameters.qmd#remove-ladder-noise-at-alignment).
+
+### Remove ladder noise (many small peaks at one m/z) {#remove-ladder-noise}
+
+{{< setting remove-ladder-noise >}}
+
+Removes small peaks that have many equals at the same m/z. LC-MS only. The removed peaks are written to a list beside the results.
+
+**What to choose.** Switch it on when the peak list holds long rows of peaks with one m/z and changing retention times. A real peak that is clearly larger than the ripples around it is kept.
+
+**How to see that it is wrong.** Sort the peak list by m/z. Many entries with the same m/z mean that ladder noise is still there. Missing small peaks at a noisy m/z mean that the test is too strict; look at the list of removed peaks.
+
+<details class="maths">
+<summary>The maths</summary>
+
+![Ripples and a real peak. Invented data.](../images/parameters/ladder-noise.svg){fig-alt="A trace with about twenty small ripples and one tall peak, which is kept."}
+
+The prominence $p$ of a peak is its height above the higher of the two valleys beside it (the lowest point on each side before the trace rises above the top). Ripples are the maxima within the [window](#ladder-ripple-window) whose prominence is less than $q$ times their own height; the maxima between the edges of the peak itself do not count. Let $p_n$ be the $n$-th largest ripple, $n$ = [Minimum number of ripples](#ladder-min-ripples). The peak is removed when
+
+$$p < q\,I_\text{top} \quad\text{and}\quad p < k\,p_n$$
+
+with $q$ = [Maximum prominence (of the peak's height)](#ladder-max-prominence) and $k$ = [Keep when larger than the ripples by](#ladder-min-ripple-ratio). When such a peak is the highest point of a broad peak that nothing else in the list stands for, it is kept.
+
+</details>
+
+### Keep when larger than the ripples by {#ladder-min-ripple-ratio}
+
+{{< setting ladder-min-ripple-ratio >}}
+
+How many times larger than the ripples around it a peak must be to stay.
+
+- **Larger:** to remove more peaks.
+- **Smaller:** to remove only peaks of the same size as the ripples.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The value $k$ in the [ladder test](#remove-ladder-noise).
+
+</details>
+
+### Maximum prominence (of the peak's height) {#ladder-max-prominence}
+
+{{< setting ladder-max-prominence >}}
+
+Only peaks that rise by less than this share of their height can be removed. A peak that stands on a low baseline is never touched.
+
+- **Larger:** to test better separated peaks as well.
+- **Smaller:** to test only shallow ones.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The value $q$ in the [ladder test](#remove-ladder-noise). It is also the limit below which a maximum counts as a ripple.
+
+</details>
+
+### Ripple window (on each side) {#ladder-ripple-window}
+
+{{< setting ladder-ripple-window >}}
+
+How many MS1 scans on each side are searched for ripples.
+
+- **Larger:** when the ripples are far apart.
+- **Smaller:** when the noise appears only in a part of the run.
+
+### Minimum number of ripples {#ladder-min-ripples}
+
+{{< setting ladder-min-ripples >}}
+
+With fewer ripples than this in the window, nothing is removed.
+
+- **Larger:** to be more careful.
+- **Smaller:** to act on short rows of ripples.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The value $n$ in the [ladder test](#remove-ladder-noise).
+
+</details>
+
+### Also remove regular ladders (equally spaced peaks) {#remove-regular-ladders}
+
+{{< setting remove-regular-ladders >}}
+
+Also removes long runs of equally spaced peaks of similar size, even when each of them is well separated. Such regular runs come from pumps, sprays or electronics, not from compounds.
+
+**What to choose.** Leave it on when the ladder cleanup is on.
+
+<details class="maths">
+<summary>The maths</summary>
+
+A run of at least [Minimum number of peaks in the run](#regular-ladder-min-peaks) peaks whose prominences lie within a factor of 3, and whose spacing varies by less than the [limit](#regular-ladder-max-spacing-variation):
+
+$$\frac{\text{standard deviation of the gaps}}{\text{mean gap}} < \text{limit}$$
+
+Only peaks with $p < 0.95\,I_\text{top}$ are removed.
+
+</details>
+
+### Minimum number of peaks in the run {#regular-ladder-min-peaks}
+
+{{< setting regular-ladder-min-peaks >}}
+
+The length of an equally spaced run before it counts as a ladder.
+
+- **Larger:** to be more careful.
+- **Smaller:** to catch short ladders.
+
+### Maximum spacing variation {#regular-ladder-max-spacing-variation}
+
+{{< setting regular-ladder-max-spacing-variation >}}
+
+How equal the spacing must be.
+
+- **Larger:** to accept less regular runs.
+- **Smaller:** to accept only nearly perfect ones.
+
+## Exclusion list {#group-exclusion}
+
+### Exclusion mass list {#exclusion-mass-list}
+
+{{< setting exclusion-mass-list >}}
+
+m/z values that are never reported as peaks, each with its own tolerance. Use it for known background ions and lock-mass ions.
+
+**What to choose.** Add an entry when one background ion fills the peak list. A real compound with the same m/z is lost too, at every retention time.
+
+**How to see that it is wrong.** A compound that you expect is missing and its m/z is close to an entry of the list.
+
+<details class="maths">
+<summary>The maths</summary>
+
+A peak is dropped when $|m/z - m_\text{listed}| <$ the listed tolerance. The list is applied before the second pass. Direct-infusion projects show the list but do not use it.
+
+</details>

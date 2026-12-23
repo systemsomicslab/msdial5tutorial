@@ -1,0 +1,730 @@
+---
+title: "Alignment parameters"
+description: "Putting the peaks of all files into one table."
+---
+
+Alignment puts the peaks of all files into one table: one row for each compound, one column for each file. Three settings matter in most studies: the [Reference file](#alignment-reference-file), the [Retention time tolerance](#alignment-rt-tolerance) and, when you measured blanks, the [blank filter](#blank-filter).
+
+## How the table is made {#how-the-table-is-made}
+
+1. The peaks of the reference file become the first rows. Peaks of the other files that fit none of them add new rows.
+2. Every peak joins the row that it fits best in m/z and retention time.
+3. Rows found in too few files are removed ([Peak count filter](#peak-count-filter), [N% detected in at least one group](#n-percent-in-one-group)).
+4. Where a file has no peak in a row, the program goes back to its raw data and reads the signal there: **gap filling**.
+5. Double rows and isotope rows are cleaned up, and the [blank filter](#blank-filter) is applied.
+
+![Which peak may join a row. Invented data.](../images/parameters/alignment-window.svg){fig-alt="A row in the plane of retention time and m/z with its tolerance box. A peak inside joins, a peak outside starts its own row."}
+
+<details class="maths">
+<summary>The maths: joining, gap filling, double rows</summary>
+
+**Joining.** A peak may join a row when both differences are within the tolerances $\tau$. Among all rows that it may join, it takes the one with the highest score
+
+$$S = f_{RT}\exp\left(-\tfrac12\left(\frac{\Delta RT}{\tau_{RT}}\right)^2\right) + f_{m/z}\exp\left(-\tfrac12\left(\frac{\Delta m/z}{\tau_{m/z}}\right)^2\right)$$
+
+and a row takes one peak from each file, the one with the highest $S$. The factors $f$ are [Retention time factor](#alignment-rt-factor) and [MS1 factor](#alignment-ms1-factor).
+
+**Gap filling.** The centre is the mean retention time of the detected peaks and the m/z of the highest one. In the chromatogram at this m/z ± the MS1 tolerance, smoothed like all others, the local maximum nearest to the centre and within ± $\tau_{RT}$ is taken. Its edges run down on both sides until the signal rises again. S/N uses the largest noise of the detected peaks.
+
+![Three cases of gap filling. Invented data.](../images/parameters/gap-filling.svg){fig-alt="A detected peak, a small peak that is filled from its maximum, and a falling background that is only filled by compulsion."}
+
+**Double rows.** Of two rows within $\tau_{m/z}$ and half of $\min(\tau_{RT},\ 0.1\text{ min})$, the one with the better library match stays, or the higher one when neither has a match. Rows of isotope peaks without a match are removed.
+
+</details>
+
+## Main settings {#group-main}
+
+### Alignment parameters setting (check box) {#run-alignment}
+
+{{< setting run-alignment >}}
+
+The check box in the title of the page. Off, every file is processed on its own and there is no common table.
+
+**What to choose.** Leave it on when you want to compare samples.
+
+### Result name {#alignment-result-name}
+
+{{< setting alignment-result-name >}}
+
+The name of the result in the project. It has no effect on the numbers.
+
+**What to choose.** Give a name that tells the settings, for example "RT 0.1", when you align several times.
+
+### Reference file {#alignment-reference-file}
+
+{{< setting alignment-reference-file >}}
+
+The file that starts the table. All retention times are compared with this file.
+
+**What to choose.** A pooled QC from the middle of the sequence is best. The program proposes the first file of the list, whatever it is, so do change it. Never take a blank.
+
+**How to see that it is wrong.** Many compounds have two rows, one with the peaks of the reference file and one with all others. Then the retention times of this file are not typical.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Its peaks are the first rows; compounds that are missing in it are added from the other files, so nothing is lost by the choice. The differences $\Delta RT$ are counted from this file (or from the first file that showed the compound).
+
+</details>
+
+### Retention time tolerance {#alignment-rt-tolerance}
+
+{{< setting alignment-rt-tolerance >}}
+
+How far a peak may be from the retention time of the row. It has to be a little larger than the shift between your files, which only you can see.
+
+- **Larger:** when the same compound appears in two or more rows, each with gaps where the other has values.
+- **Smaller:** when isomers that are separated in the chromatogram end up in one row.
+
+**How to see that it is wrong.** Look at a few known compounds in the alignment viewer. All peaks should lie well inside the window. If the shift is larger than the distance between two isomers, no tolerance can help; use the [Automatic RT correction (Execute for alignment)](#auto-rt-correction).
+
+<details class="maths">
+<summary>The maths</summary>
+
+Peaks of different **files** are compared here, not a sample and a library. The value is used in the [joining, the gap filling and the removal of double rows](#how-the-table-is-made) and in the isotope tracking.
+
+</details>
+
+### Drift time tolerance {#alignment-drift-tolerance}
+
+{{< setting alignment-drift-tolerance >}}
+
+How far the ion mobility of a peak may be from the row.
+
+- **Larger:** for drift-tube data in milliseconds. The default 0.02 is made for 1/K0 values.
+- **Smaller:** when conformers that are separated end up in one row.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The mobility adds a third term to the [score of the joining](#how-the-table-is-made), with its own factor.
+
+</details>
+
+### MS1 tolerance {#alignment-ms1-tolerance}
+
+{{< setting alignment-ms1-tolerance >}}
+
+How far the m/z of a peak may be from the row.
+
+- **Larger:** when the masses drift between the files; a mass recalibration is the better cure.
+- **Smaller:** when compounds with nearly the same m/z and retention time are mixed.
+
+**How to see that it is wrong.** The same compound has two rows with a small m/z difference (too small), or one row holds two different ions (too large).
+
+<details class="maths">
+<summary>The maths</summary>
+
+Peaks of different files are compared, not a sample and a library. Above m/z 500 the window for [double rows](#how-the-table-is-made) grows with the mass; the window for the joining does not.
+
+</details>
+
+### Use RI or RT {#gcms-alignment-index-type}
+
+{{< setting gcms-alignment-index-type >}}
+
+Chooses whether files are aligned by retention index or by retention time.
+
+**What to choose.** Retention index when every file has its own index table, because it takes the shift between batches away. Otherwise retention time. A new project identifies by index but aligns by time, so check both pages.
+
+### Retention index tolerance {#gcms-alignment-ri-tolerance}
+
+{{< setting gcms-alignment-ri-tolerance >}}
+
+How far the retention index of a peak may be from the row.
+
+**What to choose.** 20 fits the Kovats scale (alkanes). For the Fiehn scale (FAMEs) type 2000 to 3000 yourself; the program does not change it for you.
+
+**How to see that it is wrong.** With FAMEs and a tolerance of 20 nearly every peak gets its own row.
+
+<details class="maths">
+<summary>The maths</summary>
+
+As the [Retention time tolerance](#alignment-rt-tolerance), with the index instead of the time.
+
+</details>
+
+### EI similarity tolerance {#gcms-alignment-ei-tolerance}
+
+{{< setting gcms-alignment-ei-tolerance >}}
+
+The lowest likeness of two EI spectra, in percent, for sharing a row. The label says "tolerance", but a larger number is stricter.
+
+- **Larger:** when different compounds are mixed in one row.
+- **Smaller:** when one compound has several rows because its weak spectra look different.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$$S_\text{EI} = \frac{3 S_\text{weighted} + 2 S_\text{reverse} + S_\text{share}}{6}$$
+
+must be above the value. The scores are explained at [Identification](identification.qmd#how-a-name-is-given).
+
+</details>
+
+## Automatic RT correction {#group-auto-rt}
+
+When the retention times drift during a long sequence, this step finds compounds that are in most files, the **anchors**, and shifts the time axis of each file so that the anchors agree. It is used for the alignment only; your raw data and the peak lists keep their times. LC-MS only.
+
+![The shift of one file. Invented data.](../images/parameters/rt-anchors.svg){fig-alt="The shift between a file and the reference is drawn along the run. Straight lines join five anchors; a sixth anchor far from the line was dropped."}
+
+### Automatic RT correction (Execute for alignment) {#auto-rt-correction}
+
+{{< setting auto-rt-correction >}}
+
+Switches the correction on.
+
+**What to choose.** Use it when known compounds move by more than their peak width between the first and the last file. It cannot be combined with the user-defined correction of the data collection page.
+
+**How to see that it is wrong.** After the run, look at the correction report: the shift should change slowly along the run, and most files should have several anchors. A curve that jumps shows a wrong anchor.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Each file gets a map from its own time $t$ to the time of the reference file. With the anchors $(t_k, r_k)$ in order of time:
+
+$$t' = r_k + \frac{t - t_k}{t_{k+1} - t_k}\,(r_{k+1} - r_k) \quad\text{for } t_k \le t \le t_{k+1}$$
+
+Before the first and after the last anchor the shift stays constant. An anchor that would turn the order of time around is dropped. Without enough anchors the file keeps its own times. With good anchors you can then make the [Retention time tolerance](#alignment-rt-tolerance) smaller.
+
+</details>
+
+### Anchor mode {#auto-rt-anchor-mode}
+
+{{< setting auto-rt-anchor-mode >}}
+
+Where the anchors come from.
+
+**What to choose.** Automatic finds them in your data and is right for most studies. User only takes the compounds of a list, for example your internal standards. Hybrid uses your list first and fills the regions without a listed compound.
+
+### Anchor library {#auto-rt-anchor-library}
+
+{{< setting auto-rt-anchor-library >}}
+
+The list of your anchors: name, m/z and retention time.
+
+**What to choose.** Needed for the modes User only and Hybrid. Internal standards that are in every sample are ideal.
+
+### User anchor peak selection {#auto-rt-anchor-peak-selection}
+
+{{< setting auto-rt-anchor-peak-selection >}}
+
+Which peak is taken when several lie in the window of one of your anchors.
+
+**What to choose.** The highest one is right for internal standards. Take the closest one when another compound of the same m/z is higher.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Weighted takes the peak with the largest
+
+$$(1-w)\,\frac{I}{I_\text{max}} + w\,\max\left(0,\ 1 - \frac{|\Delta RT|}{\tau}\right)$$
+
+with $w$ = [RT weight (Weighted selection)](#auto-rt-anchor-rt-weight) and $\tau$ the retention time tolerance of the anchor in your list.
+
+</details>
+
+### RT weight (Weighted selection) {#auto-rt-anchor-rt-weight}
+
+{{< setting auto-rt-anchor-rt-weight >}}
+
+How much the nearness in time counts against the height in the Weighted selection.
+
+- **Larger:** to prefer the nearest peak.
+- **Smaller:** to prefer the highest peak.
+
+### Reference file of the RT correction {#auto-rt-reference-file}
+
+{{< setting auto-rt-reference-file >}}
+
+The file whose retention times are the target for all others.
+
+**What to choose.** Leave it on automatic: the program takes a file with many anchors and typical times. If you choose one yourself, choose a pooled QC. In both cases this file also replaces the [Reference file](#alignment-reference-file) at the top of the page.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Automatic takes the non-blank file with the largest
+
+$$(1-w)\cdot\text{coverage} + w\cdot\text{centrality}$$
+
+Coverage is the share of the [time bins](#auto-rt-bin-width) with a candidate. Centrality is $1 - \min(1, \text{median}|RT - \text{median RT of all files}|/\tau)$ with $\tau$ = [Match RT tolerance](#auto-rt-match-tolerance), and $w$ = [Reference centrality weight](#auto-rt-centrality-weight).
+
+</details>
+
+### Local support window {#auto-rt-local-support-window}
+
+{{< setting auto-rt-local-support-window >}}
+
+How far around an anchor other anchors are taken to judge whether it is right.
+
+- **Larger:** when anchors are rare.
+- **Smaller:** when the shift changes quickly along the run.
+
+<details class="maths">
+<summary>The maths</summary>
+
+See the [Outlier MAD threshold](#auto-rt-outlier-mad). With fewer than 3 other compounds in the window all anchors of the file are used.
+
+</details>
+
+### Minimum anchors {#auto-rt-minimum-anchors}
+
+{{< setting auto-rt-minimum-anchors >}}
+
+A file with fewer good anchors is not corrected and keeps its own times.
+
+- **Larger:** to correct only files with safe anchors.
+- **Smaller:** to correct poor files too. Anchors from your own list need only 2.
+
+## Automatic RT correction, advanced {#group-auto-rt-advanced}
+
+These numbers select the anchors. Change them only when the report shows too few anchors or wrong ones.
+
+### Maximum anchors {#auto-rt-maximum-anchors}
+
+{{< setting auto-rt-maximum-anchors >}}
+
+The largest number of anchors. They are spread over the run.
+
+- **Larger:** when the shift changes in several places of the gradient. A single wrong anchor then does more harm.
+- **Smaller:** for a slow, smooth drift.
+
+### RT bin width {#auto-rt-bin-width}
+
+{{< setting auto-rt-bin-width >}}
+
+The run is cut into pieces of this length, and the best 3 candidates of each piece are kept. So the anchors do not all come from one crowded region.
+
+- **Larger:** for long gradients.
+- **Smaller:** for short ones.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The best candidates of a piece are those with the highest
+
+$$Q = 0.35\,\frac{\log_{10}(I+1)}{\max \log_{10}(I+1)} + 0.20\,\frac{S/N}{S/N+10} + 0.15\,G + 0.15\,E + 0.10\,Y + 0.05\,\frac{\tilde w}{\tilde w + w}$$
+
+$I$ height, $G$ likeness to a Gauss curve, $E$ ideal slope, $Y$ symmetry, $w$ width and $\tilde w$ the median width.
+
+</details>
+
+### Match RT tolerance {#auto-rt-match-tolerance}
+
+{{< setting auto-rt-match-tolerance >}}
+
+How far from the expected time an anchor is looked for in the other files. It must be larger than the largest shift.
+
+- **Larger:** when files are shifted by more than half a minute.
+- **Smaller:** when too few anchors are found, because each anchor must be alone at its m/z within this distance.
+
+### Minimum sample coverage {#auto-rt-minimum-coverage}
+
+{{< setting auto-rt-minimum-coverage >}}
+
+An anchor must be found in at least this share of the files (blanks do not count).
+
+- **Larger:** for safer anchors.
+- **Smaller:** when the samples are very different from each other.
+
+### Intensity quantile {#auto-rt-intensity-quantile}
+
+{{< setting auto-rt-intensity-quantile >}}
+
+Only peaks higher than this share of all peaks of the file can be anchors. 0.75 means the highest quarter.
+
+- **Larger:** for fewer, stronger anchors.
+- **Smaller:** for more anchors.
+
+### Maximum peak width quantile {#auto-rt-maximum-width-quantile}
+
+{{< setting auto-rt-maximum-width-quantile >}}
+
+Only peaks narrower than this share of all peaks can be anchors. 0.5 means the narrower half.
+
+- **Larger:** for more anchors.
+- **Smaller:** for sharper anchors.
+
+### Minimum S/N {#auto-rt-minimum-sn}
+
+{{< setting auto-rt-minimum-sn >}}
+
+The lowest [S/N](peak-detection.qmd#how-a-peak-is-found) of an anchor.
+
+- **Larger:** for fewer, cleaner anchors.
+- **Smaller:** for more anchors.
+
+### Minimum Gaussian similarity {#auto-rt-minimum-gaussian}
+
+{{< setting auto-rt-minimum-gaussian >}}
+
+The lowest likeness of an anchor to a Gauss curve. 0 switches the test off.
+
+- **Larger:** to use only well shaped peaks, for example 0.8.
+
+### Minimum ideal slope {#auto-rt-minimum-ideal-slope}
+
+{{< setting auto-rt-minimum-ideal-slope >}}
+
+How steadily an anchor must rise and fall. 1 is a peak without any dent. 0 switches the test off.
+
+- **Larger:** to use only peaks without dents, for example 0.95.
+
+### Outlier MAD threshold {#auto-rt-outlier-mad}
+
+{{< setting auto-rt-outlier-mad >}}
+
+How far an anchor may be from its neighbours before it is dropped as wrong. 0 switches the test off.
+
+- **Larger:** to keep more anchors.
+- **Smaller:** to drop more of them.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$d_k = r_k - t_k$ is the shift of anchor $k$ and $\tilde d$ the median shift of the other compounds within the [Local support window](#auto-rt-local-support-window). The anchor is dropped when
+
+$$\frac{|d_k - \tilde d|}{\max(1.4826\,\text{MAD},\ \text{time of one MS1 cycle})} > \text{limit}$$
+
+MAD is the median of the absolute deviations from $\tilde d$. An anchor that differs from its neighbours on both sides in the same direction is dropped too. Anchors from your own list are marked, not dropped.
+
+</details>
+
+### Reference centrality weight {#auto-rt-centrality-weight}
+
+{{< setting auto-rt-centrality-weight >}}
+
+For the automatic choice of the reference file: how much typical retention times count against many anchors.
+
+- **Larger:** when some files are strongly shifted, so that the reference is a typical one.
+- **Smaller:** when files differ much in the number of compounds.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The value $w$ at [Reference file of the RT correction](#auto-rt-reference-file).
+
+</details>
+
+### Interpolate Blanks by analytical order {#auto-rt-interpolate-blanks}
+
+{{< setting auto-rt-interpolate-blanks >}}
+
+Blanks hold too few compounds for anchors. On, a blank gets the shift of its neighbours in the sequence.
+
+**What to choose.** Leave it on, and give every file its true place in the sequence (analytical order) in the file list. Without this order the blank keeps its own times.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Between the corrected files before and after the blank in the same batch, weighted by the distance in the sequence. With a neighbour on one side only, its shift is used.
+
+</details>
+
+## Weights of the score {#group-factors}
+
+### Retention time factor {#alignment-rt-factor}
+
+{{< setting alignment-rt-factor >}}
+
+How much the retention time counts when a peak could join two rows. Only the ratio to the other factor matters.
+
+- **Larger:** when the masses are less reliable than the times.
+- **Smaller:** when the times are less reliable.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$f_{RT}$ in the [score of the joining](#how-the-table-is-made). In GC-MS the number typed in the box of the retention index is the one that is used.
+
+</details>
+
+### Drift time factor {#alignment-drift-factor}
+
+{{< setting alignment-drift-factor >}}
+
+How much the ion mobility counts when a peak could join two rows.
+
+**What to choose.** Leave it. It matters only when two rows are nearly the same in m/z and retention time.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The factor of the third term in the [score of the joining](#how-the-table-is-made).
+
+</details>
+
+### MS1 factor {#alignment-ms1-factor}
+
+{{< setting alignment-ms1-factor >}}
+
+How much the m/z counts when a peak could join two rows.
+
+- **Larger:** when the times are less reliable than the masses.
+- **Smaller:** when the masses are less reliable.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$f_{m/z}$ in the [score of the joining](#how-the-table-is-made). In direct infusion it is the only term, so its value changes nothing.
+
+</details>
+
+### Retention index factor {#gcms-alignment-ri-factor}
+
+{{< setting gcms-alignment-ri-factor >}}
+
+How much the retention index counts against the EI spectrum when a peak could join two rows.
+
+- **Larger:** when many compounds have similar spectra, such as sugars or alkanes.
+- **Smaller:** when the retention drifts.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$S = f_\text{EI}\,S_\text{EI} + f_{RI}\exp(-\frac12(\Delta RI/\tau)^2)$. The same stored number is used when you align by retention time.
+
+</details>
+
+### EI similarity factor {#gcms-alignment-ei-factor}
+
+{{< setting gcms-alignment-ei-factor >}}
+
+How much the EI spectrum counts against the retention.
+
+- **Larger:** when the retention drifts.
+- **Smaller:** when many compounds have similar spectra.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$f_\text{EI}$ in the formula of the [Retention index factor](#gcms-alignment-ri-factor).
+
+</details>
+
+## Which rows stay {#group-filters}
+
+### Peak count filter {#peak-count-filter}
+
+{{< setting peak-count-filter >}}
+
+A row stays only when the peak was found in at least this share of **all** files. Values that were filled into gaps do not count as found.
+
+- **Larger:** to remove rows that come from single files.
+- **Smaller:** 0 keeps everything. A compound that exists only in a small group is lost with a large value; use the next setting then.
+
+**How to see that it is wrong.** Marker compounds of one group are missing in the table.
+
+<details class="maths">
+<summary>The maths</summary>
+
+$$\frac{\text{files with the peak}}{\text{all files}} \times 100 \ge \text{value}$$
+
+QC and blank files count as files. Example: 24 files with groups of 3. With $3/24 \times 100 = 12.5$, a compound found in all files of a single group stays.
+
+</details>
+
+### N% detected in at least one group {#n-percent-in-one-group}
+
+{{< setting n-percent-in-one-group >}}
+
+A row stays when at least one class has the peak in this share of its files. It keeps compounds that exist in one group only.
+
+- **Larger:** 50 to 80 is common when you compare groups.
+- **Smaller:** 0 switches it off.
+
+**How to see that it is wrong.** Rows with many empty places remain (too small), or known compounds of a small group are gone (too large).
+
+<details class="maths">
+<summary>The maths</summary>
+
+$$\max_\text{class} \frac{\text{files of the class with the peak}}{\text{files of the class}} \times 100 \ge \text{value}$$
+
+Set the class of each file in the file list first. QC and blank files are classes too.
+
+</details>
+
+### Remove features based on blank information {#blank-filter}
+
+{{< setting blank-filter >}}
+
+Finds rows that are not clearly higher in your samples than in the blanks: solvents, plasticisers, carry-over.
+
+**What to choose.** Use it in every study with blanks. The type of these files must be "Blank" in the file list. **With the default settings nothing is deleted:** the rows only get a mark, see [Keep removable features and assign the tag](#keep-removable-features).
+
+**How to see that it is wrong.** Known contaminants stay without a mark: check that the blanks have the type "Blank".
+
+<details class="maths">
+<summary>The maths</summary>
+
+A row is background when
+
+$$\text{sample value} < \text{fold change} \times \text{mean of the blanks}$$
+
+The sample value is the largest or the mean height of the files of type "Sample", see [Sample max or sample average](#blank-filter-criterion); QC files do not count. When all blanks are zero, the row practically always passes.
+
+</details>
+
+### Sample max or sample average {#blank-filter-criterion}
+
+{{< setting blank-filter-criterion >}}
+
+Which value of the samples is compared with the blanks: the highest sample or the mean of all samples.
+
+**What to choose.** The highest sample keeps compounds that occur in a few samples only. The mean is stricter.
+
+### Fold change {#blank-filter-fold-change}
+
+{{< setting blank-filter-fold-change >}}
+
+How many times higher than in the blanks a compound must be.
+
+- **Larger:** to 10 for a stricter table.
+- **Smaller:** to 3 when the blanks carry some real compounds over from the samples before.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The factor in the formula of the [Remove features based on blank information](#blank-filter).
+
+</details>
+
+### Keep 'reference matched' metabolite features {#keep-reference-matched}
+
+{{< setting keep-reference-matched >}}
+
+Rows with a library match stay in any case, also when they are as high in the blanks.
+
+**What to choose.** Leave it on for a first look. Switch it off when contaminants with a library entry, such as plasticisers or fatty acids, disturb.
+
+### Keep 'suggested (w/o MS2)' metabolite features {#keep-suggested}
+
+{{< setting keep-suggested >}}
+
+The same for rows with a name that rests on the m/z only.
+
+**What to choose.** Leave it off. Such names are weak evidence.
+
+### Keep removable features and assign the tag {#keep-removable-features}
+
+{{< setting keep-removable-features >}}
+
+On, rows that fail the blank filter stay in the table and get a mark, so you can show or hide them in the viewer. Off, they are deleted.
+
+**What to choose.** Leave it on while you look at the data. Switch it off, and align again, when the exported table should be free of background.
+
+### Gap filling by compulsion {#gap-filling-by-compulsion}
+
+{{< setting gap-filling-by-compulsion >}}
+
+What to do when a file has no peak at all at the place of a row. On, the background signal at that place is written as the value. Off, the value is 0.
+
+**What to choose.** On avoids zeros, which many statistical tests do not like. Off is more honest when a compound is truly absent, for example in a knock-out.
+
+**How to see that it is wrong.** A compound that cannot be in a sample still has a value there. The column "Fill %" tells how many values of a row were really found.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Without a local maximum in the window, the scan nearest to the expected time is taken as the top, and the edges go 1 to 5 scans down on each side as long as the signal falls. See [gap filling](#how-the-table-is-made).
+
+</details>
+
+### Do alignment for ref.matched peaks only {#align-reference-matched-only}
+
+{{< setting align-reference-matched-only >}}
+
+Only peaks with a library match can start a row, so the table holds matched compounds only. In direct infusion and ion mobility projects the box is shown but does nothing.
+
+**What to choose.** Leave it off for untargeted work. On gives a short table quickly, but all unknown compounds are lost.
+
+### Choose base peak's m/z for rep. quant mass {#gcms-base-peak-quant-mass}
+
+{{< setting gcms-base-peak-quant-mass >}}
+
+Which ion is used to quantify a compound in all files. Off, it is the ion that most files chose. On, it is the strongest ion of the spectrum.
+
+**What to choose.** Leave it off. With TMS derivatives the strongest ion is often m/z 73, which nearly every compound has.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Off, each file with a peak of at least 10 % of the highest one gives a vote for its own ion.
+
+</details>
+
+### Join spots split by retention drift {#gcms-join-split-rows}
+
+{{< setting gcms-join-split-rows >}}
+
+Joins two rows that belong to one compound but were split because the retention drifted.
+
+**What to choose.** Leave it on.
+
+<details class="maths">
+<summary>The maths</summary>
+
+Two rows are joined when their EI spectra match, no file has a peak in both, and their centres lie within the [Join window (× RT/RI tolerance)](#gcms-join-window).
+
+</details>
+
+### Join window (× RT/RI tolerance) {#gcms-join-window}
+
+{{< setting gcms-join-window >}}
+
+The largest distance of two rows that may be joined, as a multiple of the retention tolerance.
+
+**What to choose.** Keep 2; a larger number changes nothing. A smaller one joins fewer rows.
+
+## Ladder noise, second step {#group-ladder-rows}
+
+The [first step](peak-detection.qmd#remove-ladder-noise) cleans each file. What slips through appears in the table as many rows with the same m/z, each found in one file. This step removes them.
+
+### Remove shallow rows that only a few files show (many at one m/z) {#remove-ladder-noise-at-alignment}
+
+{{< setting remove-ladder-noise-at-alignment >}}
+
+Removes flat rows at a noisy m/z that hardly any file shows. LC-MS only, for four files or more. The removed rows are written to a list beside the result (`…mdremovedrows.tsv`).
+
+**What to choose.** In the program it is switched together with the first step on the peak detection page.
+
+**How to see that it is wrong.** Sort the table by m/z. Long blocks with one m/z and a fill percentage near zero mean that ladder noise is left. Look into the list of removed rows for compounds that you know.
+
+<details class="maths">
+<summary>The maths</summary>
+
+The rise of a row is the largest value over its detected peaks of
+
+$$100 \times \frac{\text{top} - \text{higher valley beside it}}{\text{top}}$$
+
+with the valleys searched within one peak width beyond the edges. A row is **shallow** when its rise is below [Maximum rise (of the peak's height)](#ladder-row-max-rise). It is removed when it is shallow, was detected in at most $\min(F, \lfloor n/4 \rfloor)$ of the $n$ files with $F$ = [Maximum number of files with the peak](#ladder-row-max-files), and when at least [Minimum number of shallow rows at the m/z](#ladder-row-min-rows) shallow rows lie at its m/z (± half of the MS1 tolerance). Rows with a library match that also fits the retention time stay.
+
+</details>
+
+### Maximum rise (of the peak's height) {#ladder-row-max-rise}
+
+{{< setting ladder-row-max-rise >}}
+
+Only rows whose peaks rise by less than this share of their height can be removed.
+
+- **Larger:** to remove more rows.
+- **Smaller:** to remove only the flattest ones.
+
+### Maximum number of files with the peak {#ladder-row-max-files}
+
+{{< setting ladder-row-max-files >}}
+
+Only rows found in at most this many files can be removed. Real compounds are usually found in more than one.
+
+- **Larger:** in large studies when noise rows are found in 2 or 3 files.
+- **Smaller:** 1 is the most careful value.
+
+### Minimum number of shallow rows at the m/z {#ladder-row-min-rows}
+
+{{< setting ladder-row-min-rows >}}
+
+How many flat rows an m/z must have before any of them is removed.
+
+- **Larger:** to be more careful.
+- **Smaller:** to act on m/z with fewer noise rows.
