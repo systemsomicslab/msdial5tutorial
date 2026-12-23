@@ -149,7 +149,7 @@ In direct infusion there is no chromatogram. The program makes one MS1 spectrum 
 
 How the one MS1 spectrum of a file is made.
 
-**What to choose.** **TIC** takes the single scan with the largest total signal and is the default. **BPI** takes the scan with the largest single ion. **Average** and **Sum** use all scans, which lowers the noise; use Average for a stable infusion of many scans.
+**What to choose.** **TIC** takes the single scan with the largest total signal and is the default. **BPI** takes the scan with the largest single ion. **Average** and **Sum** use all scans, which lowers the noise; use Average for a stable infusion of many scans. In direct infusion both need a smaller [width](#ms1-average-mz-width) than the default. Imaging with ion mobility shows this setting but does not use it: there the sum of all pixels is taken.
 
 **How to see that it is wrong.** Intensities jump between replicates although the infusion was stable. Then Average is better than a single scan.
 
@@ -174,10 +174,19 @@ Only the MS1 scans in this time range are used.
 
 {{< setting ms1-average-mz-width >}}
 
-For Average and Sum: ions of different scans within this width are taken as one ion.
+For Average and Sum: the step in m/z in which the scans are added. All data points within one step become one point.
 
-- **Larger:** when one ion appears as two close ones.
-- **Smaller:** when two real ions are merged.
+- **Smaller:** in direct infusion with high-resolution data. The peaks are found on the shape of the ion, so the ion needs several points. Take a quarter of its width at half height: about 0.005 for a resolution of 20 000, 0.002 for 60 000 and 0.001 for 140 000.
+- **Larger:** hardly ever. With ion mobility leave the default, because the peaks are found along the mobility axis.
+
+**How to see that it is wrong.** Average gives far fewer peaks than TIC (too large).
+
+<details class="maths">
+<summary>The maths</summary>
+
+The width of an ion at half height is $m/R$ for a resolution $R$; the numbers above are for $m = 500$. In direct infusion the step is the typed value up to m/z 500 and grows in proportion to the mass above; with ion mobility it is the same everywhere.
+
+</details>
 
 ### Width of drift time to average {#ms1-average-drift-width}
 

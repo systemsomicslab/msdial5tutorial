@@ -58,17 +58,21 @@ The rules of both kinds are in the table on the page [Identification](identifica
 
 {{< setting data-type-ms1 >}}
 
-Tells how the MS1 spectra are stored in the files. **Profile** spectra show each ion as a small curve of many points, **centroid** spectra as one line.
+Tells in which form MS-DIAL gets the MS1 spectra. **Profile** spectra show each ion as a small curve of many points, **centroid** spectra as one line.
 
-**What to choose.** It is a property of the files. Many vendor files hold profile data; an mzML file is centroid when peak picking was used in the conversion. See [Determining MS data types](<../Determining MS data types.qmd>).
+The setting acts on the EI spectra of GC-MS, and on the MS1 spectrum that MS-DIAL shows for a peak. In all other projects the peaks are found without it.
 
-**How to see that it is wrong.** Profile data read as centroid: far too many peaks with nearly the same m/z. Centroid data read as profile: ions are missing.
+**What to choose.** Centroid for most files: from a vendor file MS-DIAL normally gets centroid spectra, even when the instrument recorded profile data. An mzML file is centroid when peak picking was used in the conversion. There are exceptions, so look at a spectrum in the RawDataViewer when you are not sure; see [Determining MS data types](<../Determining MS data types.qmd>).
+
+[Direct infusion](index.qmd#direct-infusion) is different: there the MS1 spectra themselves have to be profile, and this setting does not change them. With the method type **DI-MS/MS**, the RawDataViewer shows the spectra as MS-DIAL gets them.
+
+**How to see that it is wrong.** In GC-MS: EI spectra with groups of ions a few thousandths apart (profile data read as centroid), or EI spectra with very few ions (the other way round).
 
 ### Data type (MS/MS) {#data-type-ms2}
 
 {{< setting data-type-ms2 >}}
 
-The same for the MS/MS spectra. The two can differ: some instruments store MS1 as profile and MS/MS as centroid.
+The same for the MS/MS spectra. This one changes the results of every project with MS/MS. The two can differ: some instruments store MS1 as profile and MS/MS as centroid.
 
 **What to choose.** Look at the files, as for MS1.
 
