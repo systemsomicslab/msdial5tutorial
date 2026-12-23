@@ -137,7 +137,7 @@ These have defaults that fit nearly all data, or they belong to a step that is o
 
 ## These do nothing at present {#no-effect}
 
-They are shown in the settings window, but no part of the program reads them.
+They are shown in the settings window up to version 5.5.261105, but no part of the program reads them. Later versions do not show them.
 
 {{< settings-list no >}}
 
