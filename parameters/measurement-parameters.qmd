@@ -1,6 +1,6 @@
 ---
 title: "Measurement parameters"
-description: "Facts about your measurement: ionisation, data type, polarity."
+description: "Facts about your measurement: ionization, data type, polarity."
 ---
 
 This page describes your measurement. These are facts, not things to tune, but a wrong answer here spoils everything that follows. All of them hold for the whole project; to change one you start a new project.
@@ -11,7 +11,7 @@ This page describes your measurement. These are facts, not things to tune, but a
 
 {{< setting ionization-type >}}
 
-Tells whether your data are LC-type data with soft ionisation (ESI, APCI, MALDI) or GC-MS data with electron ionisation.
+Tells whether your data are LC-type data with soft ionization (ESI, APCI, MALDI) or GC-MS data with electron ionization.
 
 **What to choose.** Soft ionization for LC-MS, direct infusion and imaging. Hard ionization for GC-MS with EI. The choice decides which pages and defaults you see afterwards.
 

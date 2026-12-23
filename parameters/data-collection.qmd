@@ -45,7 +45,7 @@ In data-dependent files (DDA): how far the isolated m/z of an MS/MS scan may be 
 <details class="maths">
 <summary>The maths</summary>
 
-DDA: a scan belongs to the peak when $|m_\text{isolated} - m| \le \tau_2$ and its time lies between the edges of the peak; the scan nearest to the top is shown. DIA: the chromatogram of a fragment sums all ions within ± $\tau_2$. The library comparison has [its own tolerance](identification.qmd#identification-ms2-tolerance).
+DDA: a scan belongs to the peak when $|m_\text{isolated} - m| < \tau_2$ and its time lies between the edges of the peak; the scan nearest to the top is shown. $\tau_2$ is constant in ppm above m/z 500: at m/z 1000 it is twice the typed value. DIA: a scan belongs to the peak when the peak lies in its isolation window, widened by $\tau_2$ on both sides, and the chromatogram of a fragment sums all ions within ± the typed value. The library comparison has [its own tolerance](identification.qmd#identification-ms2-tolerance).
 
 </details>
 

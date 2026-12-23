@@ -28,7 +28,11 @@ with $h_k$ straight pieces in $\ln m$ and $t$ the retention time. In DIA files e
 
 $$m' = \frac{m}{1 + e \cdot 10^{-6}}$$
 
-The correction is applied only when the largest $|e|$ is at least the [Minimum correction](#mass-recalibration-minimum-correction) and at least 3 times its standard error, and when the scatter of the points does not grow.
+The correction is applied only when
+
+- at some point $|e|$ is at least the [Minimum correction](#mass-recalibration-minimum-correction) and at least 3 times its standard error,
+- the scatter of the points does not clearly grow, and
+- the corrected points end up centred close to zero.
 
 </details>
 

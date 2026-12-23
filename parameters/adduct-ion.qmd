@@ -27,6 +27,6 @@ A peak at $m_1$ that is the ion $A$ comes from a compound of the mass $M$. The o
 
 $$M = z_A m_1 - \Delta_A, \qquad m_B = \frac{M + \Delta_B}{z_B}$$
 
-$z$ is the charge and $\Delta$ the mass that the ion adds (1.00728 for [M+H]^+^). A peak within 0.0177 min and within the [MS1 tolerance](data-collection.qmd#ms1-tolerance) of $m_B$ is linked. The tolerance is a constant share of the mass here: the typed value at m/z 200, twice as much at m/z 400. Ions with two molecules, such as [2M+H]^+^, are treated in the same way with $2M$. Peaks without a partner get the first checked ion. The ion of a peak with a library match is taken from the library entry.
+$z$ is the charge and $\Delta$ the mass that the ion adds (1.00728 for [M+H]^+^). A peak within 0.0177 min and within the [MS1 tolerance](data-collection.qmd#ms1-tolerance) of $m_B$ is linked. The tolerance is a constant share of the mass here: the typed value at m/z 200, twice as much at m/z 400. Ions with two molecules, such as [2M+H]^+^, are treated in the same way with $2M$. Peaks without a partner get the first checked ion. When the isotope pattern of such a peak shows a charge $z$ of 2 or more, it is called [M+zH]^z+^ in positive and [M-zH]^z-^ in negative mode, whether you checked this ion or not. The ion of a peak with a library match is taken from the library entry.
 
 </details>
