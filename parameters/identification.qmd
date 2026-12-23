@@ -484,7 +484,7 @@ In each file the matches are sorted by their error probability. From the point w
 
 {{< setting protein-fdr >}}
 
-This box does nothing at present: the number is stored, but no part of the program reads it.
+This box does nothing: the number is stored, but no part of the program reads it. Versions after 5.5.261105 do not show it.
 
 **What to choose.** Leave it. Do not report a protein-level limit on the basis of this box.
 
