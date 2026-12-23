@@ -178,7 +178,7 @@ The following sections will offer detailed guidance on how to configure each par
 **4.3 Peak detection parameter:**
 
 **Minimum Peak Height:** Set the minimum intensity level required for a peak to be detected in your data. The height is counted from the edges of the peak to its top, not from zero. Peaks with heights below this threshold will be ignored, which helps in filtering out noise and focusing only on significant signals for accurate analysis.
-Ideally, users put values here based on their own experience that you are looking at the trend of your data. However, based on our experience, the minimum peak height may be set to 1000 as a default value for this demo data. Besides, for FT-MS or Orbitrap data, the minimum peak height maybe 10,000 or more.
+Ideally, users put values here based on their own experience that you are looking at the trend of your data. However, based on our experience, the minimum peak height may be set to 1000 as a default value for this demo data. Peak heights differ about a hundredfold between instruments, even between two Orbitraps, so there is no single value for a type of instrument. Look at the weakest real peaks in your own files and set the value just below them.
 
 Refer to the tutorial on how to determine the minimum peak height for your analysis using the Rawdataviewer tool in the link below.
 
