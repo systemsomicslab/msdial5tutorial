@@ -10,7 +10,7 @@ This page connects your peaks with a library. In metabolomics you choose one or 
 1. Library entries whose precursor m/z fits the peak are the candidates ([Accurate mass tolerance (MS1)](#identification-ms1-tolerance)).
 2. The measured MS/MS spectrum is compared with each candidate and gets several scores between 0 and 1.
 3. When the scores pass the cut-offs, the candidate is called **reference matched**. When only the m/z fits, it is called **suggested** (shown as "w/o MS2").
-4. The candidate with the best total score gives the name.
+4. The candidate with the best total score gives the name; a reference match goes before a suggestion. When you search more than one library, the [order of the list](#annotation-method-list) counts before the score.
 
 A name is a proposal. Two isomers often have the same m/z and nearly the same spectrum, and no setting on this page can tell them apart.
 
@@ -60,16 +60,25 @@ Only the terms that could be measured enter the mean, and RT and CCS only when t
 
 {{< setting annotation-method-list >}}
 
-The list of libraries to search and the order in which they count. The method higher in the list wins, whatever its score is.
+The list of libraries to search and the order in which they count. A reference match goes before a suggested name, from whatever place in the list. Between two names of the same kind the method higher in the list wins, whatever the scores are.
 
-**What to choose.** Put the library that you trust most on top, for example the one with your own standards. Inside one library a reference match goes before a suggestion, and then the score decides.
+**What to choose.** Put the library that you trust most on top, for example the one with your own standards. Put a text list below an MS/MS library, unless you trust its masses and retention times more than a spectrum: a text list holds no spectra, so its entries count as reference matched without one.
 
-**How to see that it is wrong.** A compound gets a name without MS/MS support although an MS/MS library holds it. Then a library without spectra, such as a text list, stands above the MS/MS library.
+**How to see that it is wrong.** A compound gets a name without MS/MS support although an MS/MS library holds it. Then a text list stands above the MS/MS library, or the spectrum did not pass the [cut-offs](#group-annotation-cutoff), and the entry of the text list went before the suggestion.
 
 <details class="maths">
 <summary>The maths</summary>
 
-For one peak: first the position in the list, then "reference matched" before "suggested", then the total score. The Console application builds the list from its library paths in a fixed order.
+The names of one peak are sorted by these points, one after the other:
+
+1. a name that you set by hand,
+2. "reference matched" before "suggested",
+3. the place in the list,
+4. inside one method: a name with a compared spectrum before one from the m/z alone, then the total score.
+
+An entry of a text list is reference matched when its m/z fits. In LC-MS its retention time must fit as well when it is [used for scoring](#use-rt-for-scoring), and in ion mobility data its CCS when that is [used for scoring](#use-ccs-for-scoring).
+
+The Console app sets the order itself. For LC-MS you can change it with `lbm annotator priority` and with the tables behind `msp annotator settings file path` and `text annotator settings file path`.
 
 </details>
 
@@ -269,7 +278,7 @@ Fragments above this m/z are not compared.
 
 ## Annotation cut-off {#group-annotation-cutoff}
 
-Scores are typed as numbers from 0 to 1000 (1000 = identical).
+Scores are typed as numbers from 0 to 1000 (1000 = identical). In a method file they are fractions from 0 to 1: 0.6, not 600.
 
 **Which rule applies?**
 
@@ -277,13 +286,13 @@ Scores are typed as numbers from 0 to 1000 (1000 = identical).
 |---|---|
 | Metabolomics | all three dot products **and** the matched percentage **and** the number of matched ions |
 | Lipidomics, LC-MS | **one** of the three dot products **and** the fragments that the lipid class must show |
-| Lipidomics, direct infusion and ion mobility | all of the above **and** the lipid fragments |
+| Lipidomics, direct infusion and ion mobility | all three dot products **and** the matched percentage **and** the number of matched ions **and** the fragments that the lipid class must show |
 
 ### Dot product score {#dot-product-cutoff}
 
 {{< setting dot-product-cutoff >}}
 
-The lowest simple dot product, the likeness of all ions of both spectra.
+The lowest simple dot product, the likeness of all ions of both spectra. For lipids in LC-MS one of the three dot products is enough.
 
 - **Larger:** when names look wrong in the mirror plot.
 - **Smaller:** when good matches are only "suggested", for example because the measured spectra hold ions of other compounds.
@@ -303,7 +312,7 @@ See the [formulas](#how-a-name-is-given). In lipidomics the default is 150 for C
 
 {{< setting weighted-dot-product-cutoff >}}
 
-The lowest weighted dot product. Fragments of high m/z count more, because they say more about the compound.
+The lowest weighted dot product. Fragments of high m/z count more, because they say more about the compound. For lipids in LC-MS one of the three dot products is enough.
 
 - **Larger:** to get fewer and safer names.
 - **Smaller:** to get more names, also more false ones.
@@ -321,7 +330,7 @@ See the [formulas](#how-a-name-is-given). The remark on older versions at the [D
 
 {{< setting reverse-dot-product-cutoff >}}
 
-The lowest reverse dot product. It asks only whether the library ions are there and ignores foreign ions, so it stays high for mixed spectra. That is why its default is higher.
+The lowest reverse dot product. It asks only whether the library ions are there and ignores foreign ions, so it stays high for mixed spectra. That is why its default is higher. For lipids in LC-MS one of the three dot products is enough.
 
 - **Larger:** to get fewer and safer names.
 - **Smaller:** when the library holds spectra of a very different collision energy.
@@ -624,7 +633,7 @@ How far the retention index may be from the library.
 <details class="maths">
 <summary>The maths</summary>
 
-$S_\text{RI} = \exp(-\frac12(\Delta RI/\tau)^2)$. Entries within $\tau$ are searched, within $2\tau$ when [filtering](#gcms-use-retention-for-filtering) is off. A match needs $|\Delta RI| \le \min(\tau, 150)$ for Kovats and $\min(\tau, 50\,000)$ for Fiehn.
+$S_\text{RI} = \exp(-\frac12(\Delta RI/\tau)^2)$. Entries within $\tau$ are searched, within $2\tau$ when [filtering](#gcms-use-retention-for-filtering) is off. With [retention scoring](#gcms-use-retention-for-scoring) a match also needs $|\Delta RI| \le \min(\tau, 150)$ for Kovats and $\min(\tau, 50\,000)$ for Fiehn.
 
 </details>
 
@@ -640,7 +649,7 @@ How far the retention time may be from the library, when retention time is used 
 <details class="maths">
 <summary>The maths</summary>
 
-As for the [Retention index tolerance](#gcms-ri-tolerance); a match needs $|\Delta RT| \le \min(\tau,\ 2\text{ min})$.
+As for the [Retention index tolerance](#gcms-ri-tolerance); with retention scoring a match also needs $|\Delta RT| \le \min(\tau,\ 2\text{ min})$.
 
 </details>
 
@@ -738,7 +747,7 @@ The lowest total score of a match. When the names look wrong, change this limit 
 
 $$S_\text{EI} = \frac{3 S_\text{weighted} + 2 S_\text{reverse} + S_\text{share}}{6}, \qquad S_\text{total} = 0.6\,S_\text{EI} + 0.4\,S_\text{RI or RT}$$
 
-Without [retention scoring](#gcms-use-retention-for-scoring), or for an entry without a retention value, $S_\text{total} = S_\text{EI}$. The box takes $1000 \times S_\text{total}$, and the score must be above it.
+Without [retention scoring](#gcms-use-retention-for-scoring) $S_\text{total} = S_\text{EI}$. The box takes $1000 \times S_\text{total}$, and the score must be above it.
 
 </details>
 
@@ -748,12 +757,14 @@ Without [retention scoring](#gcms-use-retention-for-scoring), or for an entry wi
 
 Lets the retention index or time take part in the score, with a weight of 40 %.
 
-**What to choose.** Leave it on when library and samples use the same scale. Switch it off when the library has another scale or none.
+**What to choose.** Leave it on when library and samples use the same scale. When the library has another scale or no index, do two things: switch it off **and** type a very large [tolerance](#gcms-ri-tolerance), for example 2000000. The tolerance limits the [search](#gcms-use-retention-for-filtering) even when this box is off, so with the usual value these entries are never compared.
+
+**How to see that it is wrong.** No compound gets a name although the library holds it.
 
 <details class="maths">
 <summary>The maths</summary>
 
-See the [Identification score cut off](#gcms-identification-score-cutoff).
+See the [Identification score cut off](#gcms-identification-score-cutoff). An entry without a retention value counts as −1. It normally lies outside the search window, and it cannot become a match while this box is on.
 
 </details>
 

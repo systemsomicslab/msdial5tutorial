@@ -137,7 +137,7 @@ def mass_slices():
         ax.add_patch(plt.Rectangle((c - 0.1, k * 0.9), 0.2, 0.62, color=BLUE, alpha=0.28, lw=0))
         ax.plot([c, c], [k * 0.9, k * 0.9 + 0.62], color=BLUE, lw=1.5)
     ax.plot([300.23], [-0.75], "o", color=ORANGE, ms=8)
-    ax.text(300.25, -0.75, "an ion at m/z 300.23 falls into two slices; it is kept once", va="center")
+    ax.text(300.25, -0.75, "an ion at m/z 300.23 falls into two slices; its peak is kept once", va="center")
     ax.text(299.88, 5.0, "each bar: one chromatogram,\ncentre ± the slice width", ha="left", va="center")
     ax.set(xlim=(299.86, 300.72), ylim=(-1.3, 5.4), yticks=[], xlabel="m/z (mass slice width 0.1)")
     ax.spines["left"].set_visible(False)

@@ -30,7 +30,7 @@ $D_\text{noise}$ is the median of all $|D_i|$ that are below 5 % of the largest 
 
 $$I_\text{top} - I_\text{high} \ge \text{minimum peak height}, \qquad I_\text{top} - I_\text{low} \ge 3N, \qquad I_\text{top} - I_\text{high} \ge 4A$$
 
-$A$ is the typical step between two neighbouring scans (the median of the steps below 5 % of the largest step). A peak between 15 or more spikes of a third of its own height or more is dropped as well.
+$A$ is the typical step between two neighbouring scans (the median of the steps below 5 % of the largest step). A peak among many spikes is dropped as well. A spike is a rise and fall whose height, from valley to top, is more than two thirds of $I_\text{top} - I_\text{low}$. 15 of them in the 50 scans before and the 50 scans after the peak together are too many (4 in ion mobility data without LC).
 
 **Reported values.** Height = $I_\text{top}$ of the second chromatogram, counted from zero. Area = sum of the trapezoids between the edges × 60, so its unit is intensity × seconds.
 
@@ -100,7 +100,7 @@ Tells whether the EI spectra have accurate masses. Leave it unchecked for a quad
 
 How the noise between neighbouring scans is averaged out before peaks are searched. Heights and areas are read from the smoothed curve. The default is a good choice for nearly all data.
 
-**What to choose.** Keep the linear weighted moving average. The time-based version is worth a try when the time between two MS1 scans changes a lot, as in data-dependent acquisition with many MS/MS scans.
+**What to choose.** Keep the linear weighted moving average. The time-based version is worth a try when the time between two MS1 scans changes a lot, as in data-dependent acquisition with many MS/MS scans. The settings window does not offer it for GC-MS.
 
 **How to see that it is wrong.** The smoothed curve in the peak viewer does not follow the points: tops are cut off, or single scans still stick out.
 
@@ -205,10 +205,10 @@ $b$ is the lower edge of the larger peak, $H$ its height above $b$ and $W$ its w
 | width at half of $p$ $\le w W$ | $w$: [Maximum width (of the larger peak's width)](#tail-spike-max-width) |
 | distance of the tops $\le d\,W$ | $d$: [Maximum distance (from the larger peak)](#tail-spike-max-distance) |
 | mean of the first third − mean of the last third of the trace before it $\ge m\,h$ | $m$: [Minimum decline before the spike (of its height)](#tail-spike-min-decline) |
-| height in the raw, unsmoothed data $< s\,\sigma$ | $s$: [Keep when the raw signal stands out by](#tail-spike-min-raw-support) |
+| rise in the raw, unsmoothed data $< s\,\sigma$ | $s$: [Keep when the raw signal stands out by](#tail-spike-min-raw-support) |
 | the trace does not return to $b$ between the two tops | – |
 
-$\sigma$ is the local noise: 1.4826 × the median absolute deviation of raw − smoothed within one $W$ on each side. With fewer than 12 points there the small peak is kept.
+The rise in the raw data is the median of the three scans at the top of the small peak minus the lowest point between the two tops. $\sigma$ is the local noise: 1.4826 × the median absolute deviation of raw − smoothed within one $W$ on each side. With fewer than 12 points there the small peak is kept.
 
 </details>
 

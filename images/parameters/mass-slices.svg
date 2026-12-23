@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="434.418496pt" height="174.952957pt" viewBox="0 0 434.418496 174.952957" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="463.879433pt" height="174.952957pt" viewBox="0 0 463.879433 174.952957" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -16,8 +16,8 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 174.952957 
-L 434.418496 174.952957 
-L 434.418496 -0 
+L 463.879433 174.952957 
+L 463.879433 -0 
 L 0 -0 
 L 0 174.952957 
 z
@@ -236,7 +236,7 @@ L 397.8 137.98323
 " style="fill: none; stroke: #767676; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_11">
-    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #767676" x="184.332558" y="130.103718" transform="rotate(-0 184.332558 130.103718)">an ion at m/z 300.23 falls into two slices; it is kept once</text>
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #767676" x="184.332558" y="130.103718" transform="rotate(-0 184.332558 130.103718)">an ion at m/z 300.23 falls into two slices; its peak is kept once</text>
    </g>
    <g id="text_12">
     <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', sans-serif; fill: #767676" transform="translate(16.283721 15.229785)">each bar: one chromatogram,</text>

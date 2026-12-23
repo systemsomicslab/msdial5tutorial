@@ -13,6 +13,8 @@ This is the first part: peak detection, identification and alignment. Names of s
 
 For LC-MS data. ● = set or check it in every study.
 
+Some words in the table: in **DDA** (data-dependent) files the instrument picks single ions and fragments them one by one; in **DIA** (data-independent, such as SWATH or all-ion) files it fragments all ions of a wide m/z window together. **MSP** is a text format for libraries of spectra. A **pooled QC** is a mixture of a little of every sample, measured again and again during the run.
+
 | Setting | What to do | Lipids, DDA | Metabolites, DDA | Metabolites, DIA |
 |---|---|:---:|:---:|:---:|
 | Data type (MS1) and (MS/MS) | Profile or centroid, as your files are | ● | ● | ● |
@@ -92,7 +94,7 @@ Some things can be set in two or three places. The places are independent unless
 
 - [usually needed]{.tier .tier-basic}, [for special cases]{.tier .tier-advanced} and [leave it alone]{.tier .tier-expert} say how often a setting has to be changed.
 - **Default** is the value of a new project. The program may choose another one for GC-MS or lipidomics; this is given in brackets.
-- **Method file** is the name of the setting in the parameter file of the [Console app](../consoleapp.qmd).
+- **Method file** is the name of the setting in the parameter file of the [Console app](../consoleapp.qmd). When the name is missing in the file, the Console app takes its own default. That can differ from the default on these pages, above all for GC-MS and for the score cut-offs of lipids. So write down every value that matters; the `template` command of the Console app gives you a file to start from.
 - **Since** is the first version that shows the setting. "The release after 5.5.261105" is not out yet.
 - **Code** leads to the file of the source code where the number is used. The formulas on these pages were read from this code.
 - The figures are drawn with invented numbers.
@@ -101,7 +103,7 @@ Every entry has a fixed address, such as `parameters/peak-detection.html#minimum
 
 ## All pages {#pages}
 
-- Measurement parameters: ionisation, data type, polarity
+- Measurement parameters: ionization, data type, polarity
 - Data collection: which data are read, mass tolerances, threads
 - [Peak detection](peak-detection.qmd): what counts as a peak
 - Spectrum deconvolution: how MS/MS spectra are cleaned and separated

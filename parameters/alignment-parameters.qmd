@@ -133,7 +133,7 @@ Chooses whether files are aligned by retention index or by retention time.
 
 How far the retention index of a peak may be from the row.
 
-**What to choose.** 20 fits the Kovats scale (alkanes). For the Fiehn scale (FAMEs) type 2000 to 3000 yourself; the program does not change it for you.
+**What to choose.** 20 fits the Kovats scale (alkanes). For the Fiehn scale (FAMEs) type 2000 to 3000 yourself, as the tool tip in the program says; the program does not change it for you. The number is so large because this scale counts in milliseconds: one carbon atom more is about 39 000 units, against 100 on the Kovats scale.
 
 **How to see that it is wrong.** With FAMEs and a tolerance of 20 nearly every peak gets its own row.
 
@@ -514,6 +514,8 @@ A row stays only when the peak was found in at least this share of **all** files
 - **Larger:** to remove rows that come from single files.
 - **Smaller:** 0 keeps everything. A compound that exists only in a small group is lost with a large value; use the next setting then.
 
+**Take care.** In the settings window the number counts only a hundredth at present: 50 works like 0.5 %, so the box has practically no effect. In a method file 50 is 50 %.
+
 **How to see that it is wrong.** Marker compounds of one group are missing in the table.
 
 <details class="maths">
@@ -533,6 +535,8 @@ A row stays when at least one class has the peak in this share of its files. It 
 
 - **Larger:** 50 to 80 is common when you compare groups.
 - **Smaller:** 0 switches it off.
+
+**Take care.** In the settings window the number counts only a hundredth at present: 50 works like 0.5 %, so the box has practically no effect. In a method file 50 is 50 %.
 
 **How to see that it is wrong.** Rows with many empty places remain (too small), or known compounds of a small group are gone (too large).
 
