@@ -14,3 +14,12 @@ This is the tutorial of MS-DIAL 5 for untargeted mass spec data analysis.
 5. Open Command Prompt or Powershell and `cd THIS_REPO_FOLDER`
 6. Build the website with `quarto preview .`
 7. Upload changes by `quarto publish gh-pages`
+
+## Parameter reference
+
+The pages in `parameters` explain every setting of the program. The program can link to an entry by its address, so do not rename a page or an `{#anchor}`.
+
+- Texts: `parameters/*.qmd`, one entry for each setting.
+- Facts (default, tier, method-file key, version): `parameters/parameters.json`. The line under each heading is made from it.
+- Figures: `python parameters/make_figures.py` (needs numpy and matplotlib; invented numbers only).
+- Test: `quarto render`, then `python parameters/check_parameters.py --site _site`. It checks that every setting has exactly one entry, that all links work and that the marks of the LC-MS table on the first page fit `needed_for` in the list.

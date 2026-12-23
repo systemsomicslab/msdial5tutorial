@@ -1,5 +1,10 @@
 project:
   type: website
+  resources:
+    - parameters/parameters.json
+
+shortcodes:
+  - parameters/settings.lua
 
 website:
   title: "MS-DIAL 5 tutorial"
@@ -13,6 +18,8 @@ website:
       - imaging.qmd
       - consoleapp.qmd
       - galaxy.qmd
+      - href: parameters/index.qmd
+        text: Parameters
       - text: "Utilities"
         menu:
           - utils.qmd
