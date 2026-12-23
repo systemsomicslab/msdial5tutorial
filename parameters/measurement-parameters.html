@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Facts about your measurement: ionization, data type, polarity.">
+
+<title>Measurement parameters – MS-DIAL 5 tutorial</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a3e212a3e88ec142cac90d7a5c41b7af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">MS-DIAL 5 tutorial</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../lipidomics.html"> 
+<span class="menu-text">Lipidomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../metabolomics.html"> 
+<span class="menu-text">Metabolomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../proteomics.html"> 
+<span class="menu-text">Proteomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../imaging.html"> 
+<span class="menu-text">Mass spectrometry imaging</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../consoleapp.html"> 
+<span class="menu-text">Console app</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../galaxy.html"> 
+<span class="menu-text">Console app in Galaxy</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../parameters/index.html"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-utilities" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Utilities</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-utilities">    
+        <li>
+    <a class="dropdown-item" href="../utils.html">
+ <span class="dropdown-text">Other utilities</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../duplicate_alignment_spotfeature.html">
+ <span class="dropdown-text">Duplicate alignment spot feature to separate isomers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Determining MS data types.html">
+ <span class="dropdown-text">Determining Mass Spectrometry (MS) Data Types in MS-Dial: Centroid or Profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Determine the optimal minimum peak height.html">
+ <span class="dropdown-text">Determining optimal minimum peak height</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Explanation on each parameter of MS-Dial 5.html">
+ <span class="dropdown-text">Tutorial on MS-Dial 5</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#group-experiment" id="toc-group-experiment" class="nav-link active" data-scroll-target="#group-experiment">The experiment</a>
+  <ul class="collapse">
+  <li><a href="#ionization-type" id="toc-ionization-type" class="nav-link" data-scroll-target="#ionization-type">Ionization type</a></li>
+  <li><a href="#separation-type" id="toc-separation-type" class="nav-link" data-scroll-target="#separation-type">Separation type</a></li>
+  <li><a href="#collision-type" id="toc-collision-type" class="nav-link" data-scroll-target="#collision-type">Collision type</a></li>
+  <li><a href="#target-omics" id="toc-target-omics" class="nav-link" data-scroll-target="#target-omics">Target omics</a></li>
+  </ul></li>
+  <li><a href="#group-data" id="toc-group-data" class="nav-link" data-scroll-target="#group-data">The data</a>
+  <ul class="collapse">
+  <li><a href="#data-type-ms1" id="toc-data-type-ms1" class="nav-link" data-scroll-target="#data-type-ms1">Data type (MS1)</a></li>
+  <li><a href="#data-type-ms2" id="toc-data-type-ms2" class="nav-link" data-scroll-target="#data-type-ms2">Data type (MS/MS)</a></li>
+  <li><a href="#ion-mode" id="toc-ion-mode" class="nav-link" data-scroll-target="#ion-mode">Ion mode</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Measurement parameters</h1>
+</div>
+
+<div>
+  <div class="description">
+    Facts about your measurement: ionization, data type, polarity.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page describes your measurement. These are facts, not things to tune, but a wrong answer here spoils everything that follows. All of them hold for the whole project; to change one you start a new project.</p>
+<section id="group-experiment" class="level2">
+<h2 class="anchored" data-anchor-id="group-experiment">The experiment</h2>
+<section id="ionization-type" class="level3">
+<h3 class="anchored" data-anchor-id="ionization-type">Ionization type</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> Soft ionization (ESI) · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGuiApp/Model/Setting/DatasetParameterSettingModel.cs">Code</a></p>
+</div>
+</div>
+<p>Tells whether your data are LC-type data with soft ionization (ESI, APCI, MALDI) or GC-MS data with electron ionization.</p>
+<p><strong>What to choose.</strong> Soft ionization for LC-MS, direct infusion and imaging. Hard ionization for GC-MS with EI. The choice decides which pages and defaults you see afterwards.</p>
+</section>
+<section id="separation-type" class="level3">
+<h3 class="anchored" data-anchor-id="separation-type">Separation type</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> Chromatography · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGuiApp/Model/Setting/DatasetParameterSettingModel.cs">Code</a></p>
+</div>
+</div>
+<p>Tells how the compounds were separated before the mass spectrometer.</p>
+<p><strong>What to choose.</strong> Chromatography for LC and GC, direct infusion when there was no column. Tick ion mobility when the files hold a mobility axis. For tissue images choose direct infusion and tick imaging. The <a href="../parameters/index.html#start">first page</a> shows all combinations.</p>
+<p><strong>How to see that it is wrong.</strong> Ion mobility files opened as plain LC-MS load slowly or give odd peaks.</p>
+</section>
+<section id="collision-type" class="level3">
+<h3 class="anchored" data-anchor-id="collision-type">Collision type</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> CID/HCD · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>collision type</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/LibraryHandler.cs">Code</a></p>
+</div>
+</div>
+<p>The way the ions were fragmented. It matters for <strong>lipidomics</strong>, because every method breaks lipids in another way and MS-DIAL has its own rules for each. For metabolomics with an MSP library it changes nothing.</p>
+<p><strong>What to choose.</strong> CID/HCD is right for nearly all instruments. Choose EIEIO, OAD or EID only when your instrument used it (it is written in the acquisition method).</p>
+<p><strong>How to see that it is wrong.</strong> Hardly any lipid gets a name although the spectra look good.</p>
+</section>
+<section id="target-omics" class="level3">
+<h3 class="anchored" data-anchor-id="target-omics">Target omics</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> Metabolomics · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>target omics</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/MsReferenceScorer.cs">Code</a></p>
+</div>
+</div>
+<p>Tells what you are looking for. It decides how names are given and which defaults the identification page starts with.</p>
+<p><strong>What to choose.</strong> Metabolomics for general small molecules with an MSP library. Lipidomics for lipids: names then rest on the fragments that a lipid class must show. Proteomics for peptides with a FASTA file.</p>
+<p><strong>How to see that it is wrong.</strong> A lipid study run as metabolomics has names from one spectrum library only and no lipid classes in the table.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The rules of both kinds are in the table on the page <a href="../parameters/identification.html#group-annotation-cutoff">Identification</a>.</p>
+</details>
+</section>
+</section>
+<section id="group-data" class="level2">
+<h2 class="anchored" data-anchor-id="group-data">The data</h2>
+<section id="data-type-ms1" class="level3">
+<h3 class="anchored" data-anchor-id="data-type-ms1">Data type (MS1)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> Centroid · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ms1 data type</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/DataAccess.cs">Code</a></p>
+</div>
+</div>
+<p>Tells in which form MS-DIAL gets the MS1 spectra. <strong>Profile</strong> spectra show each ion as a small curve of many points, <strong>centroid</strong> spectra as one line.</p>
+<p>The setting acts on the EI spectra of GC-MS, and on the MS1 spectrum that MS-DIAL shows for a peak. In all other projects the peaks are found without it.</p>
+<p><strong>What to choose.</strong> Centroid for most files: from a vendor file MS-DIAL normally gets centroid spectra, even when the instrument recorded profile data. An mzML file is centroid when peak picking was used in the conversion. There are exceptions, so look at a spectrum in the RawDataViewer when you are not sure; see <a href="../Determining MS data types.html">Determining MS data types</a>.</p>
+<p><a href="../parameters/index.html#direct-infusion">Direct infusion</a> is different: there the MS1 spectra themselves have to be profile, and this setting does not change them. With the method type <strong>DI-MS/MS</strong>, the RawDataViewer shows the spectra as MS-DIAL gets them.</p>
+<p><strong>How to see that it is wrong.</strong> In GC-MS: EI spectra with groups of ions a few thousandths apart (profile data read as centroid), or EI spectra with very few ions (the other way round).</p>
+</section>
+<section id="data-type-ms2" class="level3">
+<h3 class="anchored" data-anchor-id="data-type-ms2">Data type (MS/MS)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> Centroid · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ms2 data type</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Ms2Dec.cs">Code</a></p>
+</div>
+</div>
+<p>The same for the MS/MS spectra. This one changes the results of every project with MS/MS. The two can differ: some instruments store MS1 as profile and MS/MS as centroid.</p>
+<p><strong>What to choose.</strong> Look at the files, as for MS1.</p>
+<p><strong>How to see that it is wrong.</strong> MS/MS spectra with groups of ions a few thousandths apart (profile data read as centroid), or spectra with very few ions (the other way round).</p>
+</section>
+<section id="ion-mode" class="level3">
+<h3 class="anchored" data-anchor-id="ion-mode">Ion mode</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> Positive · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ion mode</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Parser/MspFileParcer.cs">Code</a></p>
+</div>
+</div>
+<p>The polarity of this project. Only scans, library entries and adducts of this polarity are used.</p>
+<p><strong>What to choose.</strong> One project holds one polarity. Files with switching polarity are analysed twice, once in each mode.</p>
+<p><strong>How to see that it is wrong.</strong> No peaks at all, or no names at all.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/systemsomicslab\.github\.io\/msdial5tutorial\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Libraries, tolerances and score cut-offs.">
+
+<title>Identification – MS-DIAL 5 tutorial</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a3e212a3e88ec142cac90d7a5c41b7af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">MS-DIAL 5 tutorial</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../lipidomics.html"> 
+<span class="menu-text">Lipidomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../metabolomics.html"> 
+<span class="menu-text">Metabolomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../proteomics.html"> 
+<span class="menu-text">Proteomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../imaging.html"> 
+<span class="menu-text">Mass spectrometry imaging</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../consoleapp.html"> 
+<span class="menu-text">Console app</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../galaxy.html"> 
+<span class="menu-text">Console app in Galaxy</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../parameters/index.html"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-utilities" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Utilities</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-utilities">    
+        <li>
+    <a class="dropdown-item" href="../utils.html">
+ <span class="dropdown-text">Other utilities</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../duplicate_alignment_spotfeature.html">
+ <span class="dropdown-text">Duplicate alignment spot feature to separate isomers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Determining MS data types.html">
+ <span class="dropdown-text">Determining Mass Spectrometry (MS) Data Types in MS-Dial: Centroid or Profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Determine the optimal minimum peak height.html">
+ <span class="dropdown-text">Determining optimal minimum peak height</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Explanation on each parameter of MS-Dial 5.html">
+ <span class="dropdown-text">Tutorial on MS-Dial 5</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#how-a-name-is-given" id="toc-how-a-name-is-given" class="nav-link active" data-scroll-target="#how-a-name-is-given">How a name is given</a></li>
+  <li><a href="#group-libraries" id="toc-group-libraries" class="nav-link" data-scroll-target="#group-libraries">Libraries</a>
+  <ul class="collapse">
+  <li><a href="#annotation-method-list" id="toc-annotation-method-list" class="nav-link" data-scroll-target="#annotation-method-list">List of annotation methods</a></li>
+  <li><a href="#database-type" id="toc-database-type" class="nav-link" data-scroll-target="#database-type">Database type</a></li>
+  <li><a href="#database-path" id="toc-database-path" class="nav-link" data-scroll-target="#database-path">Database path</a></li>
+  <li><a href="#database-name" id="toc-database-name" class="nav-link" data-scroll-target="#database-name">Database name</a></li>
+  <li><a href="#annotation-method-name" id="toc-annotation-method-name" class="nav-link" data-scroll-target="#annotation-method-name">Annotation method name</a></li>
+  </ul></li>
+  <li><a href="#group-lipids" id="toc-group-lipids" class="nav-link" data-scroll-target="#group-lipids">Lipid classes</a>
+  <ul class="collapse">
+  <li><a href="#lipid-solvent-type" id="toc-lipid-solvent-type" class="nav-link" data-scroll-target="#lipid-solvent-type">Solvent type</a></li>
+  <li><a href="#lipid-classes-and-adducts" id="toc-lipid-classes-and-adducts" class="nav-link" data-scroll-target="#lipid-classes-and-adducts">Lipid classes and adducts (Select)</a></li>
+  <li><a href="#lipid-collision-type" id="toc-lipid-collision-type" class="nav-link" data-scroll-target="#lipid-collision-type">Collision type (lipid window)</a></li>
+  </ul></li>
+  <li><a href="#group-tolerances" id="toc-group-tolerances" class="nav-link" data-scroll-target="#group-tolerances">Tolerances</a>
+  <ul class="collapse">
+  <li><a href="#identification-ms1-tolerance" id="toc-identification-ms1-tolerance" class="nav-link" data-scroll-target="#identification-ms1-tolerance">Accurate mass tolerance (MS1)</a></li>
+  <li><a href="#identification-ms2-tolerance" id="toc-identification-ms2-tolerance" class="nav-link" data-scroll-target="#identification-ms2-tolerance">Accurate mass tolerance (MS2)</a></li>
+  <li><a href="#identification-rt-tolerance" id="toc-identification-rt-tolerance" class="nav-link" data-scroll-target="#identification-rt-tolerance">Retention time tolerance</a></li>
+  <li><a href="#identification-ccs-tolerance" id="toc-identification-ccs-tolerance" class="nav-link" data-scroll-target="#identification-ccs-tolerance">Collision cross section tolerance</a></li>
+  </ul></li>
+  <li><a href="#group-spectrum-cutoff" id="toc-group-spectrum-cutoff" class="nav-link" data-scroll-target="#group-spectrum-cutoff">MS2 spectrum cut-off</a>
+  <ul class="collapse">
+  <li><a href="#identification-relative-amplitude-cutoff" id="toc-identification-relative-amplitude-cutoff" class="nav-link" data-scroll-target="#identification-relative-amplitude-cutoff">Spectrum amplitude cutoff (relative)</a></li>
+  <li><a href="#identification-absolute-amplitude-cutoff" id="toc-identification-absolute-amplitude-cutoff" class="nav-link" data-scroll-target="#identification-absolute-amplitude-cutoff">Spectrum amplitude cutoff (absolute)</a></li>
+  <li><a href="#identification-mass-range-begin" id="toc-identification-mass-range-begin" class="nav-link" data-scroll-target="#identification-mass-range-begin">Mass range begin</a></li>
+  <li><a href="#identification-mass-range-end" id="toc-identification-mass-range-end" class="nav-link" data-scroll-target="#identification-mass-range-end">Mass range end</a></li>
+  </ul></li>
+  <li><a href="#group-annotation-cutoff" id="toc-group-annotation-cutoff" class="nav-link" data-scroll-target="#group-annotation-cutoff">Annotation cut-off</a>
+  <ul class="collapse">
+  <li><a href="#dot-product-cutoff" id="toc-dot-product-cutoff" class="nav-link" data-scroll-target="#dot-product-cutoff">Dot product score</a></li>
+  <li><a href="#weighted-dot-product-cutoff" id="toc-weighted-dot-product-cutoff" class="nav-link" data-scroll-target="#weighted-dot-product-cutoff">Weighted dot product score</a></li>
+  <li><a href="#reverse-dot-product-cutoff" id="toc-reverse-dot-product-cutoff" class="nav-link" data-scroll-target="#reverse-dot-product-cutoff">Reverse dot product score</a></li>
+  <li><a href="#matched-spectrum-percentage" id="toc-matched-spectrum-percentage" class="nav-link" data-scroll-target="#matched-spectrum-percentage">Matched spectrum percentage</a></li>
+  <li><a href="#minimum-matched-spectrum" id="toc-minimum-matched-spectrum" class="nav-link" data-scroll-target="#minimum-matched-spectrum">Minimum number of matched spectrum</a></li>
+  </ul></li>
+  <li><a href="#group-rt-ccs" id="toc-group-rt-ccs" class="nav-link" data-scroll-target="#group-rt-ccs">Retention time and CCS</a>
+  <ul class="collapse">
+  <li><a href="#use-rt-for-scoring" id="toc-use-rt-for-scoring" class="nav-link" data-scroll-target="#use-rt-for-scoring">Use retention time for scoring</a></li>
+  <li><a href="#use-rt-for-filtering" id="toc-use-rt-for-filtering" class="nav-link" data-scroll-target="#use-rt-for-filtering">Use retention time for filtering</a></li>
+  <li><a href="#use-ccs-for-scoring" id="toc-use-ccs-for-scoring" class="nav-link" data-scroll-target="#use-ccs-for-scoring">Use collision cross section for scoring</a></li>
+  <li><a href="#use-ccs-for-filtering" id="toc-use-ccs-for-filtering" class="nav-link" data-scroll-target="#use-ccs-for-filtering">Use collision cross section for filtering</a></li>
+  </ul></li>
+  <li><a href="#group-proteomics" id="toc-group-proteomics" class="nav-link" data-scroll-target="#group-proteomics">Proteomics</a>
+  <ul class="collapse">
+  <li><a href="#andromeda-delta" id="toc-andromeda-delta" class="nav-link" data-scroll-target="#andromeda-delta">Andromeda delta</a></li>
+  <li><a href="#andromeda-max-peaks" id="toc-andromeda-max-peaks" class="nav-link" data-scroll-target="#andromeda-max-peaks">Andromeda max peaks</a></li>
+  <li><a href="#peptide-fdr" id="toc-peptide-fdr" class="nav-link" data-scroll-target="#peptide-fdr">False discovery rate for peptide</a></li>
+  <li><a href="#protein-fdr" id="toc-protein-fdr" class="nav-link" data-scroll-target="#protein-fdr">False discovery rate for protein</a></li>
+  <li><a href="#peptide-min-mass" id="toc-peptide-min-mass" class="nav-link" data-scroll-target="#peptide-min-mass">Minimum peptide mass</a></li>
+  <li><a href="#peptide-max-mass" id="toc-peptide-max-mass" class="nav-link" data-scroll-target="#peptide-max-mass">Max peptide mass</a></li>
+  <li><a href="#peptide-min-length" id="toc-peptide-min-length" class="nav-link" data-scroll-target="#peptide-min-length">Minimum peptide length</a></li>
+  <li><a href="#peptide-ms2-mass-begin" id="toc-peptide-ms2-mass-begin" class="nav-link" data-scroll-target="#peptide-ms2-mass-begin">MS2 mass range begin</a></li>
+  <li><a href="#peptide-ms2-mass-end" id="toc-peptide-ms2-mass-end" class="nav-link" data-scroll-target="#peptide-ms2-mass-end">MS2 mass range end</a></li>
+  <li><a href="#digestion-enzymes" id="toc-digestion-enzymes" class="nav-link" data-scroll-target="#digestion-enzymes">Enzyme setting</a></li>
+  <li><a href="#max-missed-cleavage" id="toc-max-missed-cleavage" class="nav-link" data-scroll-target="#max-missed-cleavage">Max missed cleavage</a></li>
+  <li><a href="#peptide-modifications" id="toc-peptide-modifications" class="nav-link" data-scroll-target="#peptide-modifications">Modification setting</a></li>
+  <li><a href="#max-modifications-per-peptide" id="toc-max-modifications-per-peptide" class="nav-link" data-scroll-target="#max-modifications-per-peptide">Max number of modifications per peptide</a></li>
+  </ul></li>
+  <li><a href="#group-gcms-retention" id="toc-group-gcms-retention" class="nav-link" data-scroll-target="#group-gcms-retention">GC-MS: retention index</a>
+  <ul class="collapse">
+  <li><a href="#gcms-retention-type" id="toc-gcms-retention-type" class="nav-link" data-scroll-target="#gcms-retention-type">RI or RT</a></li>
+  <li><a href="#gcms-ri-compound-type" id="toc-gcms-ri-compound-type" class="nav-link" data-scroll-target="#gcms-ri-compound-type">Index type</a></li>
+  <li><a href="#gcms-ri-index-files" id="toc-gcms-ri-index-files" class="nav-link" data-scroll-target="#gcms-ri-index-files">Index files</a></li>
+  </ul></li>
+  <li><a href="#group-gcms-library" id="toc-group-gcms-library" class="nav-link" data-scroll-target="#group-gcms-library">GC-MS: library search</a>
+  <ul class="collapse">
+  <li><a href="#gcms-msp-file" id="toc-gcms-msp-file" class="nav-link" data-scroll-target="#gcms-msp-file">MSP file</a></li>
+  <li><a href="#gcms-ri-tolerance" id="toc-gcms-ri-tolerance" class="nav-link" data-scroll-target="#gcms-ri-tolerance">Retention index tolerance</a></li>
+  <li><a href="#gcms-rt-tolerance" id="toc-gcms-rt-tolerance" class="nav-link" data-scroll-target="#gcms-rt-tolerance">Retention time tolerance (GC-MS)</a></li>
+  <li><a href="#gcms-identification-mass-begin" id="toc-gcms-identification-mass-begin" class="nav-link" data-scroll-target="#gcms-identification-mass-begin">m/z range begin (GC-MS)</a></li>
+  <li><a href="#gcms-identification-mass-end" id="toc-gcms-identification-mass-end" class="nav-link" data-scroll-target="#gcms-identification-mass-end">m/z range end (GC-MS)</a></li>
+  <li><a href="#gcms-identification-mz-tolerance" id="toc-gcms-identification-mz-tolerance" class="nav-link" data-scroll-target="#gcms-identification-mz-tolerance">m/z tolerance (GC-MS)</a></li>
+  <li><a href="#gcms-weighted-dot-product-cutoff" id="toc-gcms-weighted-dot-product-cutoff" class="nav-link" data-scroll-target="#gcms-weighted-dot-product-cutoff">Weighted dot product score cut off (GC-MS)</a></li>
+  <li><a href="#gcms-dot-product-cutoff" id="toc-gcms-dot-product-cutoff" class="nav-link" data-scroll-target="#gcms-dot-product-cutoff">Dot product score cut off (GC-MS)</a></li>
+  <li><a href="#gcms-reverse-dot-product-cutoff" id="toc-gcms-reverse-dot-product-cutoff" class="nav-link" data-scroll-target="#gcms-reverse-dot-product-cutoff">Reverse dot product score cut off (GC-MS)</a></li>
+  <li><a href="#gcms-identification-score-cutoff" id="toc-gcms-identification-score-cutoff" class="nav-link" data-scroll-target="#gcms-identification-score-cutoff">Identification score cut off</a></li>
+  <li><a href="#gcms-use-retention-for-scoring" id="toc-gcms-use-retention-for-scoring" class="nav-link" data-scroll-target="#gcms-use-retention-for-scoring">Use retention information for scoring</a></li>
+  <li><a href="#gcms-use-retention-for-filtering" id="toc-gcms-use-retention-for-filtering" class="nav-link" data-scroll-target="#gcms-use-retention-for-filtering">Use retention information for filtering</a></li>
+  <li><a href="#gcms-use-msp-quant-mass" id="toc-gcms-use-msp-quant-mass" class="nav-link" data-scroll-target="#gcms-use-msp-quant-mass">Use quant masses defined in MSP format file</a></li>
+  <li><a href="#gcms-only-top-hit" id="toc-gcms-only-top-hit" class="nav-link" data-scroll-target="#gcms-only-top-hit">Only report the top hit</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Identification</h1>
+</div>
+
+<div>
+  <div class="description">
+    Libraries, tolerances and score cut-offs.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page connects your peaks with a library. In metabolomics you choose one or more library files. In lipidomics the lipid library of the program is already there; you choose the <a href="#lipid-solvent-type">solvent</a> and the <a href="#lipid-classes-and-adducts">lipid classes</a>. The cut-offs in the expanders have good defaults.</p>
+<section id="how-a-name-is-given" class="level2">
+<h2 class="anchored" data-anchor-id="how-a-name-is-given">How a name is given</h2>
+<ol type="1">
+<li>Library entries whose precursor m/z fits the peak are the candidates (<a href="#identification-ms1-tolerance">Accurate mass tolerance (MS1)</a>).</li>
+<li>The measured MS/MS spectrum is compared with each candidate and gets several scores between 0 and 1.</li>
+<li>When the scores pass the cut-offs, the candidate is called <strong>reference matched</strong>. When only the m/z fits, it is called <strong>suggested</strong> (shown as “w/o MS2”).</li>
+<li>The candidate with the best total score gives the name; a reference match goes before a suggestion. When you search more than one library, the <a href="#annotation-method-list">order of the list</a> counts before the score.</li>
+</ol>
+<p>A name is a proposal. Two isomers often have the same m/z and nearly the same spectrum, and no setting on this page can tell them apart.</p>
+<details class="maths">
+<summary>
+The maths: the scores
+</summary>
+<p><strong>m/z, retention time and CCS</strong> use one curve. <span class="math inline">\(\Delta\)</span> is the difference between the measured and the library value, <span class="math inline">\(\tau\)</span> the tolerance:</p>
+<p><span class="math display">\[S = \exp\left(-\tfrac12 \left(\Delta/\tau\right)^2\right)\]</span></p>
+<p>It is 1 for no difference and 0.61 at the edge of the tolerance.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/parameters/gaussian-similarity.svg" class="img-fluid figure-img" alt="A bell curve: similarity 1 at no difference, 0.61 at one tolerance, 0.14 at two tolerances."></p>
+<figcaption>The similarity curve.</figcaption>
+</figure>
+</div>
+<p><strong>MS/MS.</strong> <span class="math inline">\(M_i\)</span> and <span class="math inline">\(R_i\)</span> are the summed intensities of the measured and the library spectrum within ± <a href="#identification-ms2-tolerance">the MS2 tolerance</a> around <span class="math inline">\(m_i\)</span>, each divided by the largest value of its spectrum.</p>
+<p><span class="math display">\[S_\text{simple} = \frac{\sum_i \sqrt{M_i R_i}}{\sqrt{\sum_i M_i \sum_i R_i}} \qquad
+S_\text{weighted} = \sqrt{c}\;\frac{\sum_i m_i\sqrt{M_i R_i}}{\sqrt{\sum_i m_i M_i \sum_i m_i R_i}}\]</span></p>
+<ul>
+<li>The <strong>simple</strong> dot product uses every ion of both spectra.</li>
+<li>The <strong>weighted</strong> one gives ions of high m/z more weight and leaves out rows with <span class="math inline">\(M_i &lt; 0.01\)</span>.</li>
+<li>The <strong>reverse</strong> one is the weighted formula, but only at the m/z of library ions with <span class="math inline">\(R_i \ge 0.01\)</span>. Foreign ions in the measured spectrum do not lower it.</li>
+<li><span class="math inline">\(c\)</span> lowers the weighted and the reverse score of library spectra with few ions: 0.75, 0.88, 0.94 or 0.97 when 1, 2, 3 or 4 ions are above 10 % of the strongest.</li>
+<li><strong>Matched share</strong> = library ions (1 % or more of the strongest) that are also in the measured spectrum, divided by all such library ions.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/parameters/dot-products.svg" class="img-fluid figure-img" alt="Mirror plots. Without foreign ions the simple, weighted and reverse scores are 1.00, 0.98 and 0.98. With foreign ions they are 0.71, 0.70 and 0.98."></p>
+<figcaption>Two measured spectra (blue, foreign ions orange) against one library spectrum (green). Invented data.</figcaption>
+</figure>
+</div>
+<p><strong>Total score, LC-MS.</strong> It ranks the candidates; it is not a cut-off, and it can be larger than 1.</p>
+<p><span class="math display">\[S_\text{MS/MS} = \frac{a\,S_\text{weighted} + a\,S_\text{simple} + 2\,S_\text{reverse} + b\,S_\text{share}}{2a + 2 + b}\]</span></p>
+<p><span class="math display">\[S_\text{total} = \operatorname{mean}\left(S_{m/z},\; 3S_\text{MS/MS},\; f\,S_\text{RT},\; f\,S_\text{CCS}\right)\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(b\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(f\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Metabolomics</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>Lipidomics, CID/HCD</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr class="odd">
+<td>Lipidomics, other fragmentation</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+</tbody>
+</table>
+<p>Only the terms that could be measured enter the mean, and RT and CCS only when their “for scoring” box is checked. An entry without InChIKey gets 90 % of its score. For lipids the matched share is replaced by 1 when the ions of the lipid class are found and by 2 when the ions of the chains are found as well.</p>
+</details>
+</section>
+<section id="group-libraries" class="level2">
+<h2 class="anchored" data-anchor-id="group-libraries">Libraries</h2>
+<section id="annotation-method-list" class="level3">
+<h3 class="anchored" data-anchor-id="annotation-method-list">List of annotation methods</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> empty; in lipidomics the lipid library · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key (the Console app sets the order itself; three keys for LC-MS change it, see The maths) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/FacadeMatchResultEvaluator.cs">Code</a></p>
+</div>
+</div>
+<p>The list of libraries to search and the order in which they count. A reference match goes before a suggested name, from whatever place in the list. Between two names of the same kind the method higher in the list wins, whatever the scores are.</p>
+<p><strong>What to choose.</strong> Put the library that you trust most on top, for example the one with your own standards. Put a text list below an MS/MS library, unless you trust its masses and retention times more than a spectrum: a text list holds no spectra, so its entries count as reference matched without one.</p>
+<p><strong>How to see that it is wrong.</strong> A compound gets a name without MS/MS support although an MS/MS library holds it. Then a text list stands above the MS/MS library, or the spectrum did not pass the <a href="#group-annotation-cutoff">cut-offs</a>, and the entry of the text list went before the suggestion.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The names of one peak are sorted by these points, one after the other:</p>
+<ol type="1">
+<li>a name that you set by hand,</li>
+<li>“reference matched” before “suggested”,</li>
+<li>the place in the list,</li>
+<li>inside one method: a name with a compared spectrum before one from the m/z alone, then the total score.</li>
+</ol>
+<p>An entry of a text list is reference matched when its m/z fits. In LC-MS its retention time must fit as well when it is <a href="#use-rt-for-scoring">used for scoring</a>, and in ion mobility data its CCS when that is <a href="#use-ccs-for-scoring">used for scoring</a>.</p>
+<p>The Console app sets the order itself. For LC-MS you can change it with <code>lbm annotator priority</code> and with the tables behind <code>msp annotator settings file path</code> and <code>text annotator settings file path</code>.</p>
+</details>
+</section>
+<section id="database-type" class="level3">
+<h3 class="anchored" data-anchor-id="database-type">Database type</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> read from the file name · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key (the Console has one path key for each type) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGuiApp/ViewModel/Setting/DataBaseSettingViewModel.cs">Code</a></p>
+</div>
+</div>
+<p>The kind of the library: MSP (spectra), LBM (the lipid library of MS-DIAL), Text (a list of names, m/z and retention times) or FASTA (proteins).</p>
+<p><strong>What to choose.</strong> The program reads it from the file extension. Correct it only when a file has an unusual extension.</p>
+<p><strong>How to see that it is wrong.</strong> The library cannot be read, or no peak gets a name at all.</p>
+</section>
+<section id="database-path" class="level3">
+<h3 class="anchored" data-anchor-id="database-path">Database path</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> empty · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>msp file path</code> (also lbm file path and text db file path) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/LibraryHandler.cs">Code</a></p>
+</div>
+</div>
+<p>The library file. In metabolomics no peak gets a name without one; MS-DIAL offers MSP files for download on its web page.</p>
+<p><strong>What to choose.</strong> Choose the file of the polarity of your project. A positive library in a negative project gives no names.</p>
+<p><strong>How to see that it is wrong.</strong> Nothing is annotated: check the path and the polarity first.</p>
+</section>
+<section id="database-name" class="level3">
+<h3 class="anchored" data-anchor-id="database-name">Database name</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> the file name · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGuiApp/ViewModel/Setting/DataBaseSettingViewModel.cs">Code</a></p>
+</div>
+</div>
+<p>A free name for the library. It is shown in the result tables and has no effect on the results.</p>
+<p><strong>What to choose.</strong> Keep the proposal, or type a short name that you will recognise later.</p>
+</section>
+<section id="annotation-method-name" class="level3">
+<h3 class="anchored" data-anchor-id="annotation-method-name">Annotation method name</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> made from the database name · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/FacadeMatchResultEvaluator.cs">Code</a></p>
+</div>
+</div>
+<p>A free name for this search. It is shown in the result tables and has no effect on the results.</p>
+<p><strong>What to choose.</strong> Keep the proposal unless you search one library twice with different settings.</p>
+</section>
+</section>
+<section id="group-lipids" class="level2">
+<h2 class="anchored" data-anchor-id="group-lipids">Lipid classes</h2>
+<section id="lipid-solvent-type" class="level3">
+<h3 class="anchored" data-anchor-id="lipid-solvent-type">Solvent type</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> CH3COONH4 · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>solvent type</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Parser/MspFileParcer.cs">Code</a></p>
+</div>
+</div>
+<p>The salt in your mobile phase. In negative mode many lipids (PC, SM, Cer, HexCer) are seen as adducts of the salt, so the program has to know which one you used. In positive mode it changes nothing.</p>
+<p><strong>What to choose.</strong> CH3COONH4 for ammonium acetate or acetic acid, HCOONH4 for ammonium formate or formic acid, NH4HCO3 for ammonium hydrogen carbonate.</p>
+<p><strong>How to see that it is wrong.</strong> In negative mode PC and SM are nearly absent although the sample must contain them.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Library entries whose adduct belongs to one of the other salts are left out.</p>
+</details>
+</section>
+<section id="lipid-classes-and-adducts" class="level3">
+<h3 class="anchored" data-anchor-id="lipid-classes-and-adducts">Lipid classes and adducts (Select)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> the standard list of the program · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>searched lipid class</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/LibraryHandler.cs">Code</a></p>
+</div>
+</div>
+<p>The lipid classes, each with its adducts, that are searched. Every class that you add can only produce names, so a class that cannot be in your sample can only produce false names.</p>
+<p><strong>What to choose.</strong> Check the classes that your sample and your extraction can give, and the adducts that your mobile phase forms. Uncheck the rest.</p>
+<p><strong>How to see that it is wrong.</strong> The result holds classes that do not occur in your organism, or ions that your solvents cannot form.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Only the checked pairs of class and adduct are loaded from the library.</p>
+</details>
+</section>
+<section id="lipid-collision-type" class="level3">
+<h3 class="anchored" data-anchor-id="lipid-collision-type">Collision type (lipid window)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> as on the first page · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key (collision type sets it) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/LibraryHandler.cs">Code</a></p>
+</div>
+</div>
+<p>The fragmentation method for lipids. It is the same setting as the <a href="../parameters/measurement-parameters.html#collision-type">Collision type</a> of the first page, shown again.</p>
+<p><strong>What to choose.</strong> Leave it as it is; correct it on the first page.</p>
+</section>
+</section>
+<section id="group-tolerances" class="level2">
+<h2 class="anchored" data-anchor-id="group-tolerances">Tolerances</h2>
+<section id="identification-ms1-tolerance" class="level3">
+<h3 class="anchored" data-anchor-id="identification-ms1-tolerance">Accurate mass tolerance (MS1)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 0.01 Da · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ms1 tolerance for msp-based annotation</code> (also … for lbm-based annotation and accurate ms1 tolerance for text-based annotation) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Annotation/LcmsMspAnnotator.cs">Code</a></p>
+</div>
+</div>
+<p>How far the m/z of a peak may be from the m/z in the library.</p>
+<ul>
+<li><strong>Larger:</strong> when the masses of your instrument are shifted and right names are lost. It is better to correct the shift with the <a href="../parameters/mass-recalibration.html#mass-recalibration">mass recalibration</a>.</li>
+<li><strong>Smaller:</strong> when you get many different names for one m/z; 0.005 suits a well calibrated high-resolution instrument.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> Plot measured − library m/z of the annotated peaks. They should form a narrow group near zero, well inside the tolerance.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Candidate when <span class="math inline">\(|\Delta m/z| \le \tau\)</span>. Above m/z 500 the tolerance grows with the mass, <span class="math inline">\(\tau(m) = \tau \cdot m/500\)</span>, so 0.01 becomes 0.02 at m/z 1000. The same <span class="math inline">\(\tau(m)\)</span> is used in the m/z similarity.</p>
+<p>The <a href="../parameters/data-collection.html#ms1-tolerance">MS1 tolerance</a> and the <a href="../parameters/alignment-parameters.html#alignment-ms1-tolerance">MS1 tolerance</a> are other settings with other defaults.</p>
+</details>
+</section>
+<section id="identification-ms2-tolerance" class="level3">
+<h3 class="anchored" data-anchor-id="identification-ms2-tolerance">Accurate mass tolerance (MS2)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 0.025 Da · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ms2 tolerance for msp-based annotation</code> (also … for lbm-based annotation) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/MsReferenceScorer.cs">Code</a></p>
+</div>
+</div>
+<p>How far a measured fragment may be from a library fragment to count as the same ion.</p>
+<ul>
+<li><strong>Larger:</strong> for data of lower mass accuracy.</li>
+<li><strong>Smaller:</strong> for accurate data, for example 0.01 for an Orbitrap, so that fewer ions agree by chance.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> Open a spectrum that should match. Fragments that stand side by side but are not joined mean that the value is too small.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Both spectra are summed in windows of ± this value around the ions; see the <a href="#how-a-name-is-given">formulas of the dot products</a>.</p>
+</details>
+</section>
+<section id="identification-rt-tolerance" class="level3">
+<h3 class="anchored" data-anchor-id="identification-rt-tolerance">Retention time tolerance</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> 100 min · <strong>Shown in</strong> LC-MS, LC-ion mobility</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>rt tolerance for msp-based annotation</code> (also … for lbm-based annotation and … for text-based annotation) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Annotation/LcmsMspAnnotator.cs">Code</a></p>
+</div>
+</div>
+<p>How far the retention time may be from the one in the library. It does nothing until you check <a href="#use-rt-for-scoring">Use retention time for scoring</a> or <a href="#use-rt-for-filtering">Use retention time for filtering</a>.</p>
+<p><strong>What to choose.</strong> Set it only when the library holds retention times of <strong>your</strong> method. It is then a little larger than the usual shift between runs, for example 0.1 to 0.5 min. Retention times of another laboratory are of no use here.</p>
+<p><strong>How to see that it is wrong.</strong> Compounds that you know are not “reference matched” although their MS/MS fits. Compare their retention time with the library.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Filtering: candidates with <span class="math inline">\(|\Delta RT| &gt; \tau\)</span> are left out. Scoring: <span class="math inline">\(S_\text{RT} = \exp(-\frac12(\Delta RT/\tau)^2)\)</span> enters the total score, and a reference match needs <span class="math inline">\(|\Delta RT| \le \min(\tau,\ 2\text{ min})\)</span>. Entries without a retention time are never judged by it.</p>
+</details>
+</section>
+<section id="identification-ccs-tolerance" class="level3">
+<h3 class="anchored" data-anchor-id="identification-ccs-tolerance">Collision cross section tolerance</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 20 Å² · <strong>Shown in</strong> ion mobility without LC, LC-ion mobility, imaging with ion mobility</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ccs tolerance for msp-based annotation</code> (also … for lbm-based annotation and … for text-based annotation) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialImmsCore/Algorithm/Annotation/ImmsMspAnnotator.cs">Code</a></p>
+</div>
+</div>
+<p>How far the collision cross section may be from the one in the library. It does nothing until one of the two CCS boxes is checked.</p>
+<ul>
+<li><strong>Larger:</strong> when the library holds predicted values, which are off by several percent.</li>
+<li><strong>Smaller:</strong> when it holds measured values.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> Plot measured − library CCS of safe annotations; the tolerance should enclose them. If all are shifted to one side, check the <a href="../parameters/mobility-parameters.html#ion-mobility-type">Mobility type</a>.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p><span class="math inline">\(S_\text{CCS} = \exp(-\frac12(\Delta CCS/\tau)^2)\)</span>; a match needs <span class="math inline">\(|\Delta CCS| \le \tau\)</span>.</p>
+</details>
+</section>
+</section>
+<section id="group-spectrum-cutoff" class="level2">
+<h2 class="anchored" data-anchor-id="group-spectrum-cutoff">MS2 spectrum cut-off</h2>
+<p>These four settings clean the measured spectrum once more, just before it is compared. The <a href="../parameters/spectrum-deconvolution.html">deconvolution page</a> has the same filters; you normally set them there and leave these at 0.</p>
+<section id="identification-relative-amplitude-cutoff" class="level3">
+<h3 class="anchored" data-anchor-id="identification-relative-amplitude-cutoff">Spectrum amplitude cutoff (relative)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0 % · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>relative amplitude cutoff for msp-based annotation</code> (also … for lbm-based annotation) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/DataAccess.cs">Code</a></p>
+</div>
+</div>
+<p>Leaves out fragments below this percentage of the strongest one.</p>
+<ul>
+<li><strong>Larger:</strong> when many tiny noise ions lower the scores. More than a few percent also removes the fragments that show the chains of a lipid.</li>
+<li><strong>Smaller:</strong> 0 uses every ion.</li>
+</ul>
+</section>
+<section id="identification-absolute-amplitude-cutoff" class="level3">
+<h3 class="anchored" data-anchor-id="identification-absolute-amplitude-cutoff">Spectrum amplitude cutoff (absolute)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0 (intensity) · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>absolute amplitude cutoff for msp-based annotation</code> (also … for lbm-based annotation) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/DataAccess.cs">Code</a></p>
+</div>
+</div>
+<p>Leaves out fragments below this intensity.</p>
+<ul>
+<li><strong>Larger:</strong> to the noise level of the MS/MS scans when noise ions lower the scores.</li>
+<li><strong>Smaller:</strong> 0 uses every ion.</li>
+</ul>
+</section>
+<section id="identification-mass-range-begin" class="level3">
+<h3 class="anchored" data-anchor-id="identification-mass-range-begin">Mass range begin</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0 Da · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>mass range begin for msp-based annotation</code> (also … for lbm-based annotation) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/MsReferenceScorer.cs">Code</a></p>
+</div>
+</div>
+<p>Fragments below this m/z are not compared.</p>
+<ul>
+<li><strong>Larger:</strong> when the instrument cannot see small fragments, so that their absence should not count against a match.</li>
+<li><strong>Smaller:</strong> 0 compares all of them.</li>
+</ul>
+</section>
+<section id="identification-mass-range-end" class="level3">
+<h3 class="anchored" data-anchor-id="identification-mass-range-end">Mass range end</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 2000 Da · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>mass range end for msp-based annotation</code> (also … for lbm-based annotation) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/MsReferenceScorer.cs">Code</a></p>
+</div>
+</div>
+<p>Fragments above this m/z are not compared.</p>
+<p><strong>What to choose.</strong> Leave it. A smaller value ignores large fragments, which usually say most about the compound.</p>
+</section>
+</section>
+<section id="group-annotation-cutoff" class="level2">
+<h2 class="anchored" data-anchor-id="group-annotation-cutoff">Annotation cut-off</h2>
+<p>Scores are typed as numbers from 0 to 1000 (1000 = identical). In a method file they are fractions from 0 to 1: 0.6, not 600.</p>
+<p><strong>Which rule applies?</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>A reference match needs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Metabolomics</td>
+<td>all three dot products <strong>and</strong> the matched percentage <strong>and</strong> the number of matched ions</td>
+</tr>
+<tr class="even">
+<td>Lipidomics, LC-MS</td>
+<td><strong>one</strong> of the three dot products <strong>and</strong> the fragments that the lipid class must show</td>
+</tr>
+<tr class="odd">
+<td>Lipidomics, direct infusion and ion mobility</td>
+<td>all three dot products <strong>and</strong> the matched percentage <strong>and</strong> the number of matched ions <strong>and</strong> the fragments that the lipid class must show</td>
+</tr>
+</tbody>
+</table>
+<section id="dot-product-cutoff" class="level3">
+<h3 class="anchored" data-anchor-id="dot-product-cutoff">Dot product score</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 600 of 1000 (lipidomics with CID/HCD: 150; other lipidomics: 50 or 100) · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>square root of simple dot product cutoff for msp-based annotation</code> (the key takes a fraction: 0.6, not 600; also … for lbm-based annotation; the key without square root of takes the squared value) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/MsReferenceScorer.cs">Code</a></p>
+</div>
+</div>
+<p>The lowest simple dot product, the likeness of all ions of both spectra. For lipids in LC-MS one of the three dot products is enough.</p>
+<ul>
+<li><strong>Larger:</strong> when names look wrong in the mirror plot.</li>
+<li><strong>Smaller:</strong> when good matches are only “suggested”, for example because the measured spectra hold ions of other compounds.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> Look at the mirror plots of the matches with the lowest scores. All fine: the value may be lower. Many wrong: raise it.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>See the <a href="#how-a-name-is-given">formulas</a>. In lipidomics the default is 150 for CID/HCD; the lipid rules do the real work there. EtherTG and EtherDG always need this one.</p>
+<p><strong>Older versions.</strong> Up to version 5.5.250530 the box took the <em>square</em> of the score. An old value <span class="math inline">\(v\)</span> corresponds to <span class="math inline">\(\sqrt{v \times 1000}\)</span> now: 360 then is 600 now.</p>
+</details>
+</section>
+<section id="weighted-dot-product-cutoff" class="level3">
+<h3 class="anchored" data-anchor-id="weighted-dot-product-cutoff">Weighted dot product score</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 600 of 1000 (lipidomics with CID/HCD: 150; other lipidomics: 50 or 100) · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>square root of weighted dot product cutoff for msp-based annotation</code> (the key takes a fraction: 0.6, not 600; also … for lbm-based annotation; the key without square root of takes the squared value) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/MsReferenceScorer.cs">Code</a></p>
+</div>
+</div>
+<p>The lowest weighted dot product. Fragments of high m/z count more, because they say more about the compound. For lipids in LC-MS one of the three dot products is enough.</p>
+<ul>
+<li><strong>Larger:</strong> to get fewer and safer names.</li>
+<li><strong>Smaller:</strong> to get more names, also more false ones.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> As for the <a href="#dot-product-cutoff">Dot product score</a>.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>See the <a href="#how-a-name-is-given">formulas</a>. The remark on older versions at the <a href="#dot-product-cutoff">Dot product score</a> holds here too.</p>
+</details>
+</section>
+<section id="reverse-dot-product-cutoff" class="level3">
+<h3 class="anchored" data-anchor-id="reverse-dot-product-cutoff">Reverse dot product score</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 800 of 1000 (lipidomics with CID/HCD: 300; other lipidomics: 50 or 100) · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>square root of reverse dot product cutoff for msp-based annotation</code> (the key takes a fraction: 0.8, not 800; also … for lbm-based annotation; the key without square root of takes the squared value) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/MsReferenceScorer.cs">Code</a></p>
+</div>
+</div>
+<p>The lowest reverse dot product. It asks only whether the library ions are there and ignores foreign ions, so it stays high for mixed spectra. That is why its default is higher. For lipids in LC-MS one of the three dot products is enough.</p>
+<ul>
+<li><strong>Larger:</strong> to get fewer and safer names.</li>
+<li><strong>Smaller:</strong> when the library holds spectra of a very different collision energy.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> As for the <a href="#dot-product-cutoff">Dot product score</a>.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>See the <a href="#how-a-name-is-given">formulas</a>. The remark on older versions at the <a href="#dot-product-cutoff">Dot product score</a> holds here too.</p>
+</details>
+</section>
+<section id="matched-spectrum-percentage" class="level3">
+<h3 class="anchored" data-anchor-id="matched-spectrum-percentage">Matched spectrum percentage</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 25 % (lipidomics, direct infusion, ion mobility: 0) · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>matched peaks percentage cutoff for msp-based annotation</code> (the key takes a fraction (0.25), the page a percentage (25); also … for lbm-based annotation) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/MsReferenceScorer.cs">Code</a></p>
+</div>
+</div>
+<p>The share of the library fragments that must be found in your spectrum. LC-MS lipidomics does not test it, although the box is shown.</p>
+<ul>
+<li><strong>Larger:</strong> when matches rest on one or two common fragments.</li>
+<li><strong>Smaller:</strong> when your spectra are weak, so that small fragments are missing.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Matched share × 100, see the <a href="#how-a-name-is-given">formulas</a>. In the method file it is a fraction: 0.25, not 25.</p>
+</details>
+</section>
+<section id="minimum-matched-spectrum" class="level3">
+<h3 class="anchored" data-anchor-id="minimum-matched-spectrum">Minimum number of matched spectrum</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 3 ions (lipidomics: 1) · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>minimum spectrum match for msp-based annotation</code> (also … for lbm-based annotation) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/MsReferenceScorer.cs">Code</a></p>
+</div>
+</div>
+<p>The number of library fragments that must be found in your spectrum. The label says “spectrum”, but ions are counted. LC-MS lipidomics does not test it.</p>
+<ul>
+<li><strong>Larger:</strong> to 4 or more for safer names.</li>
+<li><strong>Smaller:</strong> to 1 or 2 when your compounds give few fragments. With the default 3 a compound with two library fragments can never be matched.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> Small molecules such as organic acids stay “suggested” although both of their fragments fit.</p>
+</section>
+</section>
+<section id="group-rt-ccs" class="level2">
+<h2 class="anchored" data-anchor-id="group-rt-ccs">Retention time and CCS</h2>
+<section id="use-rt-for-scoring" class="level3">
+<h3 class="anchored" data-anchor-id="use-rt-for-scoring">Use retention time for scoring</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> off · <strong>Shown in</strong> LC-MS, LC-ion mobility</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>use retention information for msp-based annotation scoring</code> (also … for lbm-based … and … for text-based annotation scoring) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/MsReferenceScorer.cs">Code</a></p>
+</div>
+</div>
+<p>Lets the retention time take part in the decision. A candidate with the wrong retention time can then only be “suggested”.</p>
+<p><strong>What to choose.</strong> Check it when the library holds retention times of your own method; it is the strongest help against wrong isomers. Leave it off for public libraries.</p>
+<p><strong>How to see that it is wrong.</strong> Known compounds lose their reference match after you check it: the library times do not fit your method.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>See <a href="#identification-rt-tolerance">Retention time tolerance</a>. The tolerance counts up to 2 min; a larger number does not widen the match. Entries without a retention time are not affected.</p>
+</details>
+</section>
+<section id="use-rt-for-filtering" class="level3">
+<h3 class="anchored" data-anchor-id="use-rt-for-filtering">Use retention time for filtering</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> off · <strong>Shown in</strong> LC-MS, LC-ion mobility</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>use retention information for msp-based annotation filtering</code> (also … for lbm-based … and … for text-based annotation filtering) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/MassRtReferenceSearcher.cs">Code</a></p>
+</div>
+</div>
+<p>Removes candidates with the wrong retention time completely, so not even a suggestion remains.</p>
+<p><strong>What to choose.</strong> Use it instead of scoring only when you fully trust the retention times. Entries without a retention time stay.</p>
+<p><strong>How to see that it is wrong.</strong> Peaks that you know have no name at all.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Candidates with <span class="math inline">\(|\Delta RT| &gt; \tau\)</span> are left out before any spectrum is compared, <span class="math inline">\(\tau\)</span> = <a href="#identification-rt-tolerance">Retention time tolerance</a>.</p>
+</details>
+</section>
+<section id="use-ccs-for-scoring" class="level3">
+<h3 class="anchored" data-anchor-id="use-ccs-for-scoring">Use collision cross section for scoring</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> off · <strong>Shown in</strong> ion mobility without LC, LC-ion mobility, imaging with ion mobility</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>use ccs for msp-based annotation scoring</code> (also for lbm-based and text-based annotation) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialImmsCore/Algorithm/Annotation/ImmsMspAnnotator.cs">Code</a></p>
+</div>
+</div>
+<p>Lets the collision cross section take part in the decision. It is stricter than the retention time box: a candidate outside the tolerance is neither matched nor suggested.</p>
+<p><strong>What to choose.</strong> Check it when the library holds CCS values and your calibration is right.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>See <a href="#identification-ccs-tolerance">Collision cross section tolerance</a>.</p>
+</details>
+</section>
+<section id="use-ccs-for-filtering" class="level3">
+<h3 class="anchored" data-anchor-id="use-ccs-for-filtering">Use collision cross section for filtering</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> off · <strong>Shown in</strong> ion mobility without LC, LC-ion mobility, imaging with ion mobility</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>use ccs for msp-based annotation filtering</code> (also for lbm-based and text-based annotation) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialImmsCore/Algorithm/Annotation/ImmsMspAnnotator.cs">Code</a></p>
+</div>
+</div>
+<p>Removes candidates outside the CCS tolerance before any spectrum is compared.</p>
+<p><strong>What to choose.</strong> Normally the box for scoring is enough.</p>
+</section>
+</section>
+<section id="group-proteomics" class="level2">
+<h2 class="anchored" data-anchor-id="group-proteomics">Proteomics</h2>
+<section id="andromeda-delta" class="level3">
+<h3 class="anchored" data-anchor-id="andromeda-delta">Andromeda delta</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 100 Da · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/Function/SpectrumHandler.cs">Code</a></p>
+</div>
+</div>
+<p>Each MS/MS spectrum is cut into windows of this width, and only the strongest ions of a window are used for the peptide score.</p>
+<p><strong>What to choose.</strong> Keep 100 Da.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>With <span class="math inline">\(q\)</span> = <a href="#andromeda-max-peaks">Andromeda max peaks</a> ions kept per window of this width, the chance of one random hit is <span class="math inline">\(p = q/\text{width}\)</span>. For <span class="math inline">\(n\)</span> theoretical ions, <span class="math inline">\(k\)</span> of them found:</p>
+<p><span class="math display">\[S = -10 \log_{10} \sum_{j=k}^{n} \binom{n}{j} p^{\,j} (1-p)^{\,n-j}\]</span></p>
+</details>
+</section>
+<section id="andromeda-max-peaks" class="level3">
+<h3 class="anchored" data-anchor-id="andromeda-max-peaks">Andromeda max peaks</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 12 ions per window · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/Function/SpectrumHandler.cs">Code</a></p>
+</div>
+</div>
+<p>How many ions are kept in each window.</p>
+<ul>
+<li><strong>Larger:</strong> keeps weak fragments, but random hits become more likely and the score of every peptide falls.</li>
+<li><strong>Smaller:</strong> keeps only the strongest fragments.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The value <span class="math inline">\(q\)</span> in the formula of the <a href="#andromeda-delta">Andromeda delta</a>.</p>
+</details>
+</section>
+<section id="peptide-fdr" class="level3">
+<h3 class="anchored" data-anchor-id="peptide-fdr">False discovery rate for peptide</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 1 % · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Annotation/ProteomeDataAnnotator.cs">Code</a></p>
+</div>
+</div>
+<p>The accepted share of wrong peptides, in percent. Wrong ones are estimated with decoy sequences.</p>
+<p><strong>What to choose.</strong> Keep 1 %.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>In each file the matches are sorted by their error probability. From the point where the decoys exceed this share, the matches become “suggested”. With fewer than 200 matches the limit is not applied.</p>
+</details>
+</section>
+<section id="protein-fdr" class="level3">
+<h3 class="anchored" data-anchor-id="protein-fdr">False discovery rate for protein</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-none">does nothing at present</span> · <strong>Default</strong> 1 % · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier</p>
+</div>
+</div>
+<p>This box does nothing: the number is stored, but no part of the program reads it. Versions after 5.5.261105 do not show it.</p>
+<p><strong>What to choose.</strong> Leave it. Do not report a protein-level limit on the basis of this box.</p>
+</section>
+<section id="peptide-min-mass" class="level3">
+<h3 class="anchored" data-anchor-id="peptide-min-mass">Minimum peptide mass</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 300 Da · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/LibraryHandler.cs">Code</a></p>
+</div>
+</div>
+<p>Lighter peptides are not put into the search list.</p>
+<p><strong>What to choose.</strong> Keep the default. A larger value makes the search a little faster.</p>
+</section>
+<section id="peptide-max-mass" class="level3">
+<h3 class="anchored" data-anchor-id="peptide-max-mass">Max peptide mass</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 4600 Da · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/LibraryHandler.cs">Code</a></p>
+</div>
+</div>
+<p>Heavier peptides are not put into the search list.</p>
+<p><strong>What to choose.</strong> Keep the default.</p>
+</section>
+<section id="peptide-min-length" class="level3">
+<h3 class="anchored" data-anchor-id="peptide-min-length">Minimum peptide length</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 7 amino acids · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/LibraryHandler.cs">Code</a></p>
+</div>
+</div>
+<p>Shorter peptides are not put into the search list. Short peptides occur in many proteins and say little.</p>
+<p><strong>What to choose.</strong> Keep 7 amino acids.</p>
+</section>
+<section id="peptide-ms2-mass-begin" class="level3">
+<h3 class="anchored" data-anchor-id="peptide-ms2-mass-begin">MS2 mass range begin</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 100 Da · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/DataObj/ShotgunProteomicsDB.cs">Code</a></p>
+</div>
+</div>
+<p>The lowest m/z of the theoretical fragments.</p>
+<p><strong>What to choose.</strong> Set it to the lowest m/z that your MS/MS scans record.</p>
+</section>
+<section id="peptide-ms2-mass-end" class="level3">
+<h3 class="anchored" data-anchor-id="peptide-ms2-mass-end">MS2 mass range end</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 1500 Da · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/DataObj/ShotgunProteomicsDB.cs">Code</a></p>
+</div>
+</div>
+<p>The highest m/z of the theoretical fragments.</p>
+<p><strong>What to choose.</strong> Set it to the highest m/z that your MS/MS scans record.</p>
+</section>
+<section id="digestion-enzymes" class="level3">
+<h3 class="anchored" data-anchor-id="digestion-enzymes">Enzyme setting</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> Trypsin/P · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/LibraryHandler.cs">Code</a></p>
+</div>
+</div>
+<p>The enzyme that cut the proteins. It decides where the sequences are cut in the computer.</p>
+<p><strong>What to choose.</strong> Choose the enzyme of your protocol. With a wrong enzyme hardly any peptide is found.</p>
+</section>
+<section id="max-missed-cleavage" class="level3">
+<h3 class="anchored" data-anchor-id="max-missed-cleavage">Max missed cleavage</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 2 sites · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/LibraryHandler.cs">Code</a></p>
+</div>
+</div>
+<p>How many cleavage sites may be left uncut in one peptide.</p>
+<ul>
+<li><strong>Larger:</strong> when the digestion was incomplete. The search list grows quickly.</li>
+<li><strong>Smaller:</strong> for a faster search.</li>
+</ul>
+</section>
+<section id="peptide-modifications" class="level3">
+<h3 class="anchored" data-anchor-id="peptide-modifications">Modification setting</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> the standard list of the program · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/LibraryHandler.cs">Code</a></p>
+</div>
+</div>
+<p>Chemical changes of the amino acids that are searched: fixed ones are always there (such as carbamidomethylated cysteine), variable ones may be there (such as oxidised methionine).</p>
+<p><strong>What to choose.</strong> Take only what your protocol makes likely. Every variable modification multiplies the search list and the chance of wrong hits.</p>
+</section>
+<section id="max-modifications-per-peptide" class="level3">
+<h3 class="anchored" data-anchor-id="max-modifications-per-peptide">Max number of modifications per peptide</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 2 modifications · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Utility/LibraryHandler.cs">Code</a></p>
+</div>
+</div>
+<p>How many variable modifications one peptide may carry.</p>
+<p><strong>What to choose.</strong> Keep 2. A larger number makes the search list much longer.</p>
+</section>
+</section>
+<section id="group-gcms-retention" class="level2">
+<h2 class="anchored" data-anchor-id="group-gcms-retention">GC-MS: retention index</h2>
+<section id="gcms-retention-type" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-retention-type">RI or RT</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> RI · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>retention type</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/CalculateMatchScore.cs">Code</a></p>
+</div>
+</div>
+<p>Chooses whether the retention index (RI) or the retention time is compared with the library.</p>
+<p><strong>What to choose.</strong> RI when you measured alkanes or FAMEs with your samples and the library holds indices. Retention time with a library of your own method. When you have neither, choose retention time and <a href="#gcms-use-retention-for-scoring">compare the spectra only</a>. A new project starts with RI, and <strong>Next</strong> and <strong>Run</strong> stay grey until the <a href="#gcms-ri-index-files">index files</a> are set. This choice is separate from the one for the alignment, <a href="../parameters/alignment-parameters.html#gcms-alignment-index-type">Use RI or RT</a>.</p>
+<p><strong>How to see that it is wrong.</strong> No compound is matched although the spectra fit: the library has no values of this kind, or its scale is another one.</p>
+</section>
+<section id="gcms-ri-compound-type" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-ri-compound-type">Index type</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> Alkanes · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ri compound type</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/CalculateMatchScore.cs">Code</a></p>
+</div>
+</div>
+<p>The standards that define the index: alkanes (Kovats index) or FAMEs (Fiehn index).</p>
+<p><strong>What to choose.</strong> Take the scale of your library. The two scales are very different: Kovats values are around 1000 to 3500, Fiehn values are in the hundred thousands.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The choice also changes the default <a href="#gcms-ri-tolerance">Retention index tolerance</a> (20 or 20 000) and the widest accepted difference (150 or 50 000).</p>
+</details>
+</section>
+<section id="gcms-ri-index-files" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-ri-index-files">Index files</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> empty · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ri index file paths</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/CalculateMatchScore.cs">Code</a></p>
+</div>
+</div>
+<p>For each sample file, the table with the retention times of the standards.</p>
+<p><strong>What to choose.</strong> Give every file the table of its own batch, measured close in time.</p>
+<p><strong>How to see that it is wrong.</strong> The indices of known compounds are shifted in some files only: these files have the wrong table.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Each table is a tab-separated text with one header line and two columns, the number of carbon atoms <span class="math inline">\(c\)</span> and the retention time <span class="math inline">\(t\)</span>. For alkanes, with the standards before and after the peak:</p>
+<p><span class="math display">\[RI = 100\left(c_1 + (c_2 - c_1)\,\frac{t - t_1}{t_2 - t_1}\right)\]</span></p>
+<p>Outside the range of the standards the line through the first and the last one is used. For FAMEs a polynomial through the standards gives the index.</p>
+</details>
+</section>
+</section>
+<section id="group-gcms-library" class="level2">
+<h2 class="anchored" data-anchor-id="group-gcms-library">GC-MS: library search</h2>
+<section id="gcms-msp-file" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-msp-file">MSP file</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> empty · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>msp file path</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/Annotation.cs">Code</a></p>
+</div>
+</div>
+<p>The library of EI spectra in MSP format. No compound gets a name without it.</p>
+<p><strong>What to choose.</strong> Choose a library whose spectra have the same derivatives (such as TMS) and whose retention index has the same scale as yours.</p>
+</section>
+<section id="gcms-ri-tolerance" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-ri-tolerance">Retention index tolerance</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 20 (alkanes) or 20000 (FAMEs) index units · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ri tolerance for msp-based annotation</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/CalculateMatchScore.cs">Code</a></p>
+</div>
+</div>
+<p>How far the retention index may be from the library.</p>
+<ul>
+<li><strong>Larger:</strong> when the library was measured on another column or gradient.</li>
+<li><strong>Smaller:</strong> when it was measured with your own method.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> Compare measured and library index of compounds that you know.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p><span class="math inline">\(S_\text{RI} = \exp(-\frac12(\Delta RI/\tau)^2)\)</span>. Entries within <span class="math inline">\(\tau\)</span> are searched, within <span class="math inline">\(2\tau\)</span> when <a href="#gcms-use-retention-for-filtering">filtering</a> is off. With <a href="#gcms-use-retention-for-scoring">retention scoring</a> a match also needs <span class="math inline">\(|\Delta RI| \le \min(\tau, 150)\)</span> for Kovats and <span class="math inline">\(\min(\tau, 50\,000)\)</span> for Fiehn.</p>
+</details>
+</section>
+<section id="gcms-rt-tolerance" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-rt-tolerance">Retention time tolerance (GC-MS)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 0.5 min · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>rt tolerance for msp-based annotation</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/CalculateMatchScore.cs">Code</a></p>
+</div>
+</div>
+<p>How far the retention time may be from the library, when retention time is used instead of the index.</p>
+<ul>
+<li><strong>Larger:</strong> when the times drift between batches. Very large, for example 1000, when you want to <a href="#gcms-use-retention-for-scoring">compare the spectra only</a>.</li>
+<li><strong>Smaller:</strong> when the library was measured in the same batch.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>As for the <a href="#gcms-ri-tolerance">Retention index tolerance</a>; with retention scoring a match also needs <span class="math inline">\(|\Delta RT| \le \min(\tau,\ 2\text{ min})\)</span>.</p>
+</details>
+</section>
+<section id="gcms-identification-mass-begin" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-identification-mass-begin">m/z range begin (GC-MS)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0 Da · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>mass range begin for msp-based annotation</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/Scoring/MsScanMatching.cs">Code</a></p>
+</div>
+</div>
+<p>EI ions below this m/z are not compared.</p>
+<ul>
+<li><strong>Larger:</strong> when the library starts at a higher m/z than your data, for example 85.</li>
+<li><strong>Smaller:</strong> 0 compares all ions.</li>
+</ul>
+</section>
+<section id="gcms-identification-mass-end" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-identification-mass-end">m/z range end (GC-MS)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 2000 Da · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>mass range end for msp-based annotation</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/Scoring/MsScanMatching.cs">Code</a></p>
+</div>
+</div>
+<p>EI ions above this m/z are not compared.</p>
+<p><strong>What to choose.</strong> Leave it.</p>
+</section>
+<section id="gcms-identification-mz-tolerance" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-identification-mz-tolerance">m/z tolerance (GC-MS)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 0.5 Da · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ms1 tolerance for msp-based annotation</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/Scoring/MsScanMatching.cs">Code</a></p>
+</div>
+</div>
+<p>How far an ion may be from the library ion to count as the same.</p>
+<p><strong>What to choose.</strong> 0.5 for a quadrupole. Set it to about 0.01 yourself for accurate-mass data <strong>and</strong> an accurate-mass library; most EI libraries hold whole-number masses.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The windows of the <a href="#how-a-name-is-given">dot products</a> are ± this value.</p>
+</details>
+</section>
+<section id="gcms-weighted-dot-product-cutoff" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-weighted-dot-product-cutoff">Weighted dot product score cut off (GC-MS)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 700 of 1000 · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>square root of weighted dot product cutoff for msp-based annotation</code> (the key takes a fraction: 0.7, not 700) · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/Scoring/MsScanMatching.cs">Code</a></p>
+</div>
+</div>
+<p>The lowest weighted dot product for an EI match.</p>
+<ul>
+<li><strong>Larger:</strong> to get fewer and safer names.</li>
+<li><strong>Smaller:</strong> to get more names, also more false ones.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>A spectrum match needs all three dot products, 25 % of the library ions and at least 3 matched ions. The last two are fixed and not shown on the page. See the <a href="#how-a-name-is-given">formulas</a>.</p>
+</details>
+</section>
+<section id="gcms-dot-product-cutoff" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-dot-product-cutoff">Dot product score cut off (GC-MS)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 600 of 1000 · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>square root of simple dot product cutoff for msp-based annotation</code> (the key takes a fraction: 0.6, not 600) · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/Scoring/MsScanMatching.cs">Code</a></p>
+</div>
+</div>
+<p>The lowest simple dot product for an EI match.</p>
+<p><strong>What to choose.</strong> Keep the default and work with the <a href="#gcms-identification-score-cutoff">Identification score cut off</a> first.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>See the <a href="#how-a-name-is-given">formulas</a>.</p>
+</details>
+</section>
+<section id="gcms-reverse-dot-product-cutoff" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-reverse-dot-product-cutoff">Reverse dot product score cut off (GC-MS)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 800 of 1000 · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>square root of reverse dot product cutoff for msp-based annotation</code> (the key takes a fraction: 0.8, not 800) · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/Scoring/MsScanMatching.cs">Code</a></p>
+</div>
+</div>
+<p>The lowest reverse dot product for an EI match. It ignores foreign ions in the measured spectrum.</p>
+<p><strong>What to choose.</strong> Keep the default and work with the <a href="#gcms-identification-score-cutoff">Identification score cut off</a> first.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>See the <a href="#how-a-name-is-given">formulas</a>.</p>
+</details>
+</section>
+<section id="gcms-identification-score-cutoff" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-identification-score-cutoff">Identification score cut off</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> 700 of 1000 · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>total score cutoff for msp-based annotation</code> (the key takes a fraction: 0.7, not 700) · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/Scoring/MsScanMatching.cs">Code</a></p>
+</div>
+</div>
+<p>The lowest total score of a match. When the names look wrong, change this limit first.</p>
+<ul>
+<li><strong>Larger:</strong> when wrong names appear among the matches.</li>
+<li><strong>Smaller:</strong> when compounds that you know stay without a match.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> Sort the matches by the score and look at the lowest ones.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p><span class="math display">\[S_\text{EI} = \frac{3 S_\text{weighted} + 2 S_\text{reverse} + S_\text{share}}{6}, \qquad S_\text{total} = 0.6\,S_\text{EI} + 0.4\,S_\text{RI or RT}\]</span></p>
+<p>Without <a href="#gcms-use-retention-for-scoring">retention scoring</a> <span class="math inline">\(S_\text{total} = S_\text{EI}\)</span>. The box takes <span class="math inline">\(1000 \times S_\text{total}\)</span>, and the score must be above it.</p>
+</details>
+</section>
+<section id="gcms-use-retention-for-scoring" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-use-retention-for-scoring">Use retention information for scoring</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> on · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>use retention information for msp-based annotation scoring</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/Scoring/MsScanMatching.cs">Code</a></p>
+</div>
+</div>
+<p>Lets the retention index or time take part in the score, with a weight of 40 %.</p>
+<p><strong>What to choose.</strong> Leave it on when library and samples use the same scale. When the library has another scale or no retention values, compare the spectra only. This takes two things: switch the box off <strong>and</strong> type a very large tolerance, for example 1000 for the <a href="#gcms-rt-tolerance">retention time</a> or 2000000 for the <a href="#gcms-ri-tolerance">retention index</a>, whichever you chose under <a href="#gcms-retention-type">RI or RT</a>. The tolerance limits the <a href="#gcms-use-retention-for-filtering">search</a> even when this box is off, so with the usual value these entries are never compared.</p>
+<p><strong>How to see that it is wrong.</strong> No compound gets a name although the library holds it.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>See the <a href="#gcms-identification-score-cutoff">Identification score cut off</a>. An entry without a retention value counts as −1. It normally lies outside the search window, and it cannot become a match while this box is on.</p>
+</details>
+</section>
+<section id="gcms-use-retention-for-filtering" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-use-retention-for-filtering">Use retention information for filtering</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> off · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>use retention information for msp-based annotation filtering</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/CalculateMatchScore.cs">Code</a></p>
+</div>
+</div>
+<p>Restricts the search to entries within the tolerance.</p>
+<p><strong>What to choose.</strong> Off does not mean that retention is ignored: entries more than twice the tolerance away are still left out. Use a very large tolerance if you want to search the whole library.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Search window: ± <span class="math inline">\(\tau\)</span> when on, ± <span class="math inline">\(2\tau\)</span> when off.</p>
+</details>
+</section>
+<section id="gcms-use-msp-quant-mass" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-use-msp-quant-mass">Use quant masses defined in MSP format file</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> off · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>replace quant mass by user defined value</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/Annotation.cs">Code</a></p>
+</div>
+</div>
+<p>Quantifies a matched compound at the ion that the library names (the field QUANTMASS), when that ion is in the spectrum.</p>
+<p><strong>What to choose.</strong> Switch it on when your library holds well chosen quantification ions. It makes results of different studies easier to compare.</p>
+</section>
+<section id="gcms-only-top-hit" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-only-top-hit">Only report the top hit</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> on · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>only report top hit for msp-based annotation</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/Annotation.cs">Code</a></p>
+</div>
+</div>
+<p>When two peaks of one file match the same compound, only the better one keeps the match.</p>
+<p><strong>What to choose.</strong> Leave it on for a clean list. Switch it off when you look for isomers, which have nearly the same EI spectrum and share a name.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/systemsomicslab\.github\.io\/msdial5tutorial\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

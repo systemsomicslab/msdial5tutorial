@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="What counts as a peak: height, width, smoothing, cleanup.">
+
+<title>Peak detection – MS-DIAL 5 tutorial</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a3e212a3e88ec142cac90d7a5c41b7af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">MS-DIAL 5 tutorial</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../lipidomics.html"> 
+<span class="menu-text">Lipidomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../metabolomics.html"> 
+<span class="menu-text">Metabolomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../proteomics.html"> 
+<span class="menu-text">Proteomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../imaging.html"> 
+<span class="menu-text">Mass spectrometry imaging</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../consoleapp.html"> 
+<span class="menu-text">Console app</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../galaxy.html"> 
+<span class="menu-text">Console app in Galaxy</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../parameters/index.html"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-utilities" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Utilities</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-utilities">    
+        <li>
+    <a class="dropdown-item" href="../utils.html">
+ <span class="dropdown-text">Other utilities</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../duplicate_alignment_spotfeature.html">
+ <span class="dropdown-text">Duplicate alignment spot feature to separate isomers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Determining MS data types.html">
+ <span class="dropdown-text">Determining Mass Spectrometry (MS) Data Types in MS-Dial: Centroid or Profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Determine the optimal minimum peak height.html">
+ <span class="dropdown-text">Determining optimal minimum peak height</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Explanation on each parameter of MS-Dial 5.html">
+ <span class="dropdown-text">Tutorial on MS-Dial 5</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#how-a-peak-is-found" id="toc-how-a-peak-is-found" class="nav-link active" data-scroll-target="#how-a-peak-is-found">How MS-DIAL finds a peak</a></li>
+  <li><a href="#group-main" id="toc-group-main" class="nav-link" data-scroll-target="#group-main">Main settings</a>
+  <ul class="collapse">
+  <li><a href="#minimum-peak-height" id="toc-minimum-peak-height" class="nav-link" data-scroll-target="#minimum-peak-height">Minimum peak height</a></li>
+  <li><a href="#mass-slice-width" id="toc-mass-slice-width" class="nav-link" data-scroll-target="#mass-slice-width">Mass slice width</a></li>
+  <li><a href="#gcms-accuracy-type" id="toc-gcms-accuracy-type" class="nav-link" data-scroll-target="#gcms-accuracy-type">Accurate MS (GC-MS)</a></li>
+  </ul></li>
+  <li><a href="#group-advanced" id="toc-group-advanced" class="nav-link" data-scroll-target="#group-advanced">Smoothing and peak width</a>
+  <ul class="collapse">
+  <li><a href="#smoothing-method" id="toc-smoothing-method" class="nav-link" data-scroll-target="#smoothing-method">Smoothing method</a></li>
+  <li><a href="#smoothing-level" id="toc-smoothing-level" class="nav-link" data-scroll-target="#smoothing-level">Smoothing level</a></li>
+  <li><a href="#minimum-peak-width" id="toc-minimum-peak-width" class="nav-link" data-scroll-target="#minimum-peak-width">Minimum peak width</a></li>
+  <li><a href="#gcms-average-peak-width" id="toc-gcms-average-peak-width" class="nav-link" data-scroll-target="#gcms-average-peak-width">Average peak width (GC-MS)</a></li>
+  </ul></li>
+  <li><a href="#group-tail-spikes" id="toc-group-tail-spikes" class="nav-link" data-scroll-target="#group-tail-spikes">Peak cleanup: spikes on tails</a>
+  <ul class="collapse">
+  <li><a href="#remove-tail-spikes" id="toc-remove-tail-spikes" class="nav-link" data-scroll-target="#remove-tail-spikes">Remove small spike peaks on unresolved tails</a></li>
+  <li><a href="#tail-spike-preset" id="toc-tail-spike-preset" class="nav-link" data-scroll-target="#tail-spike-preset">Preset</a></li>
+  <li><a href="#tail-spike-max-height" id="toc-tail-spike-max-height" class="nav-link" data-scroll-target="#tail-spike-max-height">Maximum height (of the larger peak)</a></li>
+  <li><a href="#tail-spike-max-prominence" id="toc-tail-spike-max-prominence" class="nav-link" data-scroll-target="#tail-spike-max-prominence">Maximum prominence (of the spike’s height)</a></li>
+  <li><a href="#tail-spike-max-width" id="toc-tail-spike-max-width" class="nav-link" data-scroll-target="#tail-spike-max-width">Maximum width (of the larger peak’s width)</a></li>
+  <li><a href="#tail-spike-max-distance" id="toc-tail-spike-max-distance" class="nav-link" data-scroll-target="#tail-spike-max-distance">Maximum distance (from the larger peak)</a></li>
+  <li><a href="#tail-spike-min-decline" id="toc-tail-spike-min-decline" class="nav-link" data-scroll-target="#tail-spike-min-decline">Minimum decline before the spike (of its height)</a></li>
+  <li><a href="#tail-spike-min-raw-support" id="toc-tail-spike-min-raw-support" class="nav-link" data-scroll-target="#tail-spike-min-raw-support">Keep when the raw signal stands out by</a></li>
+  </ul></li>
+  <li><a href="#group-ladder" id="toc-group-ladder" class="nav-link" data-scroll-target="#group-ladder">Peak cleanup: ladder noise</a>
+  <ul class="collapse">
+  <li><a href="#remove-ladder-noise" id="toc-remove-ladder-noise" class="nav-link" data-scroll-target="#remove-ladder-noise">Remove ladder noise (many small peaks at one m/z)</a></li>
+  <li><a href="#ladder-min-ripple-ratio" id="toc-ladder-min-ripple-ratio" class="nav-link" data-scroll-target="#ladder-min-ripple-ratio">Keep when larger than the ripples by</a></li>
+  <li><a href="#ladder-max-prominence" id="toc-ladder-max-prominence" class="nav-link" data-scroll-target="#ladder-max-prominence">Maximum prominence (of the peak’s height)</a></li>
+  <li><a href="#ladder-ripple-window" id="toc-ladder-ripple-window" class="nav-link" data-scroll-target="#ladder-ripple-window">Ripple window (on each side)</a></li>
+  <li><a href="#ladder-min-ripples" id="toc-ladder-min-ripples" class="nav-link" data-scroll-target="#ladder-min-ripples">Minimum number of ripples</a></li>
+  <li><a href="#remove-regular-ladders" id="toc-remove-regular-ladders" class="nav-link" data-scroll-target="#remove-regular-ladders">Also remove regular ladders (equally spaced peaks)</a></li>
+  <li><a href="#regular-ladder-min-peaks" id="toc-regular-ladder-min-peaks" class="nav-link" data-scroll-target="#regular-ladder-min-peaks">Minimum number of peaks in the run</a></li>
+  <li><a href="#regular-ladder-max-spacing-variation" id="toc-regular-ladder-max-spacing-variation" class="nav-link" data-scroll-target="#regular-ladder-max-spacing-variation">Maximum spacing variation</a></li>
+  </ul></li>
+  <li><a href="#group-exclusion" id="toc-group-exclusion" class="nav-link" data-scroll-target="#group-exclusion">Exclusion list</a>
+  <ul class="collapse">
+  <li><a href="#exclusion-mass-list" id="toc-exclusion-mass-list" class="nav-link" data-scroll-target="#exclusion-mass-list">Exclusion mass list</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Peak detection</h1>
+</div>
+
+<div>
+  <div class="description">
+    What counts as a peak: height, width, smoothing, cleanup.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page of the settings window decides what counts as a peak. Usually you set one number here, <a href="#minimum-peak-height">Minimum peak height</a>, and leave the rest alone.</p>
+<section id="how-a-peak-is-found" class="level2">
+<h2 class="anchored" data-anchor-id="how-a-peak-is-found">How MS-DIAL finds a peak</h2>
+<ol type="1">
+<li>The m/z axis is cut into narrow slices, and each slice gives one chromatogram (<a href="#mass-slice-width">Mass slice width</a>).</li>
+<li>The chromatogram is smoothed (<a href="#smoothing-method">Smoothing method</a>, <a href="#smoothing-level">Smoothing level</a>).</li>
+<li>A peak starts where the smoothed signal begins to climb and ends where it has stopped falling.</li>
+<li>A peak that is too low, too narrow or no better than the noise is dropped (<a href="#minimum-peak-height">Minimum peak height</a>, <a href="#minimum-peak-width">Minimum peak width</a>).</li>
+<li>For every peak that is left, a second chromatogram is made at its own m/z ± the <a href="../parameters/data-collection.html#ms1-tolerance">MS1 tolerance</a>. The height, the area and the final edges come from this second one.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/parameters/peak-height.svg" class="img-fluid figure-img" alt="A chromatogram peak with its left and right edge, the height above the higher edge and the number of scans between the edges."></p>
+<figcaption>A peak on a smoothed chromatogram. Invented data.</figcaption>
+</figure>
+</div>
+<details class="maths">
+<summary>
+The maths: the edges, the noise and S/N
+</summary>
+<p><strong>Edges.</strong> <span class="math inline">\(x_i\)</span> is the smoothed intensity of scan <span class="math inline">\(i\)</span>, smoothed twice more at level 1 for this step only. The slope and the curvature are taken over five scans:</p>
+<p><span class="math display">\[D_i = \frac{-2x_{i-2} - x_{i-1} + x_{i+1} + 2x_{i+2}}{10}, \qquad C_i = \frac{2x_{i-2} - x_{i-1} - 2x_i - x_{i+1} + 2x_{i+2}}{14}\]</span></p>
+<p><span class="math inline">\(D_\text{noise}\)</span> is the median of all <span class="math inline">\(|D_i|\)</span> that are below 5 % of the largest one. A peak starts when <span class="math inline">\(D_i &gt; 2D_\text{noise}\)</span> in two consecutive scans. The top is where <span class="math inline">\(D_i\)</span> changes its sign and <span class="math inline">\(C_i\)</span> is clearly negative. The right edge is where the fall has ended, <span class="math inline">\(D_i &gt; -2D_\text{noise}\)</span>, or where the signal rises again. A peak that is still open 20 scans after its top is cut at the first local minimum.</p>
+<p><strong>Noise of a chromatogram.</strong> The baseline is the smoothed trace, smoothed again at level 20. What lies above the baseline is cut into pieces of 50 scans; <span class="math inline">\(N\)</span> is the median of (largest − smallest value) of these pieces. With fewer than 10 usable pieces <span class="math inline">\(N\)</span> is 0.</p>
+<p><strong>Tests.</strong> With <span class="math inline">\(I_\text{top}\)</span>, <span class="math inline">\(I_\text{low}\)</span> and <span class="math inline">\(I_\text{high}\)</span> for the top, the lower edge and the higher edge, a peak stays when</p>
+<p><span class="math display">\[I_\text{top} - I_\text{high} \ge \text{minimum peak height}, \qquad I_\text{top} - I_\text{low} \ge 3N, \qquad I_\text{top} - I_\text{high} \ge 4A\]</span></p>
+<p><span class="math inline">\(A\)</span> is the typical step between two neighbouring scans (the median of the steps below 5 % of the largest step). A peak among many spikes is dropped as well. A spike is a rise and fall whose height, from valley to top, is more than two thirds of <span class="math inline">\(I_\text{top} - I_\text{low}\)</span>. 15 of them in the 50 scans before and the 50 scans after the peak together are too many (4 in ion mobility data without LC).</p>
+<p><strong>Reported values.</strong> Height = <span class="math inline">\(I_\text{top}\)</span> of the second chromatogram, counted from zero. Area = sum of the trapezoids between the edges × 60, so its unit is intensity × seconds.</p>
+<p><span class="math display">\[S/N = \frac{I_\text{top} - I_\text{low}}{\max(1, N)}\]</span></p>
+</details>
+</section>
+<section id="group-main" class="level2">
+<h2 class="anchored" data-anchor-id="group-main">Main settings</h2>
+<section id="minimum-peak-height" class="level3">
+<h3 class="anchored" data-anchor-id="minimum-peak-height">Minimum peak height</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> 1000 (intensity) (ion mobility without LC: 100) · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>minimum peak height</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Components/ChromatogramGlobalProperty_temp2.cs">Code</a></p>
+</div>
+</div>
+<p>The lowest peak that you want to keep, measured from the edges of the peak to its top, not from zero. No other setting changes the number of peaks and the run time as much. Counts differ a hundredfold between instruments, so the default cannot fit all. Values around 1000 are common for a Q-TOF, and 10 000 or more for an Orbitrap. In imaging the peaks are found in the sum of all pixels, so there the right value grows with the size of the image.</p>
+<ul>
+<li><strong>Larger:</strong> when most peaks look like noise, when a file has many more peaks than you expect, or when the run takes too long.</li>
+<li><strong>Smaller:</strong> when compounds that you can see in the raw data are missing from the peak list.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> Look at the weakest peaks in the peak list. If they are clearly real, the value is too high; if you would never call them peaks, it is too low. In many studies 3000 to 5000 peaks in one file are reasonable; <a href="../Determine the optimal minimum peak height.html">this tutorial</a> shows how to find the value with the RawDataViewer.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>First pass, on the slice chromatogram: top − higher edge ≥ the value. Second pass, at the m/z of the peak: top − lower edge ≥ the value.</p>
+<p>The value is used in two more places. In DIA data, the chromatograms of the product ions have to pass the same limit before they can serve as a model in the <a href="../parameters/spectrum-deconvolution.html">deconvolution</a>. In LC-ion mobility data, mobility peaks have to pass a quarter of it.</p>
+</details>
+</section>
+<section id="mass-slice-width" class="level3">
+<h3 class="anchored" data-anchor-id="mass-slice-width">Mass slice width</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 0.1 Da (GC-MS with nominal mass: 1 (fixed)) · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>mass slice width</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs">Code</a></p>
+</div>
+</div>
+<p>The step in m/z with which MS-DIAL walks through the data when it looks for peaks. It is a search grid only: the final height and area come from the <a href="../parameters/data-collection.html#ms1-tolerance">MS1 tolerance</a>. The default suits all common high-resolution instruments.</p>
+<ul>
+<li><strong>Larger:</strong> hardly ever. The run gets faster, but a small peak next to a large one of nearly the same m/z is lost.</li>
+<li><strong>Smaller:</strong> 0.05 is often used for Orbitrap data. It helps when you miss a weak compound whose m/z is close to a strong one, but the run takes about twice as long.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> In the raw data you see two compounds less than 0.1 apart at the same retention time, and only the stronger one is in the peak list.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Slice <span class="math inline">\(k\)</span> sums all ions with <span class="math inline">\(|m/z - (m_0 + kw)| \le w\)</span>, where <span class="math inline">\(w\)</span> is this setting and <span class="math inline">\(m_0\)</span> the lowest m/z of the file or of the <a href="../parameters/data-collection.html#ms1-mass-range-begin">MS1 mass range</a>. Neighbouring slices overlap by half, so every ion lies in two of them.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/parameters/mass-slices.svg" class="img-fluid figure-img" alt="Six overlapping m/z slices; an ion at m/z 300.23 lies in two of them."></p>
+<figcaption>Slices of a width of 0.1. Invented data.</figcaption>
+</figure>
+</div>
+<p>A peak that is found in two neighbouring slices is kept once, the higher one, when the two m/z differ by <span class="math inline">\(w/2\)</span> or less and the tops lie within a quarter of the summed peak widths (at most 0.03 min). Nominal-mass GC-MS data always use a step of 1 with ± 0.5.</p>
+</details>
+</section>
+<section id="gcms-accuracy-type" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-accuracy-type">Accurate MS (GC-MS)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> off (nominal mass) · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>accuracy type</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs">Code</a></p>
+</div>
+</div>
+<p>Tells whether the EI spectra have accurate masses. Leave it unchecked for a quadrupole and check it for a TOF or an Orbitrap.</p>
+<p><strong>What to choose.</strong> It is a property of your instrument. Unchecked, all m/z are rounded to whole numbers and the slices are 1 Da wide. Checked, the <a href="#mass-slice-width">Mass slice width</a> and the <a href="../parameters/data-collection.html#ms1-tolerance">MS1 tolerance</a> are used as typed.</p>
+<p><strong>How to see that it is wrong.</strong> Accurate-mass data show whole-number quantification masses. Then the box should have been checked.</p>
+</section>
+</section>
+<section id="group-advanced" class="level2">
+<h2 class="anchored" data-anchor-id="group-advanced">Smoothing and peak width</h2>
+<section id="smoothing-method" class="level3">
+<h3 class="anchored" data-anchor-id="smoothing-method">Smoothing method</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> Linear weighted moving average · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>smoothing method</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/ChromSmoothing/Smoothing.cs">Code</a></p>
+</div>
+</div>
+<p>How the noise between neighbouring scans is averaged out before peaks are searched. Heights and areas are read from the smoothed curve. The default is a good choice for nearly all data.</p>
+<p><strong>What to choose.</strong> Keep the linear weighted moving average. The time-based version is worth a try when the time between two MS1 scans changes a lot, as in data-dependent acquisition with many MS/MS scans. The settings window does not offer it for GC-MS.</p>
+<p><strong>How to see that it is wrong.</strong> The smoothed curve in the peak viewer does not follow the points: tops are cut off, or single scans still stick out.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p><span class="math inline">\(L\)</span> is the <a href="#smoothing-level">Smoothing level</a>, <span class="math inline">\(x_i\)</span> the measured and <span class="math inline">\(y_i\)</span> the smoothed intensity of scan <span class="math inline">\(i\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th><span class="math inline">\(y_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linear weighted moving average</td>
+<td><span class="math inline">\(\sum_{j=-L}^{L} \dfrac{L+1-\lvert j\rvert}{(L+1)^2}\, x_{i+j}\)</span></td>
+</tr>
+<tr class="even">
+<td>Simple moving average</td>
+<td><span class="math inline">\(\dfrac{1}{2L+1}\sum_{j=-L}^{L} x_{i+j}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Savitzky-Golay</td>
+<td><span class="math inline">\(\sum_{j=-L}^{L} \dfrac{3\,(3n^2-7-20j^2)}{4n\,(n^2-4)}\, x_{i+j}\)</span> with <span class="math inline">\(n = 2L+1\)</span></td>
+</tr>
+<tr class="even">
+<td>Binomial</td>
+<td><span class="math inline">\(\sum_{j=-L}^{L} \dfrac{1}{2^{2L}}\dbinom{2L}{L+j}\, x_{i+j}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Time-based linear weighted</td>
+<td><span class="math inline">\(\dfrac{\sum_k w_k x_k}{\sum_k w_k}\)</span> with <span class="math inline">\(w_k = \max\left(0,\; L+1-\lvert t_i-t_k\rvert / \bar{t}\right)\)</span> and <span class="math inline">\(\bar{t}\)</span> the mean time between two scans</td>
+</tr>
+</tbody>
+</table>
+<p>At the ends of the chromatogram a missing neighbour is replaced by <span class="math inline">\(x_i\)</span> itself.</p>
+</details>
+</section>
+<section id="smoothing-level" class="level3">
+<h3 class="anchored" data-anchor-id="smoothing-level">Smoothing level</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 3 scans on each side · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>smoothing level</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/ChromSmoothing/Smoothing.cs">Code</a></p>
+</div>
+</div>
+<p>How many scans on each side are averaged. The default, 3, averages 7 scans.</p>
+<ul>
+<li><strong>Larger:</strong> when single peaks are split in two by noise and your peaks have 20 scans or more.</li>
+<li><strong>Smaller:</strong> when your peaks are narrow (fewer than about 10 scans). Too much smoothing makes them lower and wider and melts neighbours into one.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> The smoothed curve stays clearly below the measured points at the top of narrow peaks (too large), or one peak gets two or three entries (too small).</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>See the table at <a href="#smoothing-method">Smoothing method</a>. Because a narrow peak gets lower, a large level also pushes weak narrow peaks below the <a href="#minimum-peak-height">Minimum peak height</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/parameters/smoothing.svg" class="img-fluid figure-img" alt="A narrow and a broad peak at smoothing level 1, 3 and 8. The narrow peak loses more than half of its height at level 8."></p>
+<figcaption>The same data with three levels, linear weighted moving average. Invented data.</figcaption>
+</figure>
+</div>
+</details>
+</section>
+<section id="minimum-peak-width" class="level3">
+<h3 class="anchored" data-anchor-id="minimum-peak-width">Minimum peak width</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 5 scans (GC-MS: 20 (fixed)) · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>minimum peak width</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Components/ChromatogramGlobalProperty_temp2.cs">Code</a></p>
+</div>
+</div>
+<p>The smallest number of MS1 scans that a peak must have between its two edges. It removes spikes that last only one or two scans.</p>
+<ul>
+<li><strong>Larger:</strong> when many spikes are reported as peaks.</li>
+<li><strong>Smaller:</strong> when the gradient is fast or the instrument makes many MS/MS scans between two MS1 scans, so that a real peak has only a few points. 3 is then a sensible value.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> Count the points of a typical real peak in the chromatogram viewer. If good peaks have fewer points than this value, they are being thrown away.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The number of scans from the left to the right edge must reach the value in both passes. After the top the search for the right edge starts only after half of this width (after one scan when the value is 3 or less). In GC-MS the value is 20 and the page does not show it.</p>
+</details>
+</section>
+<section id="gcms-average-peak-width" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-average-peak-width">Average peak width (GC-MS)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 30 scans · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>average peak width</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/MSDec/MSDecHandler.cs">Code</a></p>
+</div>
+</div>
+<p>The typical number of scans of a GC peak. The deconvolution uses it to decide how far from the top a model peak may be cut.</p>
+<ul>
+<li><strong>Larger:</strong> when your peaks are wide, so that a small dent near the top does not cut the model.</li>
+<li><strong>Smaller:</strong> when your peaks are narrow and neighbours elute close together.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> Compounds that elute close to each other share one spectrum (too large), or spectra of single broad peaks are cut into pieces (too small).</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>A model peak is cut at its first local minimum that is more than half of this value away from the top.</p>
+</details>
+</section>
+</section>
+<section id="group-tail-spikes" class="level2">
+<h2 class="anchored" data-anchor-id="group-tail-spikes">Peak cleanup: spikes on tails</h2>
+<p>A strong peak with a long tail often carries small bumps that are reported as peaks. This cleanup, off by default, takes them out after the peak detection. It never changes the peaks that stay.</p>
+<section id="remove-tail-spikes" class="level3">
+<h3 class="anchored" data-anchor-id="remove-tail-spikes">Remove small spike peaks on unresolved tails</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> off · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>remove tailing peak artifacts</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/FinalTailingPeakCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>Removes small bumps on the falling tail of a much larger peak. LC-MS only. What was removed is written to a list beside the results (<code>…mdremovedpeaks.tsv</code>), so you can check it.</p>
+<p><strong>What to choose.</strong> Switch it on when you see rows of tiny peaks behind strong ones. A weak compound that really elutes on such a tail can be lost, so keep the preset at Conservative unless you have looked at the list.</p>
+<p><strong>How to see that it is wrong.</strong> Open the list of removed peaks and look at some of them in the raw data. If real compounds are among them, use a milder preset or switch it off.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/parameters/tail-spike.svg" class="img-fluid figure-img" alt="A large peak with a long tail and a small spike on it, with the heights H and h, the width W, the distance d and the baseline b."></p>
+<figcaption>The quantities of the test. Invented data.</figcaption>
+</figure>
+</div>
+<p><span class="math inline">\(b\)</span> is the lower edge of the larger peak, <span class="math inline">\(H\)</span> its height above <span class="math inline">\(b\)</span> and <span class="math inline">\(W\)</span> its width at half height. <span class="math inline">\(h\)</span> is the height of the small peak above <span class="math inline">\(b\)</span>, and <span class="math inline">\(p\)</span> its prominence: its top minus the lowest point between the two tops. The small peak is removed only when <strong>all</strong> of these hold:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(h \le a H\)</span></td>
+<td><span class="math inline">\(a\)</span>: <a href="#tail-spike-max-height">Maximum height (of the larger peak)</a></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(p \le r\,h\)</span></td>
+<td><span class="math inline">\(r\)</span>: <a href="#tail-spike-max-prominence">Maximum prominence (of the spike’s height)</a></td>
+</tr>
+<tr class="odd">
+<td>width at half of <span class="math inline">\(p\)</span> <span class="math inline">\(\le w W\)</span></td>
+<td><span class="math inline">\(w\)</span>: <a href="#tail-spike-max-width">Maximum width (of the larger peak’s width)</a></td>
+</tr>
+<tr class="even">
+<td>distance of the tops <span class="math inline">\(\le d\,W\)</span></td>
+<td><span class="math inline">\(d\)</span>: <a href="#tail-spike-max-distance">Maximum distance (from the larger peak)</a></td>
+</tr>
+<tr class="odd">
+<td>mean of the first third − mean of the last third of the trace before it <span class="math inline">\(\ge m\,h\)</span></td>
+<td><span class="math inline">\(m\)</span>: <a href="#tail-spike-min-decline">Minimum decline before the spike (of its height)</a></td>
+</tr>
+<tr class="even">
+<td>rise in the raw, unsmoothed data <span class="math inline">\(&lt; s\,\sigma\)</span></td>
+<td><span class="math inline">\(s\)</span>: <a href="#tail-spike-min-raw-support">Keep when the raw signal stands out by</a></td>
+</tr>
+<tr class="odd">
+<td>the trace does not return to <span class="math inline">\(b\)</span> between the two tops</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>The rise in the raw data is the median of the three scans at the top of the small peak minus the lowest point between the two tops. <span class="math inline">\(\sigma\)</span> is the local noise: 1.4826 × the median absolute deviation of raw − smoothed within one <span class="math inline">\(W\)</span> on each side. With fewer than 12 points there the small peak is kept.</p>
+</details>
+</section>
+<section id="tail-spike-preset" class="level3">
+<h3 class="anchored" data-anchor-id="tail-spike-preset">Preset</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> Conservative · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>tailing peak cleanup strength</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/TailingPeakCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>Fills the six numbers below in one go.</p>
+<p><strong>What to choose.</strong> Conservative removes the fewest peaks. Balanced and Strong also take larger, wider and more distant bumps. When you change a single number, the preset shows Custom.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Preset</th>
+<th style="text-align: right;">Height</th>
+<th style="text-align: right;">Prominence</th>
+<th style="text-align: right;">Width</th>
+<th style="text-align: right;">Distance</th>
+<th style="text-align: right;">Decline</th>
+<th style="text-align: right;">Raw signal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Conservative</td>
+<td style="text-align: right;">20 %</td>
+<td style="text-align: right;">20 %</td>
+<td style="text-align: right;">50 %</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10 %</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td>Balanced</td>
+<td style="text-align: right;">30 %</td>
+<td style="text-align: right;">40 %</td>
+<td style="text-align: right;">100 %</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8 %</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td>Strong</td>
+<td style="text-align: right;">50 %</td>
+<td style="text-align: right;">60 %</td>
+<td style="text-align: right;">150 %</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4 %</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+</details>
+</section>
+<section id="tail-spike-max-height" class="level3">
+<h3 class="anchored" data-anchor-id="tail-spike-max-height">Maximum height (of the larger peak)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 20 % · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>tailing peak maximum height</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/TailingPeakCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>A bump is removed only when it is lower than this share of the larger peak.</p>
+<ul>
+<li><strong>Larger:</strong> to remove taller bumps too.</li>
+<li><strong>Smaller:</strong> to keep every peak that is more than a few percent of its large neighbour.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The value <span class="math inline">\(a\)</span> in the <a href="#remove-tail-spikes">test of tail spikes</a>.</p>
+</details>
+</section>
+<section id="tail-spike-max-prominence" class="level3">
+<h3 class="anchored" data-anchor-id="tail-spike-max-prominence">Maximum prominence (of the spike’s height)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 20 % · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>tailing peak maximum prominence</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/TailingPeakCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>A bump is removed only when it rises above the valley before it by less than this share of its own height. A well separated peak rises by nearly 100 %.</p>
+<ul>
+<li><strong>Larger:</strong> to remove bumps that are better separated from the tail.</li>
+<li><strong>Smaller:</strong> to remove only the flattest ones.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The value <span class="math inline">\(r\)</span> in the <a href="#remove-tail-spikes">test of tail spikes</a>.</p>
+</details>
+</section>
+<section id="tail-spike-max-width" class="level3">
+<h3 class="anchored" data-anchor-id="tail-spike-max-width">Maximum width (of the larger peak’s width)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 50 % · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>tailing peak maximum width</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/TailingPeakCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>A bump is removed only when it is narrower than this share of the width of the larger peak. Spikes are narrow; real compounds usually have about the width of their neighbours.</p>
+<ul>
+<li><strong>Larger:</strong> to remove wide bumps too.</li>
+<li><strong>Smaller:</strong> to remove only sharp spikes.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The value <span class="math inline">\(w\)</span> in the <a href="#remove-tail-spikes">test of tail spikes</a>.</p>
+</details>
+</section>
+<section id="tail-spike-max-distance" class="level3">
+<h3 class="anchored" data-anchor-id="tail-spike-max-distance">Maximum distance (from the larger peak)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 6 × the peak width · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>tailing peak maximum distance</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/TailingPeakCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>How far behind the large peak a bump may lie, counted in widths of the large peak.</p>
+<ul>
+<li><strong>Larger:</strong> when the tail is very long.</li>
+<li><strong>Smaller:</strong> to look only at the first part of the tail.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The value <span class="math inline">\(d\)</span> in the <a href="#remove-tail-spikes">test of tail spikes</a>.</p>
+</details>
+</section>
+<section id="tail-spike-min-decline" class="level3">
+<h3 class="anchored" data-anchor-id="tail-spike-min-decline">Minimum decline before the spike (of its height)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 10 % · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>tailing peak minimum decline</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/TailingPeakCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>The signal must still be falling before the bump; this is how the program knows that it lies on a tail.</p>
+<ul>
+<li><strong>Larger:</strong> to remove fewer bumps, only those on a steep tail.</li>
+<li><strong>Smaller:</strong> to include bumps on a nearly flat tail.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The value <span class="math inline">\(m\)</span> in the <a href="#remove-tail-spikes">test of tail spikes</a>.</p>
+</details>
+</section>
+<section id="tail-spike-min-raw-support" class="level3">
+<h3 class="anchored" data-anchor-id="tail-spike-min-raw-support">Keep when the raw signal stands out by</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 3 × the noise · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>tailing peak minimum raw support</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/TailingPeakCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>Protects real small peaks: a bump that stands out clearly in the raw, unsmoothed signal is kept.</p>
+<ul>
+<li><strong>Larger:</strong> to remove more bumps.</li>
+<li><strong>Smaller:</strong> to keep more of them.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The value <span class="math inline">\(s\)</span> in the <a href="#remove-tail-spikes">test of tail spikes</a>.</p>
+</details>
+</section>
+</section>
+<section id="group-ladder" class="level2">
+<h2 class="anchored" data-anchor-id="group-ladder">Peak cleanup: ladder noise</h2>
+<p>At some m/z the background goes up and down through the whole run and gives dozens of small peaks, like the rungs of a ladder. This cleanup, off by default, removes them. A second step works on the <a href="../parameters/alignment-parameters.html#remove-ladder-noise-at-alignment">aligned table</a>.</p>
+<section id="remove-ladder-noise" class="level3">
+<h3 class="anchored" data-anchor-id="remove-ladder-noise">Remove ladder noise (many small peaks at one m/z)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> off · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>remove ladder noise</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs">Code</a></p>
+</div>
+</div>
+<p>Removes small peaks that have many equals at the same m/z. LC-MS only. The removed peaks are written to a list beside the results.</p>
+<p><strong>What to choose.</strong> Switch it on when the peak list holds long rows of peaks with one m/z and changing retention times. A real peak that is clearly larger than the ripples around it is kept.</p>
+<p><strong>How to see that it is wrong.</strong> Sort the peak list by m/z. Many entries with the same m/z mean that ladder noise is still there. Missing small peaks at a noisy m/z mean that the test is too strict; look at the list of removed peaks.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/parameters/ladder-noise.svg" class="img-fluid figure-img" alt="A trace with about twenty small ripples and one tall peak, which is kept."></p>
+<figcaption>Ripples and a real peak. Invented data.</figcaption>
+</figure>
+</div>
+<p>The prominence <span class="math inline">\(p\)</span> of a peak is its height above the higher of the two valleys beside it (the lowest point on each side before the trace rises above the top). Ripples are the maxima within the <a href="#ladder-ripple-window">window</a> whose prominence is less than <span class="math inline">\(q\)</span> times their own height; the maxima between the edges of the peak itself do not count. Let <span class="math inline">\(p_n\)</span> be the <span class="math inline">\(n\)</span>-th largest ripple, <span class="math inline">\(n\)</span> = <a href="#ladder-min-ripples">Minimum number of ripples</a>. The peak is removed when</p>
+<p><span class="math display">\[p &lt; q\,I_\text{top} \quad\text{and}\quad p &lt; k\,p_n\]</span></p>
+<p>with <span class="math inline">\(q\)</span> = <a href="#ladder-max-prominence">Maximum prominence (of the peak’s height)</a> and <span class="math inline">\(k\)</span> = <a href="#ladder-min-ripple-ratio">Keep when larger than the ripples by</a>. When such a peak is the highest point of a broad peak that nothing else in the list stands for, it is kept.</p>
+</details>
+</section>
+<section id="ladder-min-ripple-ratio" class="level3">
+<h3 class="anchored" data-anchor-id="ladder-min-ripple-ratio">Keep when larger than the ripples by</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 2.5 × · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ladder noise minimum ratio to ripples</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/LadderNoiseCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>How many times larger than the ripples around it a peak must be to stay.</p>
+<ul>
+<li><strong>Larger:</strong> to remove more peaks.</li>
+<li><strong>Smaller:</strong> to remove only peaks of the same size as the ripples.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The value <span class="math inline">\(k\)</span> in the <a href="#remove-ladder-noise">ladder test</a>.</p>
+</details>
+</section>
+<section id="ladder-max-prominence" class="level3">
+<h3 class="anchored" data-anchor-id="ladder-max-prominence">Maximum prominence (of the peak’s height)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 30 % · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ladder noise maximum prominence</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/LadderNoiseCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>Only peaks that rise by less than this share of their height can be removed. A peak that stands on a low baseline is never touched.</p>
+<ul>
+<li><strong>Larger:</strong> to test better separated peaks as well.</li>
+<li><strong>Smaller:</strong> to test only shallow ones.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The value <span class="math inline">\(q\)</span> in the <a href="#remove-ladder-noise">ladder test</a>. It is also the limit below which a maximum counts as a ripple.</p>
+</details>
+</section>
+<section id="ladder-ripple-window" class="level3">
+<h3 class="anchored" data-anchor-id="ladder-ripple-window">Ripple window (on each side)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 120 MS1 scans · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ladder noise ripple window</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/LadderNoiseCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>How many MS1 scans on each side are searched for ripples.</p>
+<ul>
+<li><strong>Larger:</strong> when the ripples are far apart.</li>
+<li><strong>Smaller:</strong> when the noise appears only in a part of the run.</li>
+</ul>
+</section>
+<section id="ladder-min-ripples" class="level3">
+<h3 class="anchored" data-anchor-id="ladder-min-ripples">Minimum number of ripples</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 5 peaks · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ladder noise minimum ripples</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/LadderNoiseCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>With fewer ripples than this in the window, nothing is removed.</p>
+<ul>
+<li><strong>Larger:</strong> to be more careful.</li>
+<li><strong>Smaller:</strong> to act on short rows of ripples.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The value <span class="math inline">\(n\)</span> in the <a href="#remove-ladder-noise">ladder test</a>.</p>
+</details>
+</section>
+<section id="remove-regular-ladders" class="level3">
+<h3 class="anchored" data-anchor-id="remove-regular-ladders">Also remove regular ladders (equally spaced peaks)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> on · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>remove regular ladders</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/LadderNoiseCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>Also removes long runs of equally spaced peaks of similar size, even when each of them is well separated. Such regular runs come from pumps, sprays or electronics, not from compounds.</p>
+<p><strong>What to choose.</strong> Leave it on when the ladder cleanup is on.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>A run of at least <a href="#regular-ladder-min-peaks">Minimum number of peaks in the run</a> peaks whose prominences lie within a factor of 3, and whose spacing varies by less than the <a href="#regular-ladder-max-spacing-variation">limit</a>:</p>
+<p><span class="math display">\[\frac{\text{standard deviation of the gaps}}{\text{mean gap}} &lt; \text{limit}\]</span></p>
+<p>Only peaks with <span class="math inline">\(p &lt; 0.95\,I_\text{top}\)</span> are removed.</p>
+</details>
+</section>
+<section id="regular-ladder-min-peaks" class="level3">
+<h3 class="anchored" data-anchor-id="regular-ladder-min-peaks">Minimum number of peaks in the run</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 9 peaks · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>regular ladder minimum peaks</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/LadderNoiseCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>The length of an equally spaced run before it counts as a ladder.</p>
+<ul>
+<li><strong>Larger:</strong> to be more careful.</li>
+<li><strong>Smaller:</strong> to catch short ladders.</li>
+</ul>
+</section>
+<section id="regular-ladder-max-spacing-variation" class="level3">
+<h3 class="anchored" data-anchor-id="regular-ladder-max-spacing-variation">Maximum spacing variation</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 10 % · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>regular ladder maximum spacing variation</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/Common/CommonStandard/Algorithm/PeakPick/LadderNoiseCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>How equal the spacing must be.</p>
+<ul>
+<li><strong>Larger:</strong> to accept less regular runs.</li>
+<li><strong>Smaller:</strong> to accept only nearly perfect ones.</li>
+</ul>
+</section>
+</section>
+<section id="group-exclusion" class="level2">
+<h2 class="anchored" data-anchor-id="group-exclusion">Exclusion list</h2>
+<section id="exclusion-mass-list" class="level3">
+<h3 class="anchored" data-anchor-id="exclusion-mass-list">Exclusion mass list</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> empty Da · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>exclude mass list</code> (written as 149:0.5; 207:0.5) · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/PeakSpottingCore.cs">Code</a></p>
+</div>
+</div>
+<p>m/z values that are never reported as peaks, each with its own tolerance. Use it for known background ions and lock-mass ions.</p>
+<p><strong>What to choose.</strong> Add an entry when one background ion fills the peak list. A real compound with the same m/z is lost too, at every retention time.</p>
+<p><strong>How to see that it is wrong.</strong> A compound that you expect is missing and its m/z is close to an entry of the list.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>A peak is dropped when <span class="math inline">\(|m/z - m_\text{listed}| &lt;\)</span> the listed tolerance. The list is applied before the second pass. Direct-infusion projects show the list but do not use it.</p>
+</details>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/systemsomicslab\.github\.io\/msdial5tutorial\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

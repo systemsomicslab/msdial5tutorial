@@ -1,1 +1,25 @@
 /* css styles */
+
+/* parameter reference */
+.setting-facts { font-size: 0.875em; margin: -0.25rem 0 0.9rem; color: #5a5f66; }
+.setting-facts p { margin: 0; }
+.setting-source { font-size: 0.93em; }
+.tier { display: inline-block; padding: 0 0.55em; border-radius: 1em; font-weight: 600; white-space: nowrap; border: 1px solid; }
+.tier-basic { color: #11683f; background: #e3f4ea; }
+.tier-advanced { color: #1d5a9e; background: #e6f0fb; }
+.tier-expert { color: #5a5f66; background: #eef0f2; }
+.tier-none { color: #a13d0b; background: #fdeee5; }
+details.maths { border-left: 3px solid #d5d9de; padding: 0.1rem 0 0.1rem 1rem; margin: 0 0 1.6rem; }
+details.maths > summary { cursor: pointer; color: #5a5f66; }
+details.maths[open] > summary { margin-bottom: 0.6rem; }
+details.maths mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+/* A link to one setting: keep its heading clear of the fixed menu. */
+main section[id] { scroll-margin-top: 5rem; }
+
+/* Tables: a link breaks between words only, and on a phone a table that is too wide scrolls sideways. */
+.table a { word-break: normal; }
+@media (max-width: 575.98px) {
+  main .table { display: block; overflow-x: auto; font-size: 0.9rem; }
+  main .table > :not(caption) > * > * { padding: 0.4rem 0.35rem; }
+}

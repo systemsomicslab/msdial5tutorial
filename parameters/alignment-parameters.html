@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Putting the peaks of all files into one table.">
+
+<title>Alignment parameters – MS-DIAL 5 tutorial</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a3e212a3e88ec142cac90d7a5c41b7af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">MS-DIAL 5 tutorial</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../lipidomics.html"> 
+<span class="menu-text">Lipidomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../metabolomics.html"> 
+<span class="menu-text">Metabolomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../proteomics.html"> 
+<span class="menu-text">Proteomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../imaging.html"> 
+<span class="menu-text">Mass spectrometry imaging</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../consoleapp.html"> 
+<span class="menu-text">Console app</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../galaxy.html"> 
+<span class="menu-text">Console app in Galaxy</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../parameters/index.html"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-utilities" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Utilities</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-utilities">    
+        <li>
+    <a class="dropdown-item" href="../utils.html">
+ <span class="dropdown-text">Other utilities</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../duplicate_alignment_spotfeature.html">
+ <span class="dropdown-text">Duplicate alignment spot feature to separate isomers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Determining MS data types.html">
+ <span class="dropdown-text">Determining Mass Spectrometry (MS) Data Types in MS-Dial: Centroid or Profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Determine the optimal minimum peak height.html">
+ <span class="dropdown-text">Determining optimal minimum peak height</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Explanation on each parameter of MS-Dial 5.html">
+ <span class="dropdown-text">Tutorial on MS-Dial 5</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#how-the-table-is-made" id="toc-how-the-table-is-made" class="nav-link active" data-scroll-target="#how-the-table-is-made">How the table is made</a></li>
+  <li><a href="#group-main" id="toc-group-main" class="nav-link" data-scroll-target="#group-main">Main settings</a>
+  <ul class="collapse">
+  <li><a href="#run-alignment" id="toc-run-alignment" class="nav-link" data-scroll-target="#run-alignment">Alignment parameters setting (check box)</a></li>
+  <li><a href="#alignment-result-name" id="toc-alignment-result-name" class="nav-link" data-scroll-target="#alignment-result-name">Result name</a></li>
+  <li><a href="#alignment-reference-file" id="toc-alignment-reference-file" class="nav-link" data-scroll-target="#alignment-reference-file">Reference file</a></li>
+  <li><a href="#alignment-rt-tolerance" id="toc-alignment-rt-tolerance" class="nav-link" data-scroll-target="#alignment-rt-tolerance">Retention time tolerance</a></li>
+  <li><a href="#alignment-drift-tolerance" id="toc-alignment-drift-tolerance" class="nav-link" data-scroll-target="#alignment-drift-tolerance">Drift time tolerance</a></li>
+  <li><a href="#alignment-ms1-tolerance" id="toc-alignment-ms1-tolerance" class="nav-link" data-scroll-target="#alignment-ms1-tolerance">MS1 tolerance</a></li>
+  <li><a href="#gcms-alignment-index-type" id="toc-gcms-alignment-index-type" class="nav-link" data-scroll-target="#gcms-alignment-index-type">Use RI or RT</a></li>
+  <li><a href="#gcms-alignment-ri-tolerance" id="toc-gcms-alignment-ri-tolerance" class="nav-link" data-scroll-target="#gcms-alignment-ri-tolerance">Retention index tolerance</a></li>
+  <li><a href="#gcms-alignment-ei-tolerance" id="toc-gcms-alignment-ei-tolerance" class="nav-link" data-scroll-target="#gcms-alignment-ei-tolerance">EI similarity tolerance</a></li>
+  </ul></li>
+  <li><a href="#group-auto-rt" id="toc-group-auto-rt" class="nav-link" data-scroll-target="#group-auto-rt">Automatic RT correction</a>
+  <ul class="collapse">
+  <li><a href="#auto-rt-correction" id="toc-auto-rt-correction" class="nav-link" data-scroll-target="#auto-rt-correction">Automatic RT correction (Execute for alignment)</a></li>
+  <li><a href="#auto-rt-anchor-mode" id="toc-auto-rt-anchor-mode" class="nav-link" data-scroll-target="#auto-rt-anchor-mode">Anchor mode</a></li>
+  <li><a href="#auto-rt-anchor-library" id="toc-auto-rt-anchor-library" class="nav-link" data-scroll-target="#auto-rt-anchor-library">Anchor library</a></li>
+  <li><a href="#auto-rt-anchor-peak-selection" id="toc-auto-rt-anchor-peak-selection" class="nav-link" data-scroll-target="#auto-rt-anchor-peak-selection">User anchor peak selection</a></li>
+  <li><a href="#auto-rt-anchor-rt-weight" id="toc-auto-rt-anchor-rt-weight" class="nav-link" data-scroll-target="#auto-rt-anchor-rt-weight">RT weight (Weighted selection)</a></li>
+  <li><a href="#auto-rt-reference-file" id="toc-auto-rt-reference-file" class="nav-link" data-scroll-target="#auto-rt-reference-file">Reference file of the RT correction</a></li>
+  <li><a href="#auto-rt-local-support-window" id="toc-auto-rt-local-support-window" class="nav-link" data-scroll-target="#auto-rt-local-support-window">Local support window</a></li>
+  <li><a href="#auto-rt-minimum-anchors" id="toc-auto-rt-minimum-anchors" class="nav-link" data-scroll-target="#auto-rt-minimum-anchors">Minimum anchors</a></li>
+  </ul></li>
+  <li><a href="#group-auto-rt-advanced" id="toc-group-auto-rt-advanced" class="nav-link" data-scroll-target="#group-auto-rt-advanced">Automatic RT correction, advanced</a>
+  <ul class="collapse">
+  <li><a href="#auto-rt-maximum-anchors" id="toc-auto-rt-maximum-anchors" class="nav-link" data-scroll-target="#auto-rt-maximum-anchors">Maximum anchors</a></li>
+  <li><a href="#auto-rt-bin-width" id="toc-auto-rt-bin-width" class="nav-link" data-scroll-target="#auto-rt-bin-width">RT bin width</a></li>
+  <li><a href="#auto-rt-match-tolerance" id="toc-auto-rt-match-tolerance" class="nav-link" data-scroll-target="#auto-rt-match-tolerance">Match RT tolerance</a></li>
+  <li><a href="#auto-rt-minimum-coverage" id="toc-auto-rt-minimum-coverage" class="nav-link" data-scroll-target="#auto-rt-minimum-coverage">Minimum sample coverage</a></li>
+  <li><a href="#auto-rt-intensity-quantile" id="toc-auto-rt-intensity-quantile" class="nav-link" data-scroll-target="#auto-rt-intensity-quantile">Intensity quantile</a></li>
+  <li><a href="#auto-rt-maximum-width-quantile" id="toc-auto-rt-maximum-width-quantile" class="nav-link" data-scroll-target="#auto-rt-maximum-width-quantile">Maximum peak width quantile</a></li>
+  <li><a href="#auto-rt-minimum-sn" id="toc-auto-rt-minimum-sn" class="nav-link" data-scroll-target="#auto-rt-minimum-sn">Minimum S/N</a></li>
+  <li><a href="#auto-rt-minimum-gaussian" id="toc-auto-rt-minimum-gaussian" class="nav-link" data-scroll-target="#auto-rt-minimum-gaussian">Minimum Gaussian similarity</a></li>
+  <li><a href="#auto-rt-minimum-ideal-slope" id="toc-auto-rt-minimum-ideal-slope" class="nav-link" data-scroll-target="#auto-rt-minimum-ideal-slope">Minimum ideal slope</a></li>
+  <li><a href="#auto-rt-outlier-mad" id="toc-auto-rt-outlier-mad" class="nav-link" data-scroll-target="#auto-rt-outlier-mad">Outlier MAD threshold</a></li>
+  <li><a href="#auto-rt-centrality-weight" id="toc-auto-rt-centrality-weight" class="nav-link" data-scroll-target="#auto-rt-centrality-weight">Reference centrality weight</a></li>
+  <li><a href="#auto-rt-interpolate-blanks" id="toc-auto-rt-interpolate-blanks" class="nav-link" data-scroll-target="#auto-rt-interpolate-blanks">Interpolate Blanks by analytical order</a></li>
+  </ul></li>
+  <li><a href="#group-factors" id="toc-group-factors" class="nav-link" data-scroll-target="#group-factors">Weights of the score</a>
+  <ul class="collapse">
+  <li><a href="#alignment-rt-factor" id="toc-alignment-rt-factor" class="nav-link" data-scroll-target="#alignment-rt-factor">Retention time factor</a></li>
+  <li><a href="#alignment-drift-factor" id="toc-alignment-drift-factor" class="nav-link" data-scroll-target="#alignment-drift-factor">Drift time factor</a></li>
+  <li><a href="#alignment-ms1-factor" id="toc-alignment-ms1-factor" class="nav-link" data-scroll-target="#alignment-ms1-factor">MS1 factor</a></li>
+  <li><a href="#gcms-alignment-ri-factor" id="toc-gcms-alignment-ri-factor" class="nav-link" data-scroll-target="#gcms-alignment-ri-factor">Retention index factor</a></li>
+  <li><a href="#gcms-alignment-ei-factor" id="toc-gcms-alignment-ei-factor" class="nav-link" data-scroll-target="#gcms-alignment-ei-factor">EI similarity factor</a></li>
+  </ul></li>
+  <li><a href="#group-filters" id="toc-group-filters" class="nav-link" data-scroll-target="#group-filters">Which rows stay</a>
+  <ul class="collapse">
+  <li><a href="#peak-count-filter" id="toc-peak-count-filter" class="nav-link" data-scroll-target="#peak-count-filter">Peak count filter</a></li>
+  <li><a href="#n-percent-in-one-group" id="toc-n-percent-in-one-group" class="nav-link" data-scroll-target="#n-percent-in-one-group">N% detected in at least one group</a></li>
+  <li><a href="#blank-filter" id="toc-blank-filter" class="nav-link" data-scroll-target="#blank-filter">Remove features based on blank information</a></li>
+  <li><a href="#blank-filter-criterion" id="toc-blank-filter-criterion" class="nav-link" data-scroll-target="#blank-filter-criterion">Sample max or sample average</a></li>
+  <li><a href="#blank-filter-fold-change" id="toc-blank-filter-fold-change" class="nav-link" data-scroll-target="#blank-filter-fold-change">Fold change</a></li>
+  <li><a href="#keep-reference-matched" id="toc-keep-reference-matched" class="nav-link" data-scroll-target="#keep-reference-matched">Keep ‘reference matched’ metabolite features</a></li>
+  <li><a href="#keep-suggested" id="toc-keep-suggested" class="nav-link" data-scroll-target="#keep-suggested">Keep ‘suggested (w/o MS2)’ metabolite features</a></li>
+  <li><a href="#keep-removable-features" id="toc-keep-removable-features" class="nav-link" data-scroll-target="#keep-removable-features">Keep removable features and assign the tag</a></li>
+  <li><a href="#gap-filling-by-compulsion" id="toc-gap-filling-by-compulsion" class="nav-link" data-scroll-target="#gap-filling-by-compulsion">Gap filling by compulsion</a></li>
+  <li><a href="#align-reference-matched-only" id="toc-align-reference-matched-only" class="nav-link" data-scroll-target="#align-reference-matched-only">Do alignment for ref.matched peaks only</a></li>
+  <li><a href="#gcms-base-peak-quant-mass" id="toc-gcms-base-peak-quant-mass" class="nav-link" data-scroll-target="#gcms-base-peak-quant-mass">Choose base peak’s m/z for rep. quant mass</a></li>
+  <li><a href="#gcms-join-split-rows" id="toc-gcms-join-split-rows" class="nav-link" data-scroll-target="#gcms-join-split-rows">Join spots split by retention drift</a></li>
+  <li><a href="#gcms-join-window" id="toc-gcms-join-window" class="nav-link" data-scroll-target="#gcms-join-window">Join window (× RT/RI tolerance)</a></li>
+  </ul></li>
+  <li><a href="#group-ladder-rows" id="toc-group-ladder-rows" class="nav-link" data-scroll-target="#group-ladder-rows">Ladder noise, second step</a>
+  <ul class="collapse">
+  <li><a href="#remove-ladder-noise-at-alignment" id="toc-remove-ladder-noise-at-alignment" class="nav-link" data-scroll-target="#remove-ladder-noise-at-alignment">Remove shallow rows that only a few files show (many at one m/z)</a></li>
+  <li><a href="#ladder-row-max-rise" id="toc-ladder-row-max-rise" class="nav-link" data-scroll-target="#ladder-row-max-rise">Maximum rise (of the peak’s height)</a></li>
+  <li><a href="#ladder-row-max-files" id="toc-ladder-row-max-files" class="nav-link" data-scroll-target="#ladder-row-max-files">Maximum number of files with the peak</a></li>
+  <li><a href="#ladder-row-min-rows" id="toc-ladder-row-min-rows" class="nav-link" data-scroll-target="#ladder-row-min-rows">Minimum number of shallow rows at the m/z</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Alignment parameters</h1>
+</div>
+
+<div>
+  <div class="description">
+    Putting the peaks of all files into one table.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Alignment puts the peaks of all files into one table: one row for each compound, one column for each file. Three settings matter in most studies: the <a href="#alignment-reference-file">Reference file</a>, the <a href="#alignment-rt-tolerance">Retention time tolerance</a> and, when you measured blanks, the <a href="#blank-filter">blank filter</a>.</p>
+<section id="how-the-table-is-made" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-table-is-made">How the table is made</h2>
+<ol type="1">
+<li>The peaks of the reference file become the first rows. Peaks of the other files that fit none of them add new rows.</li>
+<li>Every peak joins the row that it fits best in m/z and retention time.</li>
+<li>Rows found in too few files are removed (<a href="#peak-count-filter">Peak count filter</a>, <a href="#n-percent-in-one-group">N% detected in at least one group</a>).</li>
+<li>Where a file has no peak in a row, the program goes back to its raw data and reads the signal there: <strong>gap filling</strong>.</li>
+<li>Double rows and isotope rows are cleaned up, and the <a href="#blank-filter">blank filter</a> is applied.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/parameters/alignment-window.svg" class="img-fluid figure-img" alt="A row in the plane of retention time and m/z with its tolerance box. A peak inside joins, a peak outside starts its own row."></p>
+<figcaption>Which peak may join a row. Invented data.</figcaption>
+</figure>
+</div>
+<details class="maths">
+<summary>
+The maths: joining, gap filling, double rows
+</summary>
+<p><strong>Joining.</strong> A peak may join a row when both differences are within the tolerances <span class="math inline">\(\tau\)</span>. Among all rows that it may join, it takes the one with the highest score</p>
+<p><span class="math display">\[S = f_{RT}\exp\left(-\tfrac12\left(\frac{\Delta RT}{\tau_{RT}}\right)^2\right) + f_{m/z}\exp\left(-\tfrac12\left(\frac{\Delta m/z}{\tau_{m/z}}\right)^2\right)\]</span></p>
+<p>and a row takes one peak from each file, the one with the highest <span class="math inline">\(S\)</span>. The factors <span class="math inline">\(f\)</span> are <a href="#alignment-rt-factor">Retention time factor</a> and <a href="#alignment-ms1-factor">MS1 factor</a>.</p>
+<p><strong>Gap filling.</strong> The centre is the mean retention time of the detected peaks and the m/z of the highest one. In the chromatogram at this m/z ± the <a href="../parameters/data-collection.html#ms1-tolerance">MS1 tolerance</a>, smoothed like all others, the local maximum nearest to the centre and within ± <span class="math inline">\(\tau_{RT}\)</span> is taken. Its edges run down on both sides until the signal rises again. S/N uses the largest noise of the detected peaks.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/parameters/gap-filling.svg" class="img-fluid figure-img" alt="A detected peak, a small peak that is filled from its maximum, and a falling background that is only filled by compulsion."></p>
+<figcaption>Three cases of gap filling. Invented data.</figcaption>
+</figure>
+</div>
+<p><strong>Double rows.</strong> Of two rows within <span class="math inline">\(\tau_{m/z}\)</span> and half of <span class="math inline">\(\min(\tau_{RT},\ 0.1\text{ min})\)</span>, the one with the better library match stays, or the higher one when neither has a match. Rows of isotope peaks without a match are removed.</p>
+</details>
+</section>
+<section id="group-main" class="level2">
+<h2 class="anchored" data-anchor-id="group-main">Main settings</h2>
+<section id="run-alignment" class="level3">
+<h3 class="anchored" data-anchor-id="run-alignment">Alignment parameters setting (check box)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> on with two or more files · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>together with alignment</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGuiApp/Model/Setting/AlignmentParameterSettingModel.cs">Code</a></p>
+</div>
+</div>
+<p>The check box in the title of the page. Off, every file is processed on its own and there is no common table.</p>
+<p><strong>What to choose.</strong> Leave it on when you want to compare samples.</p>
+</section>
+<section id="alignment-result-name" class="level3">
+<h3 class="anchored" data-anchor-id="alignment-result-name">Result name</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> date and time · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGuiApp/Model/Setting/AlignmentParameterSettingModel.cs">Code</a></p>
+</div>
+</div>
+<p>The name of the result in the project. It has no effect on the numbers.</p>
+<p><strong>What to choose.</strong> Give a name that tells the settings, for example “RT 0.1”, when you align several times.</p>
+</section>
+<section id="alignment-reference-file" class="level3">
+<h3 class="anchored" data-anchor-id="alignment-reference-file">Reference file</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> the first file · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>alignment reference file id</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/PeakAligner.cs">Code</a></p>
+</div>
+</div>
+<p>The file that starts the table. All retention times are compared with this file.</p>
+<p><strong>What to choose.</strong> A pooled QC from the middle of the sequence is best. The program proposes the first file of the list, whatever it is, so do change it. Never take a blank.</p>
+<p><strong>How to see that it is wrong.</strong> Many compounds have two rows, one with the peaks of the reference file and one with all others. Then the retention times of this file are not typical.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Its peaks are the first rows; compounds that are missing in it are added from the other files, so nothing is lost by the choice. The differences <span class="math inline">\(\Delta RT\)</span> are counted from this file (or from the first file that showed the compound).</p>
+</details>
+</section>
+<section id="alignment-rt-tolerance" class="level3">
+<h3 class="anchored" data-anchor-id="alignment-rt-tolerance">Retention time tolerance</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> 0.1 min (GC-MS: 0.075) · <strong>Shown in</strong> LC-MS, GC-MS, LC-ion mobility</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>retention time tolerance for alignment</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/LcmsPeakJoiner.cs">Code</a></p>
+</div>
+</div>
+<p>How far a peak may be from the retention time of the row. It has to be a little larger than the shift between your files, which only you can see.</p>
+<ul>
+<li><strong>Larger:</strong> when the same compound appears in two or more rows, each with gaps where the other has values.</li>
+<li><strong>Smaller:</strong> when isomers that are separated in the chromatogram end up in one row.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> Look at a few known compounds in the alignment viewer. All peaks should lie well inside the window. If the shift is larger than the distance between two isomers, no tolerance can help; use the <a href="#auto-rt-correction">Automatic RT correction (Execute for alignment)</a>.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Peaks of different <strong>files</strong> are compared here, not a sample and a library. The value is used in the <a href="#how-the-table-is-made">joining, the gap filling and the removal of double rows</a> and in the <a href="../parameters/isotope-tracking.html">isotope tracking</a>.</p>
+</details>
+</section>
+<section id="alignment-drift-tolerance" class="level3">
+<h3 class="anchored" data-anchor-id="alignment-drift-tolerance">Drift time tolerance</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 0.02 in the mobility unit of the instrument · <strong>Shown in</strong> ion mobility without LC, LC-ion mobility, imaging with ion mobility</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>drift time alignment tolerance</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialImmsCore/Algorithm/Alignment/ImmsAlignmentProcessFactory.cs">Code</a></p>
+</div>
+</div>
+<p>How far the ion mobility of a peak may be from the row, in the unit of your instrument.</p>
+<ul>
+<li><strong>Larger:</strong> for mobility in milliseconds (drift tube, travelling wave). Take a little more than the shift between your files; the default 0.02 is made for 1/K0 values.</li>
+<li><strong>Smaller:</strong> when conformers that are separated end up in one row.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> One ion stands in two rows with the same m/z and nearly the same mobility (too small).</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The mobility adds a third term to the <a href="#how-the-table-is-made">score of the joining</a>, with its own factor.</p>
+</details>
+</section>
+<section id="alignment-ms1-tolerance" class="level3">
+<h3 class="anchored" data-anchor-id="alignment-ms1-tolerance">MS1 tolerance</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 0.015 Da · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ms1 tolerance for alignment</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/LcmsPeakJoiner.cs">Code</a></p>
+</div>
+</div>
+<p>How far the m/z of a peak may be from the row.</p>
+<ul>
+<li><strong>Larger:</strong> when the masses drift between the files; a <a href="../parameters/mass-recalibration.html#mass-recalibration">mass recalibration</a> is the better cure.</li>
+<li><strong>Smaller:</strong> when compounds with nearly the same m/z and retention time are mixed.</li>
+</ul>
+<p><strong>How to see that it is wrong.</strong> The same compound has two rows with a small m/z difference (too small), or one row holds two different ions (too large).</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Peaks of different files are compared, not a sample and a library. Above m/z 500 the window for <a href="#how-the-table-is-made">double rows</a> grows with the mass; the window for the joining does not.</p>
+</details>
+</section>
+<section id="gcms-alignment-index-type" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-alignment-index-type">Use RI or RT</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> RT · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>alignment index type</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/Alignment/GcmsPeakJoiner.cs">Code</a></p>
+</div>
+</div>
+<p>Chooses whether files are aligned by retention index or by retention time.</p>
+<p><strong>What to choose.</strong> Retention index when every file has its own index table, because it takes the shift between batches away. Otherwise retention time. A new project identifies by index but aligns by time, so check both pages.</p>
+</section>
+<section id="gcms-alignment-ri-tolerance" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-alignment-ri-tolerance">Retention index tolerance</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> 20 index units · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>retention index tolerance for alignment</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/Alignment/GcmsPeakJoiner.cs">Code</a></p>
+</div>
+</div>
+<p>How far the retention index of a peak may be from the row.</p>
+<p><strong>What to choose.</strong> 20 fits the Kovats scale (alkanes). For the Fiehn scale (FAMEs) type 2000 to 3000 yourself, as the tool tip in the program says; the program does not change it for you. The number is so large because this scale counts in milliseconds: one carbon atom more is about 39 000 units, against 100 on the Kovats scale.</p>
+<p><strong>How to see that it is wrong.</strong> With FAMEs and a tolerance of 20 nearly every peak gets its own row.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>As the <a href="#alignment-rt-tolerance">Retention time tolerance</a>, with the index instead of the time.</p>
+</details>
+</section>
+<section id="gcms-alignment-ei-tolerance" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-alignment-ei-tolerance">EI similarity tolerance</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 50 % · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ei similarity tolerance for gc-ms alignment</code> (the key takes a fraction: 0.5, not 50; the older spectrum similarity tolerance for alignment is ignored for GC-MS) · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/Alignment/GcmsPeakJoiner.cs">Code</a></p>
+</div>
+</div>
+<p>The lowest likeness of two EI spectra, in percent, for sharing a row. The label says “tolerance”, but a larger number is stricter.</p>
+<ul>
+<li><strong>Larger:</strong> when different compounds are mixed in one row.</li>
+<li><strong>Smaller:</strong> when one compound has several rows because its weak spectra look different.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p><span class="math display">\[S_\text{EI} = \frac{3 S_\text{weighted} + 2 S_\text{reverse} + S_\text{share}}{6}\]</span></p>
+<p>must be above the value. The scores are explained at <a href="../parameters/identification.html#how-a-name-is-given">Identification</a>.</p>
+</details>
+</section>
+</section>
+<section id="group-auto-rt" class="level2">
+<h2 class="anchored" data-anchor-id="group-auto-rt">Automatic RT correction</h2>
+<p>When the retention times drift during a long sequence, this step finds compounds that are in most files, the <strong>anchors</strong>, and shifts the time axis of each file so that the anchors agree. It is used for the alignment only; your raw data and the peak lists keep their times. LC-MS only.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/parameters/rt-anchors.svg" class="img-fluid figure-img" alt="The shift between a file and the reference is drawn along the run. Straight lines join five anchors; a sixth anchor far from the line was dropped."></p>
+<figcaption>The shift of one file. Invented data.</figcaption>
+</figure>
+</div>
+<section id="auto-rt-correction" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-correction">Automatic RT correction (Execute for alignment)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> off · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>execute automatic rt correction for alignment</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRtCorrectionWorkflow.cs">Code</a></p>
+</div>
+</div>
+<p>Switches the correction on.</p>
+<p><strong>What to choose.</strong> Use it when known compounds move by more than their peak width between the first and the last file. It cannot be combined with the <a href="../parameters/data-collection.html#execute-rt-correction">user-defined correction</a> of the data collection page.</p>
+<p><strong>How to see that it is wrong.</strong> After the run, look at the correction report: the shift should change slowly along the run, and most files should have several anchors. A curve that jumps shows a wrong anchor.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Each file gets a map from its own time <span class="math inline">\(t\)</span> to the time of the reference file. With the anchors <span class="math inline">\((t_k, r_k)\)</span> in order of time:</p>
+<p><span class="math display">\[t' = r_k + \frac{t - t_k}{t_{k+1} - t_k}\,(r_{k+1} - r_k) \quad\text{for } t_k \le t \le t_{k+1}\]</span></p>
+<p>Before the first and after the last anchor the shift stays constant. An anchor that would turn the order of time around is dropped. Without enough anchors the file keeps its own times. With good anchors you can then make the <a href="#alignment-rt-tolerance">Retention time tolerance</a> smaller.</p>
+</details>
+</section>
+<section id="auto-rt-anchor-mode" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-anchor-mode">Anchor mode</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> Automatic · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction anchor mode</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>Where the anchors come from.</p>
+<p><strong>What to choose.</strong> Automatic finds them in your data and is right for most studies. User only takes the compounds of a list, for example your internal standards. Hybrid uses your list first and fills the regions without a listed compound.</p>
+</section>
+<section id="auto-rt-anchor-library" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-anchor-library">Anchor library</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> empty · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction anchor library file path</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>The list of your anchors: name, m/z and retention time.</p>
+<p><strong>What to choose.</strong> Needed for the modes User only and Hybrid. Internal standards that are in every sample are ideal.</p>
+</section>
+<section id="auto-rt-anchor-peak-selection" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-anchor-peak-selection">User anchor peak selection</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> the highest peak · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction anchor peak selection mode</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/RetentionTimeCorrectionPeakSelector.cs">Code</a></p>
+</div>
+</div>
+<p>Which peak is taken when several lie in the window of one of your anchors.</p>
+<p><strong>What to choose.</strong> The highest one is right for internal standards. Take the closest one when another compound of the same m/z is higher.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Weighted takes the peak with the largest</p>
+<p><span class="math display">\[(1-w)\,\frac{I}{I_\text{max}} + w\,\max\left(0,\ 1 - \frac{|\Delta RT|}{\tau}\right)\]</span></p>
+<p>with <span class="math inline">\(w\)</span> = <a href="#auto-rt-anchor-rt-weight">RT weight (Weighted selection)</a> and <span class="math inline">\(\tau\)</span> the retention time tolerance of the anchor in your list.</p>
+</details>
+</section>
+<section id="auto-rt-anchor-rt-weight" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-anchor-rt-weight">RT weight (Weighted selection)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0.5 · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction anchor peak selection rt weight</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/RetentionTimeCorrectionPeakSelector.cs">Code</a></p>
+</div>
+</div>
+<p>How much the nearness in time counts against the height in the Weighted selection.</p>
+<ul>
+<li><strong>Larger:</strong> to prefer the nearest peak.</li>
+<li><strong>Smaller:</strong> to prefer the highest peak.</li>
+</ul>
+</section>
+<section id="auto-rt-reference-file" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-reference-file">Reference file of the RT correction</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> automatic · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction reference file id</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>The file whose retention times are the target for all others.</p>
+<p><strong>What to choose.</strong> Leave it on automatic: the program takes a file with many anchors and typical times. If you choose one yourself, choose a pooled QC. In both cases this file also replaces the <a href="#alignment-reference-file">Reference file</a> at the top of the page.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Automatic takes the non-blank file with the largest</p>
+<p><span class="math display">\[(1-w)\cdot\text{coverage} + w\cdot\text{centrality}\]</span></p>
+<p>Coverage is the share of the <a href="#auto-rt-bin-width">time bins</a> with a candidate. Centrality is <span class="math inline">\(1 - \min(1, \text{median}|RT - \text{median RT of all files}|/\tau)\)</span> with <span class="math inline">\(\tau\)</span> = <a href="#auto-rt-match-tolerance">Match RT tolerance</a>, and <span class="math inline">\(w\)</span> = <a href="#auto-rt-centrality-weight">Reference centrality weight</a>.</p>
+</details>
+</section>
+<section id="auto-rt-local-support-window" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-local-support-window">Local support window</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 1.5 min · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction local support rt window</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>How far around an anchor other anchors are taken to judge whether it is right.</p>
+<ul>
+<li><strong>Larger:</strong> when anchors are rare.</li>
+<li><strong>Smaller:</strong> when the shift changes quickly along the run.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>See the <a href="#auto-rt-outlier-mad">Outlier MAD threshold</a>. With fewer than 3 other compounds in the window all anchors of the file are used.</p>
+</details>
+</section>
+<section id="auto-rt-minimum-anchors" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-minimum-anchors">Minimum anchors</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 3 anchors · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction minimum anchors</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>A file with fewer good anchors is not corrected and keeps its own times.</p>
+<ul>
+<li><strong>Larger:</strong> to correct only files with safe anchors.</li>
+<li><strong>Smaller:</strong> to correct poor files too. Anchors from your own list need only 2.</li>
+</ul>
+</section>
+</section>
+<section id="group-auto-rt-advanced" class="level2">
+<h2 class="anchored" data-anchor-id="group-auto-rt-advanced">Automatic RT correction, advanced</h2>
+<p>These numbers select the anchors. Change them only when the report shows too few anchors or wrong ones.</p>
+<section id="auto-rt-maximum-anchors" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-maximum-anchors">Maximum anchors</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 12 anchors · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction maximum anchors</code> (6 when the key is missing) · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>The largest number of anchors. They are spread over the run.</p>
+<ul>
+<li><strong>Larger:</strong> when the shift changes in several places of the gradient. A single wrong anchor then does more harm.</li>
+<li><strong>Smaller:</strong> for a slow, smooth drift.</li>
+</ul>
+</section>
+<section id="auto-rt-bin-width" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-bin-width">RT bin width</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0.5 min · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction rt bin width</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>The run is cut into pieces of this length, and the best 3 candidates of each piece are kept. So the anchors do not all come from one crowded region.</p>
+<ul>
+<li><strong>Larger:</strong> for long gradients.</li>
+<li><strong>Smaller:</strong> for short ones.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The best candidates of a piece are those with the highest</p>
+<p><span class="math display">\[Q = 0.35\,\frac{\log_{10}(I+1)}{\max \log_{10}(I+1)} + 0.20\,\frac{S/N}{S/N+10} + 0.15\,G + 0.15\,E + 0.10\,Y + 0.05\,\frac{\tilde w}{\tilde w + w}\]</span></p>
+<p><span class="math inline">\(I\)</span> height, <span class="math inline">\(G\)</span> likeness to a Gauss curve, <span class="math inline">\(E\)</span> ideal slope, <span class="math inline">\(Y\)</span> symmetry, <span class="math inline">\(w\)</span> width and <span class="math inline">\(\tilde w\)</span> the median width.</p>
+</details>
+</section>
+<section id="auto-rt-match-tolerance" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-match-tolerance">Match RT tolerance</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 0.5 min · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction match rt tolerance</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>How far from the expected time an anchor is looked for in the other files. It must be larger than the largest shift.</p>
+<ul>
+<li><strong>Larger:</strong> when files are shifted by more than half a minute.</li>
+<li><strong>Smaller:</strong> when too few anchors are found, because each anchor must be alone at its m/z within this distance.</li>
+</ul>
+</section>
+<section id="auto-rt-minimum-coverage" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-minimum-coverage">Minimum sample coverage</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0.5 (share of the files) · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction minimum sample coverage</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>An anchor must be found in at least this share of the files (blanks do not count).</p>
+<ul>
+<li><strong>Larger:</strong> for safer anchors.</li>
+<li><strong>Smaller:</strong> when the samples are very different from each other.</li>
+</ul>
+</section>
+<section id="auto-rt-intensity-quantile" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-intensity-quantile">Intensity quantile</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0.75 (quantile) · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction intensity quantile</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>Only peaks higher than this share of all peaks of the file can be anchors. 0.75 means the highest quarter.</p>
+<ul>
+<li><strong>Larger:</strong> for fewer, stronger anchors.</li>
+<li><strong>Smaller:</strong> for more anchors.</li>
+</ul>
+</section>
+<section id="auto-rt-maximum-width-quantile" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-maximum-width-quantile">Maximum peak width quantile</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0.5 (quantile) · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction maximum peak width quantile</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>Only peaks narrower than this share of all peaks can be anchors. 0.5 means the narrower half.</p>
+<ul>
+<li><strong>Larger:</strong> for more anchors.</li>
+<li><strong>Smaller:</strong> for sharper anchors.</li>
+</ul>
+</section>
+<section id="auto-rt-minimum-sn" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-minimum-sn">Minimum S/N</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 3 · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction minimum signal to noise</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>The lowest <a href="../parameters/peak-detection.html#how-a-peak-is-found">S/N</a> of an anchor.</p>
+<ul>
+<li><strong>Larger:</strong> for fewer, cleaner anchors.</li>
+<li><strong>Smaller:</strong> for more anchors.</li>
+</ul>
+</section>
+<section id="auto-rt-minimum-gaussian" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-minimum-gaussian">Minimum Gaussian similarity</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0 · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction minimum gaussian similarity</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>The lowest likeness of an anchor to a Gauss curve. 0 switches the test off.</p>
+<ul>
+<li><strong>Larger:</strong> to use only well shaped peaks, for example 0.8.</li>
+</ul>
+</section>
+<section id="auto-rt-minimum-ideal-slope" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-minimum-ideal-slope">Minimum ideal slope</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0 · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction minimum ideal slope</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>How steadily an anchor must rise and fall. 1 is a peak without any dent. 0 switches the test off.</p>
+<ul>
+<li><strong>Larger:</strong> to use only peaks without dents, for example 0.95.</li>
+</ul>
+</section>
+<section id="auto-rt-outlier-mad" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-outlier-mad">Outlier MAD threshold</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 3.5 × MAD · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction outlier mad threshold</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>How far an anchor may be from its neighbours before it is dropped as wrong. 0 switches the test off.</p>
+<ul>
+<li><strong>Larger:</strong> to keep more anchors.</li>
+<li><strong>Smaller:</strong> to drop more of them.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p><span class="math inline">\(d_k = r_k - t_k\)</span> is the shift of anchor <span class="math inline">\(k\)</span> and <span class="math inline">\(\tilde d\)</span> the median shift of the other compounds within the <a href="#auto-rt-local-support-window">Local support window</a>. The anchor is dropped when</p>
+<p><span class="math display">\[\frac{|d_k - \tilde d|}{\max(1.4826\,\text{MAD},\ \text{time of one MS1 cycle})} &gt; \text{limit}\]</span></p>
+<p>MAD is the median of the absolute deviations from <span class="math inline">\(\tilde d\)</span>. An anchor that differs from its neighbours on both sides in the same direction is dropped too. Anchors from your own list are marked, not dropped.</p>
+</details>
+</section>
+<section id="auto-rt-centrality-weight" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-centrality-weight">Reference centrality weight</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0.35 · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction reference centrality weight</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>For the automatic choice of the reference file: how much typical retention times count against many anchors.</p>
+<ul>
+<li><strong>Larger:</strong> when some files are strongly shifted, so that the reference is a typical one.</li>
+<li><strong>Smaller:</strong> when files differ much in the number of compounds.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The value <span class="math inline">\(w\)</span> at <a href="#auto-rt-reference-file">Reference file of the RT correction</a>.</p>
+</details>
+</section>
+<section id="auto-rt-interpolate-blanks" class="level3">
+<h3 class="anchored" data-anchor-id="auto-rt-interpolate-blanks">Interpolate Blanks by analytical order</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> on · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>automatic rt correction interpolate blanks by analytical order</code> · Since the release after 5.5.261105 (Console: 5.5.261105) · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/AutomaticAlignmentRetentionTimeCorrection.cs">Code</a></p>
+</div>
+</div>
+<p>Blanks hold too few compounds for anchors. On, a blank gets the shift of its neighbours in the sequence.</p>
+<p><strong>What to choose.</strong> Leave it on, and give every file its true place in the sequence (analytical order) in the file list. Without this order the blank keeps its own times.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Between the corrected files before and after the blank in the same batch, weighted by the distance in the sequence. With a neighbour on one side only, its shift is used.</p>
+</details>
+</section>
+</section>
+<section id="group-factors" class="level2">
+<h2 class="anchored" data-anchor-id="group-factors">Weights of the score</h2>
+<section id="alignment-rt-factor" class="level3">
+<h3 class="anchored" data-anchor-id="alignment-rt-factor">Retention time factor</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0.5 · <strong>Shown in</strong> LC-MS, GC-MS, LC-ion mobility</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>retention time factor for alignment</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/LcmsPeakJoiner.cs">Code</a></p>
+</div>
+</div>
+<p>How much the retention time counts when a peak could join two rows. Only the ratio to the other factor matters.</p>
+<ul>
+<li><strong>Larger:</strong> when the masses are less reliable than the times.</li>
+<li><strong>Smaller:</strong> when the times are less reliable.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p><span class="math inline">\(f_{RT}\)</span> in the <a href="#how-the-table-is-made">score of the joining</a>. In GC-MS the number typed in the box of the retention index is the one that is used.</p>
+</details>
+</section>
+<section id="alignment-drift-factor" class="level3">
+<h3 class="anchored" data-anchor-id="alignment-drift-factor">Drift time factor</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0.5 · <strong>Shown in</strong> ion mobility without LC, LC-ion mobility, imaging with ion mobility</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>drift time alignment factor</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialImmsCore/Algorithm/Alignment/ImmsAlignmentProcessFactory.cs">Code</a></p>
+</div>
+</div>
+<p>How much the ion mobility counts when a peak could join two rows.</p>
+<p><strong>What to choose.</strong> Leave it. It matters only when two rows are nearly the same in m/z and retention time.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The factor of the third term in the <a href="#how-the-table-is-made">score of the joining</a>.</p>
+</details>
+</section>
+<section id="alignment-ms1-factor" class="level3">
+<h3 class="anchored" data-anchor-id="alignment-ms1-factor">MS1 factor</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0.5 · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ms1 factor for alignment</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/LcmsPeakJoiner.cs">Code</a></p>
+</div>
+</div>
+<p>How much the m/z counts when a peak could join two rows.</p>
+<ul>
+<li><strong>Larger:</strong> when the times are less reliable than the masses.</li>
+<li><strong>Smaller:</strong> when the masses are less reliable.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p><span class="math inline">\(f_{m/z}\)</span> in the <a href="#how-the-table-is-made">score of the joining</a>. In direct infusion it is the only term, so its value changes nothing.</p>
+</details>
+</section>
+<section id="gcms-alignment-ri-factor" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-alignment-ri-factor">Retention index factor</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0.5 · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>retention time factor for alignment</code> · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/Alignment/GcmsPeakJoiner.cs">Code</a></p>
+</div>
+</div>
+<p>How much the retention index counts against the EI spectrum when a peak could join two rows.</p>
+<ul>
+<li><strong>Larger:</strong> when many compounds have similar spectra, such as sugars or alkanes.</li>
+<li><strong>Smaller:</strong> when the retention drifts.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p><span class="math inline">\(S = f_\text{EI}\,S_\text{EI} + f_{RI}\exp(-\frac12(\Delta RI/\tau)^2)\)</span>. The same stored number is used when you align by retention time.</p>
+</details>
+</section>
+<section id="gcms-alignment-ei-factor" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-alignment-ei-factor">EI similarity factor</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 0.5 · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>ei similarity factor for gc-ms alignment</code> (the older spectrum similarity factor for alignment is ignored for GC-MS) · Since 5.2 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/Alignment/GcmsPeakJoiner.cs">Code</a></p>
+</div>
+</div>
+<p>How much the EI spectrum counts against the retention.</p>
+<ul>
+<li><strong>Larger:</strong> when the retention drifts.</li>
+<li><strong>Smaller:</strong> when many compounds have similar spectra.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p><span class="math inline">\(f_\text{EI}\)</span> in the formula of the <a href="#gcms-alignment-ri-factor">Retention index factor</a>.</p>
+</details>
+</section>
+</section>
+<section id="group-filters" class="level2">
+<h2 class="anchored" data-anchor-id="group-filters">Which rows stay</h2>
+<section id="peak-count-filter" class="level3">
+<h3 class="anchored" data-anchor-id="peak-count-filter">Peak count filter</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 0 % of all files · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>peak count filter</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs">Code</a></p>
+</div>
+</div>
+<p>A row stays only when the peak was found in at least this share of <strong>all</strong> files. Values that were filled into gaps do not count as found.</p>
+<ul>
+<li><strong>Larger:</strong> to remove rows that come from single files.</li>
+<li><strong>Smaller:</strong> 0 keeps everything. A compound that exists only in a small group is lost with a large value; use the next setting then.</li>
+</ul>
+<p><strong>Take care with versions up to 5.5.261105.</strong> In their settings window the number counts only a hundredth: 50 works like 0.5 %, so the box has practically no effect. Later versions take the number as you type it, and then the same 50 removes many more rows. In a method file 50 has always been 50 %.</p>
+<p><strong>How to see that it is wrong.</strong> Marker compounds of one group are missing in the table.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p><span class="math display">\[\frac{\text{files with the peak}}{\text{all files}} \times 100 \ge \text{value}\]</span></p>
+<p>QC and blank files count as files. Example: 24 files with groups of 3. With <span class="math inline">\(3/24 \times 100 = 12.5\)</span>, a compound found in all files of a single group stays.</p>
+</details>
+</section>
+<section id="n-percent-in-one-group" class="level3">
+<h3 class="anchored" data-anchor-id="n-percent-in-one-group">N% detected in at least one group</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 0 % of the files of a class · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>n percent detected in one group</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs">Code</a></p>
+</div>
+</div>
+<p>A row stays when at least one class has the peak in this share of its files. It keeps compounds that exist in one group only.</p>
+<ul>
+<li><strong>Larger:</strong> 50 to 80 is common when you compare groups.</li>
+<li><strong>Smaller:</strong> 0 switches it off.</li>
+</ul>
+<p><strong>Take care with versions up to 5.5.261105.</strong> In their settings window the number counts only a hundredth: 50 works like 0.5 %, so the box has practically no effect. Later versions take the number as you type it, and then the same 50 removes many more rows. In a method file 50 has always been 50 %.</p>
+<p><strong>How to see that it is wrong.</strong> Rows with many empty places remain (too small), or known compounds of a small group are gone (too large).</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p><span class="math display">\[\max_\text{class} \frac{\text{files of the class with the peak}}{\text{files of the class}} \times 100 \ge \text{value}\]</span></p>
+<p>Set the class of each file in the file list first. QC and blank files are classes too.</p>
+</details>
+</section>
+<section id="blank-filter" class="level3">
+<h3 class="anchored" data-anchor-id="blank-filter">Remove features based on blank information</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-basic">usually needed</span> · <strong>Default</strong> off · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>remove feature based on peak height fold-change</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs">Code</a></p>
+</div>
+</div>
+<p>Finds rows that are not clearly higher in your samples than in the blanks: solvents, plasticisers, carry-over.</p>
+<p><strong>What to choose.</strong> Use it in every study with blanks. The type of these files must be “Blank” in the file list. <strong>With the default settings nothing is deleted:</strong> the rows only get a mark, see <a href="#keep-removable-features">Keep removable features and assign the tag</a>.</p>
+<p><strong>How to see that it is wrong.</strong> Known contaminants stay without a mark: check that the blanks have the type “Blank”.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>A row is background when</p>
+<p><span class="math display">\[\text{sample value} &lt; \text{fold change} \times \text{mean of the blanks}\]</span></p>
+<p>The sample value is the largest or the mean height of the files of type “Sample”, see <a href="#blank-filter-criterion">Sample max or sample average</a>; QC files do not count. When all blanks are zero, the row practically always passes.</p>
+</details>
+</section>
+<section id="blank-filter-criterion" class="level3">
+<h3 class="anchored" data-anchor-id="blank-filter-criterion">Sample max or sample average</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> sample max · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>blank filtering</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs">Code</a></p>
+</div>
+</div>
+<p>Which value of the samples is compared with the blanks: the highest sample or the mean of all samples.</p>
+<p><strong>What to choose.</strong> The highest sample keeps compounds that occur in a few samples only. The mean is stricter.</p>
+</section>
+<section id="blank-filter-fold-change" class="level3">
+<h3 class="anchored" data-anchor-id="blank-filter-fold-change">Fold change</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> 5 × · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>fold change for blank filtering</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs">Code</a></p>
+</div>
+</div>
+<p>How many times higher than in the blanks a compound must be.</p>
+<ul>
+<li><strong>Larger:</strong> to 10 for a stricter table.</li>
+<li><strong>Smaller:</strong> to 3 when the blanks carry some real compounds over from the samples before.</li>
+</ul>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The factor in the formula of the <a href="#blank-filter">Remove features based on blank information</a>.</p>
+</details>
+</section>
+<section id="keep-reference-matched" class="level3">
+<h3 class="anchored" data-anchor-id="keep-reference-matched">Keep ‘reference matched’ metabolite features</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> on · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>keep reference matched metabolites</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs">Code</a></p>
+</div>
+</div>
+<p>Rows with a library match stay in any case, also when they are as high in the blanks.</p>
+<p><strong>What to choose.</strong> Leave it on for a first look. Switch it off when contaminants with a library entry, such as plasticisers or fatty acids, disturb.</p>
+</section>
+<section id="keep-suggested" class="level3">
+<h3 class="anchored" data-anchor-id="keep-suggested">Keep ‘suggested (w/o MS2)’ metabolite features</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> off · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>keep suggested metabolites</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs">Code</a></p>
+</div>
+</div>
+<p>The same for rows with a name that rests on the m/z only.</p>
+<p><strong>What to choose.</strong> Leave it off. Such names are weak evidence.</p>
+</section>
+<section id="keep-removable-features" class="level3">
+<h3 class="anchored" data-anchor-id="keep-removable-features">Keep removable features and assign the tag</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> on · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>keep removable features and assigned tag for checking</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/SpotFilter.cs">Code</a></p>
+</div>
+</div>
+<p>On, rows that fail the blank filter stay in the table and get a mark, so you can show or hide them in the viewer. Off, they are deleted.</p>
+<p><strong>What to choose.</strong> Leave it on while you look at the data. Switch it off, and align again, when the exported table should be free of background.</p>
+</section>
+<section id="gap-filling-by-compulsion" class="level3">
+<h3 class="anchored" data-anchor-id="gap-filling-by-compulsion">Gap filling by compulsion</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> on · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>force insert peaks in gap filling</code> · Since 5.1 or earlier · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/GapFiller.cs">Code</a></p>
+</div>
+</div>
+<p>What to do when a file has no peak at all at the place of a row. On, the background signal at that place is written as the value. Off, the value is 0.</p>
+<p><strong>What to choose.</strong> On avoids zeros, which many statistical tests do not like. Off is more honest when a compound is truly absent, for example in a knock-out.</p>
+<p><strong>How to see that it is wrong.</strong> A compound that cannot be in a sample still has a value there. The column “Fill %” tells how many values of a row were really found.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Without a local maximum in the window, the scan nearest to the expected time is taken as the top, and the edges go 1 to 5 scans down on each side as long as the signal falls. See <a href="#how-the-table-is-made">gap filling</a>.</p>
+</details>
+</section>
+<section id="align-reference-matched-only" class="level3">
+<h3 class="anchored" data-anchor-id="align-reference-matched-only">Do alignment for ref.matched peaks only</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> off · <strong>Shown in</strong> all projects</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>use reference matched peaks only for alignment</code> · Since 5.5.250530 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialLcMsApi/Algorithm/Alignment/LcmsPeakJoiner.cs">Code</a></p>
+</div>
+</div>
+<p>Only peaks with a library match can start a row, so the table holds matched compounds only. In direct infusion and ion mobility projects the box is shown but does nothing.</p>
+<p><strong>What to choose.</strong> Leave it off for untargeted work. On gives a short table quickly, but all unknown compounds are lost.</p>
+</section>
+<section id="gcms-base-peak-quant-mass" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-base-peak-quant-mass">Choose base peak’s m/z for rep. quant mass</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> off · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>is quant mass based on base peak mz</code> · Since 5.4 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/Alignment/GcmsPeakJoiner.cs">Code</a></p>
+</div>
+</div>
+<p>Which ion is used to quantify a compound in all files. Off, it is the ion that most files chose. On, it is the strongest ion of the spectrum.</p>
+<p><strong>What to choose.</strong> Leave it off. With TMS derivatives the strongest ion is often m/z 73, which nearly every compound has.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Off, each file with a peak of at least 10 % of the highest one gives a vote for its own ion.</p>
+</details>
+</section>
+<section id="gcms-join-split-rows" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-join-split-rows">Join spots split by retention drift</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> on · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>join spots split by retention drift</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/Alignment/GcmsPeakJoiner.cs">Code</a></p>
+</div>
+</div>
+<p>Joins two rows that belong to one compound but were split because the retention drifted.</p>
+<p><strong>What to choose.</strong> Leave it on.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>Two rows are joined when their EI spectra match, no file has a peak in both, and their centres lie within the <a href="#gcms-join-window">Join window (× RT/RI tolerance)</a>.</p>
+</details>
+</section>
+<section id="gcms-join-window" class="level3">
+<h3 class="anchored" data-anchor-id="gcms-join-window">Join window (× RT/RI tolerance)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 2 × the retention tolerance · <strong>Shown in</strong> GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>split spot join window</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGcMsApi/Algorithm/Alignment/GcmsPeakJoiner.cs">Code</a></p>
+</div>
+</div>
+<p>The largest distance of two rows that may be joined, as a multiple of the retention tolerance.</p>
+<p><strong>What to choose.</strong> Keep 2; a larger number changes nothing. A smaller one joins fewer rows.</p>
+</section>
+</section>
+<section id="group-ladder-rows" class="level2">
+<h2 class="anchored" data-anchor-id="group-ladder-rows">Ladder noise, second step</h2>
+<p>The <a href="../parameters/peak-detection.html#remove-ladder-noise">first step</a> cleans each file. What slips through appears in the table as many rows with the same m/z, each found in one file. This step removes them.</p>
+<section id="remove-ladder-noise-at-alignment" class="level3">
+<h3 class="anchored" data-anchor-id="remove-ladder-noise-at-alignment">Remove shallow rows that only a few files show (many at one m/z)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> off · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>remove ladder noise at alignment</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/AlignmentRefiner.cs">Code</a></p>
+</div>
+</div>
+<p>Removes flat rows at a noisy m/z that hardly any file shows. LC-MS only, for four files or more. The removed rows are written to a list beside the result (<code>…mdremovedrows.tsv</code>).</p>
+<p><strong>What to choose.</strong> In the program it is switched together with the first step on the peak detection page.</p>
+<p><strong>How to see that it is wrong.</strong> Sort the table by m/z. Long blocks with one m/z and a fill percentage near zero mean that ladder noise is left. Look into the list of removed rows for compounds that you know.</p>
+<details class="maths">
+<summary>
+The maths
+</summary>
+<p>The rise of a row is the largest value over its detected peaks of</p>
+<p><span class="math display">\[100 \times \frac{\text{top} - \text{higher valley beside it}}{\text{top}}\]</span></p>
+<p>with the valleys searched within one peak width beyond the edges. A row is <strong>shallow</strong> when its rise is below <a href="#ladder-row-max-rise">Maximum rise (of the peak’s height)</a>. It is removed when it is shallow, was detected in at most <span class="math inline">\(\min(F, \lfloor n/4 \rfloor)\)</span> of the <span class="math inline">\(n\)</span> files with <span class="math inline">\(F\)</span> = <a href="#ladder-row-max-files">Maximum number of files with the peak</a>, and when at least <a href="#ladder-row-min-rows">Minimum number of shallow rows at the m/z</a> shallow rows lie at its m/z (± half of the <a href="../parameters/data-collection.html#ms1-tolerance">MS1 tolerance</a>). Rows with a library match that also fits the retention time stay.</p>
+</details>
+</section>
+<section id="ladder-row-max-rise" class="level3">
+<h3 class="anchored" data-anchor-id="ladder-row-max-rise">Maximum rise (of the peak’s height)</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 40 % · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>alignment ladder noise maximum rise</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/LadderNoiseRowCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>Only rows whose peaks rise by less than this share of their height can be removed.</p>
+<ul>
+<li><strong>Larger:</strong> to remove more rows.</li>
+<li><strong>Smaller:</strong> to remove only the flattest ones.</li>
+</ul>
+</section>
+<section id="ladder-row-max-files" class="level3">
+<h3 class="anchored" data-anchor-id="ladder-row-max-files">Maximum number of files with the peak</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 1 files · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>alignment ladder noise maximum files</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/LadderNoiseRowCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>Only rows found in at most this many files can be removed. Real compounds are usually found in more than one.</p>
+<ul>
+<li><strong>Larger:</strong> in large studies when noise rows are found in 2 or 3 files.</li>
+<li><strong>Smaller:</strong> 1 is the most careful value.</li>
+</ul>
+</section>
+<section id="ladder-row-min-rows" class="level3">
+<h3 class="anchored" data-anchor-id="ladder-row-min-rows">Minimum number of shallow rows at the m/z</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-expert">leave it alone</span> · <strong>Default</strong> 10 rows · <strong>Shown in</strong> LC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: <code>alignment ladder noise minimum rows</code> · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialCore/Algorithm/Alignment/LadderNoiseRowCleanup.cs">Code</a></p>
+</div>
+</div>
+<p>How many flat rows an m/z must have before any of them is removed.</p>
+<ul>
+<li><strong>Larger:</strong> to be more careful.</li>
+<li><strong>Smaller:</strong> to act on m/z with fewer noise rows.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/systemsomicslab\.github\.io\/msdial5tutorial\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

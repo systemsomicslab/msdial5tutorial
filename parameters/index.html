@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="What every setting of MS-DIAL 5 does, and which ones you can leave alone.">
+
+<title>Parameter reference – MS-DIAL 5 tutorial</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a3e212a3e88ec142cac90d7a5c41b7af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">MS-DIAL 5 tutorial</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../lipidomics.html"> 
+<span class="menu-text">Lipidomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../metabolomics.html"> 
+<span class="menu-text">Metabolomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../proteomics.html"> 
+<span class="menu-text">Proteomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../imaging.html"> 
+<span class="menu-text">Mass spectrometry imaging</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../consoleapp.html"> 
+<span class="menu-text">Console app</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../galaxy.html"> 
+<span class="menu-text">Console app in Galaxy</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../parameters/index.html" aria-current="page"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-utilities" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Utilities</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-utilities">    
+        <li>
+    <a class="dropdown-item" href="../utils.html">
+ <span class="dropdown-text">Other utilities</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../duplicate_alignment_spotfeature.html">
+ <span class="dropdown-text">Duplicate alignment spot feature to separate isomers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Determining MS data types.html">
+ <span class="dropdown-text">Determining Mass Spectrometry (MS) Data Types in MS-Dial: Centroid or Profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Determine the optimal minimum peak height.html">
+ <span class="dropdown-text">Determining optimal minimum peak height</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Explanation on each parameter of MS-Dial 5.html">
+ <span class="dropdown-text">Tutorial on MS-Dial 5</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#basic" id="toc-basic" class="nav-link active" data-scroll-target="#basic">You usually need only these</a>
+  <ul class="collapse">
+  <li><a href="#start" id="toc-start" class="nav-link" data-scroll-target="#start">Start here: what kind of data do you have?</a></li>
+  <li><a href="#lc-ms" id="toc-lc-ms" class="nav-link" data-scroll-target="#lc-ms">LC-MS</a></li>
+  <li><a href="#gc-ms" id="toc-gc-ms" class="nav-link" data-scroll-target="#gc-ms">GC-MS</a></li>
+  <li><a href="#direct-infusion" id="toc-direct-infusion" class="nav-link" data-scroll-target="#direct-infusion">Direct infusion</a></li>
+  <li><a href="#ion-mobility" id="toc-ion-mobility" class="nav-link" data-scroll-target="#ion-mobility">Ion mobility and imaging</a></li>
+  <li><a href="#all-data" id="toc-all-data" class="nav-link" data-scroll-target="#all-data">For all kinds of data</a></li>
+  </ul></li>
+  <li><a href="#special" id="toc-special" class="nav-link" data-scroll-target="#special">Only in a special case</a></li>
+  <li><a href="#expert" id="toc-expert" class="nav-link" data-scroll-target="#expert">Leave these alone</a></li>
+  <li><a href="#no-effect" id="toc-no-effect" class="nav-link" data-scroll-target="#no-effect">These do nothing at present</a></li>
+  <li><a href="#look-alikes" id="toc-look-alikes" class="nav-link" data-scroll-target="#look-alikes">Settings that look alike</a></li>
+  <li><a href="#how-to-read" id="toc-how-to-read" class="nav-link" data-scroll-target="#how-to-read">How to read an entry</a></li>
+  <li><a href="#pages" id="toc-pages" class="nav-link" data-scroll-target="#pages">All pages</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Parameter reference</h1>
+</div>
+
+<div>
+  <div class="description">
+    What every setting of MS-DIAL 5 does, and which ones you can leave alone.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>MS-DIAL 5 has 190 settings, but a normal study needs about ten of them. This section says which ones, and explains all others for the day you need them.</p>
+<p>There is one page for each page of the settings window, and one entry for each setting. An entry tells in plain words what the setting does, when to make it larger or smaller, and how to see that it is wrong. The formulas are folded away under <strong>The maths</strong>.</p>
+<section id="basic" class="level2">
+<h2 class="anchored" data-anchor-id="basic">You usually need only these</h2>
+<section id="start" class="level3">
+<h3 class="anchored" data-anchor-id="start">Start here: what kind of data do you have?</h3>
+<p>Two settings on the page <a href="../parameters/measurement-parameters.html">Measurement parameters</a> tell MS-DIAL how your data were measured. All files of one project must be of the same kind.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 18%">
+<col style="width: 33%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Your data</th>
+<th><a href="../parameters/measurement-parameters.html#ionization-type">Ionization type</a></th>
+<th><a href="../parameters/measurement-parameters.html#separation-type">Separation type</a></th>
+<th>Then go to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>LC-MS/MS</strong>; also CE, SFC, and GC-MS/MS with soft ionization</td>
+<td>Soft ionization</td>
+<td>Chromatography</td>
+<td><a href="#lc-ms">LC-MS</a></td>
+</tr>
+<tr class="even">
+<td><strong>GC-MS</strong> with electron ionization (EI)</td>
+<td>Hard ionization</td>
+<td>Chromatography (preset, the box is grey)</td>
+<td><a href="#gc-ms">GC-MS</a></td>
+</tr>
+<tr class="odd">
+<td><strong>Direct infusion</strong> (DI-MS, no column)</td>
+<td>Soft ionization</td>
+<td>Direct infusion</td>
+<td><a href="#direct-infusion">Direct infusion</a></td>
+</tr>
+<tr class="even">
+<td><strong>Ion mobility with LC</strong></td>
+<td>Soft ionization</td>
+<td>Chromatography, and tick Ion mobility</td>
+<td><a href="#ion-mobility">Ion mobility</a></td>
+</tr>
+<tr class="odd">
+<td><strong>Ion mobility without LC</strong></td>
+<td>Soft ionization</td>
+<td>Direct infusion, and tick Ion mobility</td>
+<td><a href="#ion-mobility">Ion mobility</a></td>
+</tr>
+<tr class="even">
+<td><strong>Imaging</strong></td>
+<td>Soft ionization</td>
+<td>Direct infusion, and tick Imaging; tick Ion mobility too if your files hold it</td>
+<td><a href="#ion-mobility">Imaging</a></td>
+</tr>
+</tbody>
+</table>
+<p>In the window, examples stand in brackets behind these names, for example “Chromatography (GC, LC, CE, or SFC)”. Imaging can only be ticked after Direct infusion is chosen.</p>
+<p><strong>DDA, SWATH or AIF?</strong> You choose this for each file, one page earlier, in the file table of the page <strong>Raw measurement files</strong>.</p>
+<ul>
+<li><strong>DDA</strong> (data-dependent): the instrument picks single ions and fragments them one by one. Take it for GC-MS and for files without MS/MS too.</li>
+<li><strong>SWATH</strong>: the instrument fragments all ions of a wide m/z window together, one window after the other.</li>
+<li><strong>AIF</strong>: the instrument fragments all ions at once.</li>
+</ul>
+<p>SWATH and AIF are the two kinds of <strong>DIA</strong> (data-independent). Every file starts as DDA, so change it for DIA files; <strong>Set to all</strong> changes all files together. For the tables of this section you need not think about the difference again: their settings are set in the same way for DDA and DIA.</p>
+</section>
+<section id="lc-ms" class="level3">
+<h3 class="anchored" data-anchor-id="lc-ms">LC-MS</h3>
+<p>● = set or check it in every study. <strong>MSP</strong> is a text format for libraries of spectra. A <strong>pooled QC</strong> is a mixture of a little of every sample, measured again and again during the run.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 46%">
+<col style="width: 9%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>What to do</th>
+<th style="text-align: center;">Lipids</th>
+<th style="text-align: center;">Metabolites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../parameters/measurement-parameters.html#data-type-ms1">Data type (MS1)</a> and <a href="../parameters/measurement-parameters.html#data-type-ms2">(MS/MS)</a></td>
+<td>Look at a spectrum in the RawDataViewer. One line for each ion is centroid (most files), a group of close lines is profile. Only the MS/MS type changes the results</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/measurement-parameters.html#ion-mode">Ion mode</a></td>
+<td>Positive or negative</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/measurement-parameters.html#target-omics">Target omics</a></td>
+<td>Choose Lipidomics for lipids</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/peak-detection.html#minimum-peak-height">Minimum peak height</a></td>
+<td>Fit it to the noise of your instrument</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/spectrum-deconvolution.html#msms-abundance-cutoff">MS/MS abundance cut off</a></td>
+<td>Look at some MS/MS spectra. A row of many low ions of nearly the same height, like a barcode, is noise: set the value just above it. This is common in Q-TOF files, for example of Agilent and SCIEX instruments. Leave 0 when the spectra are clean</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/identification.html#lipid-solvent-type">Solvent type</a></td>
+<td>The salt in your mobile phase</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/identification.html#lipid-classes-and-adducts">Lipid classes and adducts (Select)</a></td>
+<td>The classes that can be in your sample</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/identification.html#database-path">Database path</a></td>
+<td>Your MSP library</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/adduct-ion.html#searched-adducts">Adducts to search</a></td>
+<td>The ions that your mobile phase forms</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/alignment-parameters.html#alignment-reference-file">Reference file of the alignment</a></td>
+<td>A pooled QC from the middle of the sequence</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/alignment-parameters.html#alignment-rt-tolerance">Retention time tolerance of the alignment</a></td>
+<td>A little more than the shift between your files</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/alignment-parameters.html#blank-filter">Remove features based on blank information</a></td>
+<td>Switch it on when you measured blanks</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="gc-ms" class="level3">
+<h3 class="anchored" data-anchor-id="gc-ms">GC-MS</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 68%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../parameters/measurement-parameters.html#data-type-ms1">Data type (MS1)</a></td>
+<td>Profile or centroid, as for LC-MS. Here it changes the results</td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/peak-detection.html#gcms-accuracy-type">Accurate MS</a></td>
+<td>Check it for a TOF or an Orbitrap. Leave it unchecked for a quadrupole</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/peak-detection.html#minimum-peak-height">Minimum peak height</a></td>
+<td>Fit it to the noise of your instrument</td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/identification.html#gcms-msp-file">MSP file</a></td>
+<td>Your library of EI spectra. Without it no compound gets a name</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/identification.html#gcms-retention-type">RI or RT</a></td>
+<td>Retention index (RI) when you measured alkanes or FAMEs with your samples and the library holds indices. Retention time (RT) with a library of your own method. <strong>Neither of the two?</strong> Choose RT, switch the <a href="../parameters/identification.html#gcms-use-retention-for-scoring">retention scoring</a> off and type a very large <a href="../parameters/identification.html#gcms-rt-tolerance">retention time tolerance</a>, for example 1000. Then only the spectra are compared. A new project starts with RI, and the window does not go on without index files</td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/identification.html#gcms-ri-compound-type">Index type</a> and <a href="../parameters/identification.html#gcms-ri-index-files">index files</a></td>
+<td>For RI: alkanes or FAMEs, as in the library, and for every file the table of its own batch</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/identification.html#gcms-identification-score-cutoff">Identification score cut off</a> and <a href="../parameters/identification.html#gcms-use-retention-for-scoring">retention scoring</a></td>
+<td>Look here first when the names look wrong</td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/alignment-parameters.html#gcms-alignment-index-type">Use RI or RT</a> of the alignment</td>
+<td>RI when every file has its index table. A new project starts with RT</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/alignment-parameters.html#gcms-alignment-ri-tolerance">Index tolerance</a> or <a href="../parameters/alignment-parameters.html#alignment-rt-tolerance">time tolerance</a> of the alignment</td>
+<td>Index: 20 for alkanes, 2000 to 3000 for FAMEs. Time: a little more than the shift between your files</td>
+</tr>
+</tbody>
+</table>
+<p>Set the <a href="../parameters/alignment-parameters.html#alignment-reference-file">reference file</a> and the <a href="../parameters/alignment-parameters.html#blank-filter">blank filter</a> as for LC-MS.</p>
+</section>
+<section id="direct-infusion" class="level3">
+<h3 class="anchored" data-anchor-id="direct-infusion">Direct infusion</h3>
+<p>Use the table for <a href="#lc-ms">LC-MS</a>. The retention time tolerance does not exist here, and three things need special care:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 68%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MS1 spectra as profile</strong></td>
+<td>The peaks are found on the shape of each ion along the m/z axis. In a centroid spectrum an ion is a single line, and many ions are missed without a message. Check one file in the RawDataViewer with the method type DI-MS/MS: every ion must be a group of close lines. Do not use peak picking for MS1 when you convert to mzML or imzML. Orbitrap raw files are always read as centroid: convert them to mzML, again without peak picking. The setting <a href="../parameters/measurement-parameters.html#data-type-ms1">Data type (MS1)</a> cannot replace this</td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/data-collection.html#ms1-selection-method">MS1 selection method</a></td>
+<td>Says which scans make the one MS1 spectrum of a file. TIC takes the one scan with the largest total signal. Average and Sum use all scans, which lowers the noise when the infusion was stable. They need a smaller <a href="../parameters/data-collection.html#ms1-average-mz-width">Width of mz to average</a> than the default 0.01: about 0.005 for a resolution of 20 000, 0.002 for 60 000 and 0.001 for 140 000</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/peak-detection.html#minimum-peak-height">Minimum peak height</a></td>
+<td>Fit it after you have chosen the method above: in a sum of scans all peaks are higher</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ion-mobility" class="level3">
+<h3 class="anchored" data-anchor-id="ion-mobility">Ion mobility and imaging</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 20%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Your data</th>
+<th>Set it like</th>
+<th>And</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Ion mobility with LC</strong></td>
+<td><a href="#lc-ms">LC-MS</a></td>
+<td>Choose your instrument under <a href="../parameters/mobility-parameters.html#ion-mobility-type">Mobility type</a></td>
+</tr>
+<tr class="even">
+<td><strong>Ion mobility without LC</strong></td>
+<td><a href="#direct-infusion">Direct infusion</a></td>
+<td>Choose your instrument under <a href="../parameters/mobility-parameters.html#ion-mobility-type">Mobility type</a>. The MS1 spectra need not be profile, because the peaks are found along the mobility axis</td>
+</tr>
+<tr class="odd">
+<td><strong>Imaging</strong></td>
+<td><a href="#direct-infusion">Direct infusion</a></td>
+<td>Skip the MS1 selection method and the alignment page: images are not aligned. The peaks are found in the sum of all pixels, so fit the <a href="../parameters/peak-detection.html#minimum-peak-height">Minimum peak height</a> to this sum and not to one pixel. With ion mobility, choose the <a href="../parameters/mobility-parameters.html#ion-mobility-type">Mobility type</a> too</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Is your mobility in milliseconds</strong> (drift tube, travelling wave)? Then raise the <a href="../parameters/alignment-parameters.html#alignment-drift-tolerance">Drift time tolerance</a> of the alignment to a little more than the shift between your files. The default 0.02 is made for 1/K0 values. In milliseconds it is so narrow that one ion can end up in two rows.</p>
+</section>
+<section id="all-data" class="level3">
+<h3 class="anchored" data-anchor-id="all-data">For all kinds of data</h3>
+<p>The <a href="../parameters/data-collection.html#number-of-threads">Number of threads</a> changes no result, but the run gets faster when you raise it.</p>
+<p>Examples from the first click to the result: <a href="../lipidomics.html">lipidomics</a> (LC-MS, direct infusion, ion mobility), <a href="../metabolomics.html">metabolomics</a> (GC-MS, LC-MS), <a href="../proteomics.html">proteomics</a> and <a href="../imaging.html">imaging</a>.</p>
+</section>
+</section>
+<section id="special" class="level2">
+<h2 class="anchored" data-anchor-id="special">Only in a special case</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>When …</th>
+<th>look at</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>lipids were fragmented with EIEIO, OAD or EID</td>
+<td><a href="../parameters/measurement-parameters.html#collision-type">Collision type</a></td>
+</tr>
+<tr class="even">
+<td>the library holds retention times of your own method</td>
+<td><a href="../parameters/identification.html#use-rt-for-scoring">Use retention time for scoring</a>, <a href="../parameters/identification.html#identification-rt-tolerance">Retention time tolerance</a></td>
+</tr>
+<tr class="odd">
+<td>you search more than one library</td>
+<td><a href="../parameters/identification.html#annotation-method-list">List of annotation methods</a></td>
+</tr>
+<tr class="even">
+<td>retention times shift by more than a peak width between files</td>
+<td><a href="../parameters/alignment-parameters.html#auto-rt-correction">Automatic RT correction (Execute for alignment)</a></td>
+</tr>
+<tr class="odd">
+<td>all masses are off by several ppm</td>
+<td><a href="../parameters/mass-recalibration.html#mass-recalibration">mass recalibration</a></td>
+</tr>
+<tr class="even">
+<td>peaks have fewer than five points</td>
+<td><a href="../parameters/peak-detection.html#minimum-peak-width">Minimum peak width</a></td>
+</tr>
+<tr class="odd">
+<td>known background ions disturb</td>
+<td><a href="../parameters/peak-detection.html#exclusion-mass-list">Exclusion mass list</a></td>
+</tr>
+<tr class="even">
+<td>DIA spectra are mixed with those of neighbours</td>
+<td><a href="../parameters/spectrum-deconvolution.html#sigma-window-value">Sigma window value</a></td>
+</tr>
+<tr class="odd">
+<td>you compare groups</td>
+<td><a href="../parameters/alignment-parameters.html#n-percent-in-one-group">N% detected in at least one group</a></td>
+</tr>
+<tr class="even">
+<td>the run starts or ends with a dirty part, or is longer than 100 min</td>
+<td><a href="../parameters/data-collection.html#retention-time-begin">Retention time begin</a>, <a href="../parameters/data-collection.html#retention-time-end">Retention time range end</a></td>
+</tr>
+<tr class="odd">
+<td>you look for compounds with chlorine or bromine</td>
+<td><a href="../parameters/data-collection.html#consider-cl-br">Consider Cl and Br elements</a></td>
+</tr>
+<tr class="even">
+<td>you expect ions with three or more charges</td>
+<td><a href="../parameters/data-collection.html#max-charge-number">Maximum charged number</a></td>
+</tr>
+<tr class="odd">
+<td>there are many tiny peaks on tails, or at one m/z</td>
+<td><a href="../parameters/peak-detection.html#remove-tail-spikes">tail spikes</a>, <a href="../parameters/peak-detection.html#remove-ladder-noise">ladder noise</a></td>
+</tr>
+<tr class="even">
+<td>you used a labelled nutrient</td>
+<td><a href="../parameters/isotope-tracking.html#isotope-tracking">Tracking of isotope labels</a></td>
+</tr>
+<tr class="odd">
+<td>the file type of the library is not recognised</td>
+<td><a href="../parameters/identification.html#database-type">Database type</a></td>
+</tr>
+</tbody>
+</table>
+<p>All settings for special cases:</p>
+<ul>
+<li><strong>Data collection:</strong> <a href="../parameters/data-collection.html#ms1-tolerance">MS1 tolerance</a>, <a href="../parameters/data-collection.html#ms2-tolerance">MS2 tolerance</a>, <a href="../parameters/data-collection.html#ms1-scan-time-range">MS1 scan time range</a>, <a href="../parameters/data-collection.html#ms1-average-mz-width">Width of mz to average</a>, <a href="../parameters/data-collection.html#retention-time-begin">Retention time begin</a>, <a href="../parameters/data-collection.html#retention-time-end">Retention time range end</a>, <a href="../parameters/data-collection.html#accumulated-rt-range">Accumulation retention time range</a>, <a href="../parameters/data-collection.html#max-charge-number">Maximum charged number</a>, <a href="../parameters/data-collection.html#consider-cl-br">Consider Cl and Br elements</a></li>
+<li><strong>Peak detection:</strong> <a href="../parameters/peak-detection.html#mass-slice-width">Mass slice width</a>, <a href="../parameters/peak-detection.html#smoothing-level">Smoothing level</a>, <a href="../parameters/peak-detection.html#minimum-peak-width">Minimum peak width</a>, <a href="../parameters/peak-detection.html#remove-tail-spikes">Remove small spike peaks on unresolved tails</a>, <a href="../parameters/peak-detection.html#tail-spike-preset">Preset</a>, <a href="../parameters/peak-detection.html#remove-ladder-noise">Remove ladder noise (many small peaks at one m/z)</a>, <a href="../parameters/peak-detection.html#exclusion-mass-list">Exclusion mass list</a>, <a href="../parameters/peak-detection.html#gcms-average-peak-width">Average peak width (GC-MS)</a></li>
+<li><strong>Spectrum deconvolution:</strong> <a href="../parameters/spectrum-deconvolution.html#sigma-window-value">Sigma window value</a>, <a href="../parameters/spectrum-deconvolution.html#msms-relative-abundance-cutoff">MS/MS relative abundance cut off</a>, <a href="../parameters/spectrum-deconvolution.html#msms-entropy-cleanup">MS/MS entropy cleanup</a></li>
+<li><strong>Identification:</strong> <a href="../parameters/identification.html#annotation-method-list">List of annotation methods</a>, <a href="../parameters/identification.html#identification-ms1-tolerance">Accurate mass tolerance (MS1)</a>, <a href="../parameters/identification.html#identification-ms2-tolerance">Accurate mass tolerance (MS2)</a>, <a href="../parameters/identification.html#identification-ccs-tolerance">Collision cross section tolerance</a>, <a href="../parameters/identification.html#dot-product-cutoff">Dot product score</a>, <a href="../parameters/identification.html#weighted-dot-product-cutoff">Weighted dot product score</a>, <a href="../parameters/identification.html#reverse-dot-product-cutoff">Reverse dot product score</a>, <a href="../parameters/identification.html#matched-spectrum-percentage">Matched spectrum percentage</a>, <a href="../parameters/identification.html#minimum-matched-spectrum">Minimum number of matched spectrum</a>, <a href="../parameters/identification.html#use-rt-for-filtering">Use retention time for filtering</a>, <a href="../parameters/identification.html#use-ccs-for-scoring">Use collision cross section for scoring</a>, <a href="../parameters/identification.html#use-ccs-for-filtering">Use collision cross section for filtering</a>, <a href="../parameters/identification.html#gcms-ri-tolerance">Retention index tolerance</a>, <a href="../parameters/identification.html#gcms-rt-tolerance">Retention time tolerance (GC-MS)</a>, <a href="../parameters/identification.html#gcms-identification-mz-tolerance">m/z tolerance (GC-MS)</a>, <a href="../parameters/identification.html#gcms-weighted-dot-product-cutoff">Weighted dot product score cut off (GC-MS)</a>, <a href="../parameters/identification.html#gcms-use-retention-for-filtering">Use retention information for filtering</a>, <a href="../parameters/identification.html#gcms-use-msp-quant-mass">Use quant masses defined in MSP format file</a>, <a href="../parameters/identification.html#gcms-only-top-hit">Only report the top hit</a></li>
+<li><strong>Mass recalibration:</strong> <a href="../parameters/mass-recalibration.html#mass-recalibration">Recalibrate MS1 and MS2 m/z</a></li>
+<li><strong>Alignment parameters:</strong> <a href="../parameters/alignment-parameters.html#run-alignment">Alignment parameters setting (check box)</a>, <a href="../parameters/alignment-parameters.html#alignment-drift-tolerance">Drift time tolerance</a>, <a href="../parameters/alignment-parameters.html#alignment-ms1-tolerance">MS1 tolerance</a>, <a href="../parameters/alignment-parameters.html#auto-rt-correction">Automatic RT correction (Execute for alignment)</a>, <a href="../parameters/alignment-parameters.html#auto-rt-anchor-mode">Anchor mode</a>, <a href="../parameters/alignment-parameters.html#auto-rt-match-tolerance">Match RT tolerance</a>, <a href="../parameters/alignment-parameters.html#peak-count-filter">Peak count filter</a>, <a href="../parameters/alignment-parameters.html#n-percent-in-one-group">N% detected in at least one group</a>, <a href="../parameters/alignment-parameters.html#blank-filter-fold-change">Fold change</a>, <a href="../parameters/alignment-parameters.html#keep-removable-features">Keep removable features and assign the tag</a>, <a href="../parameters/alignment-parameters.html#gap-filling-by-compulsion">Gap filling by compulsion</a>, <a href="../parameters/alignment-parameters.html#remove-ladder-noise-at-alignment">Remove shallow rows that only a few files show (many at one m/z)</a>, <a href="../parameters/alignment-parameters.html#gcms-alignment-ei-tolerance">EI similarity tolerance</a>, <a href="../parameters/alignment-parameters.html#gcms-base-peak-quant-mass">Choose base peak’s m/z for rep. quant mass</a></li>
+<li><strong>Isotope tracking:</strong> <a href="../parameters/isotope-tracking.html#isotope-label-element">Labeled element</a>, <a href="../parameters/isotope-tracking.html#isotope-non-labeled-file">Non-labeled reference file</a>, <a href="../parameters/isotope-tracking.html#isotope-fully-labeled-file">Set fully-labeled reference file</a></li>
+</ul>
+</section>
+<section id="expert" class="level2">
+<h2 class="anchored" data-anchor-id="expert">Leave these alone</h2>
+<p>These have defaults that fit nearly all data, or they belong to a step that is off. If a result looks wrong, the reason is hardly ever here.</p>
+<ul>
+<li><strong>Data collection:</strong> <a href="../parameters/data-collection.html#ms1-average-drift-width">Width of drift time to average</a>, <a href="../parameters/data-collection.html#drift-time-begin">Drift time begin</a>, <a href="../parameters/data-collection.html#drift-time-end">Drift time end</a>, <a href="../parameters/data-collection.html#ms1-mass-range-begin">MS1 mass range begin</a>, <a href="../parameters/data-collection.html#ms1-mass-range-end">MS1 mass range end</a>, <a href="../parameters/data-collection.html#ms2-mass-range-begin">MS/MS mass range begin</a>, <a href="../parameters/data-collection.html#ms2-mass-range-end">MS/MS mass range end</a>, <a href="../parameters/data-collection.html#execute-rt-correction">Execute retention time corrections</a>, <a href="../parameters/data-collection.html#max-isotopes-ms1">Maximum number of isotopes</a>, <a href="../parameters/data-collection.html#rt-standards-table">Table of standards (Browse Ref file)</a>, <a href="../parameters/data-collection.html#rt-interpolation-method">Interpolation method</a>, <a href="../parameters/data-collection.html#rt-extrapolation-begin">Extrapolation method to RT begin</a>, <a href="../parameters/data-collection.html#rt-intercept">Intercepts at 0 min</a>, <a href="../parameters/data-collection.html#rt-extrapolation-end">Extrapolation method to RT end</a>, <a href="../parameters/data-collection.html#rt-diff-calculation">Calculation method of RT difference</a>, <a href="../parameters/data-collection.html#rt-correction-smoothing">Smoothing (simple moving average, 50 datapoints)</a>, <a href="../parameters/data-collection.html#rt-correction-skip-confirmation">Do not confirm the RT correction result</a></li>
+<li><strong>Peak detection:</strong> <a href="../parameters/peak-detection.html#smoothing-method">Smoothing method</a>, <a href="../parameters/peak-detection.html#tail-spike-max-height">Maximum height (of the larger peak)</a>, <a href="../parameters/peak-detection.html#tail-spike-max-prominence">Maximum prominence (of the spike’s height)</a>, <a href="../parameters/peak-detection.html#tail-spike-max-width">Maximum width (of the larger peak’s width)</a>, <a href="../parameters/peak-detection.html#tail-spike-max-distance">Maximum distance (from the larger peak)</a>, <a href="../parameters/peak-detection.html#tail-spike-min-decline">Minimum decline before the spike (of its height)</a>, <a href="../parameters/peak-detection.html#tail-spike-min-raw-support">Keep when the raw signal stands out by</a>, <a href="../parameters/peak-detection.html#ladder-min-ripple-ratio">Keep when larger than the ripples by</a>, <a href="../parameters/peak-detection.html#ladder-max-prominence">Maximum prominence (of the peak’s height)</a>, <a href="../parameters/peak-detection.html#ladder-ripple-window">Ripple window (on each side)</a>, <a href="../parameters/peak-detection.html#ladder-min-ripples">Minimum number of ripples</a>, <a href="../parameters/peak-detection.html#remove-regular-ladders">Also remove regular ladders (equally spaced peaks)</a>, <a href="../parameters/peak-detection.html#regular-ladder-min-peaks">Minimum number of peaks in the run</a>, <a href="../parameters/peak-detection.html#regular-ladder-max-spacing-variation">Maximum spacing variation</a></li>
+<li><strong>Spectrum deconvolution:</strong> <a href="../parameters/spectrum-deconvolution.html#exclude-after-precursor">Exclude after precursor ion</a>, <a href="../parameters/spectrum-deconvolution.html#keep-isotopes-until">Keep the isotopic ions until</a>, <a href="../parameters/spectrum-deconvolution.html#keep-isotopes-without-ms2dec">Keep the isotopic ions w/o MS2Dec</a>, <a href="../parameters/spectrum-deconvolution.html#msms-max-entropy">Maximum spectral entropy</a>, <a href="../parameters/spectrum-deconvolution.html#msms-entropy-protected-percent">Never drop ions above</a></li>
+<li><strong>Identification:</strong> <a href="../parameters/identification.html#database-name">Database name</a>, <a href="../parameters/identification.html#annotation-method-name">Annotation method name</a>, <a href="../parameters/identification.html#lipid-collision-type">Collision type (lipid window)</a>, <a href="../parameters/identification.html#identification-relative-amplitude-cutoff">Spectrum amplitude cutoff (relative)</a>, <a href="../parameters/identification.html#identification-absolute-amplitude-cutoff">Spectrum amplitude cutoff (absolute)</a>, <a href="../parameters/identification.html#identification-mass-range-begin">Mass range begin</a>, <a href="../parameters/identification.html#identification-mass-range-end">Mass range end</a>, <a href="../parameters/identification.html#andromeda-delta">Andromeda delta</a>, <a href="../parameters/identification.html#andromeda-max-peaks">Andromeda max peaks</a>, <a href="../parameters/identification.html#peptide-fdr">False discovery rate for peptide</a>, <a href="../parameters/identification.html#peptide-min-mass">Minimum peptide mass</a>, <a href="../parameters/identification.html#peptide-max-mass">Max peptide mass</a>, <a href="../parameters/identification.html#peptide-min-length">Minimum peptide length</a>, <a href="../parameters/identification.html#peptide-ms2-mass-begin">MS2 mass range begin</a>, <a href="../parameters/identification.html#peptide-ms2-mass-end">MS2 mass range end</a>, <a href="../parameters/identification.html#digestion-enzymes">Enzyme setting</a>, <a href="../parameters/identification.html#max-missed-cleavage">Max missed cleavage</a>, <a href="../parameters/identification.html#peptide-modifications">Modification setting</a>, <a href="../parameters/identification.html#max-modifications-per-peptide">Max number of modifications per peptide</a>, <a href="../parameters/identification.html#gcms-identification-mass-begin">m/z range begin (GC-MS)</a>, <a href="../parameters/identification.html#gcms-identification-mass-end">m/z range end (GC-MS)</a>, <a href="../parameters/identification.html#gcms-dot-product-cutoff">Dot product score cut off (GC-MS)</a>, <a href="../parameters/identification.html#gcms-reverse-dot-product-cutoff">Reverse dot product score cut off (GC-MS)</a></li>
+<li><strong>Mass recalibration:</strong> <a href="../parameters/mass-recalibration.html#mass-recalibration-search-window">Search window</a>, <a href="../parameters/mass-recalibration.html#mass-recalibration-minimum-correction">Minimum correction</a></li>
+<li><strong>Alignment parameters:</strong> <a href="../parameters/alignment-parameters.html#alignment-result-name">Result name</a>, <a href="../parameters/alignment-parameters.html#auto-rt-anchor-library">Anchor library</a>, <a href="../parameters/alignment-parameters.html#auto-rt-anchor-peak-selection">User anchor peak selection</a>, <a href="../parameters/alignment-parameters.html#auto-rt-anchor-rt-weight">RT weight (Weighted selection)</a>, <a href="../parameters/alignment-parameters.html#auto-rt-reference-file">Reference file of the RT correction</a>, <a href="../parameters/alignment-parameters.html#auto-rt-local-support-window">Local support window</a>, <a href="../parameters/alignment-parameters.html#auto-rt-minimum-anchors">Minimum anchors</a>, <a href="../parameters/alignment-parameters.html#auto-rt-maximum-anchors">Maximum anchors</a>, <a href="../parameters/alignment-parameters.html#auto-rt-bin-width">RT bin width</a>, <a href="../parameters/alignment-parameters.html#auto-rt-minimum-coverage">Minimum sample coverage</a>, <a href="../parameters/alignment-parameters.html#auto-rt-intensity-quantile">Intensity quantile</a>, <a href="../parameters/alignment-parameters.html#auto-rt-maximum-width-quantile">Maximum peak width quantile</a>, <a href="../parameters/alignment-parameters.html#auto-rt-minimum-sn">Minimum S/N</a>, <a href="../parameters/alignment-parameters.html#auto-rt-minimum-gaussian">Minimum Gaussian similarity</a>, <a href="../parameters/alignment-parameters.html#auto-rt-minimum-ideal-slope">Minimum ideal slope</a>, <a href="../parameters/alignment-parameters.html#auto-rt-outlier-mad">Outlier MAD threshold</a>, <a href="../parameters/alignment-parameters.html#auto-rt-centrality-weight">Reference centrality weight</a>, <a href="../parameters/alignment-parameters.html#auto-rt-interpolate-blanks">Interpolate Blanks by analytical order</a>, <a href="../parameters/alignment-parameters.html#alignment-rt-factor">Retention time factor</a>, <a href="../parameters/alignment-parameters.html#alignment-drift-factor">Drift time factor</a>, <a href="../parameters/alignment-parameters.html#alignment-ms1-factor">MS1 factor</a>, <a href="../parameters/alignment-parameters.html#blank-filter-criterion">Sample max or sample average</a>, <a href="../parameters/alignment-parameters.html#keep-reference-matched">Keep ‘reference matched’ metabolite features</a>, <a href="../parameters/alignment-parameters.html#keep-suggested">Keep ‘suggested (w/o MS2)’ metabolite features</a>, <a href="../parameters/alignment-parameters.html#align-reference-matched-only">Do alignment for ref.matched peaks only</a>, <a href="../parameters/alignment-parameters.html#ladder-row-max-rise">Maximum rise (of the peak’s height)</a>, <a href="../parameters/alignment-parameters.html#ladder-row-max-files">Maximum number of files with the peak</a>, <a href="../parameters/alignment-parameters.html#ladder-row-min-rows">Minimum number of shallow rows at the m/z</a>, <a href="../parameters/alignment-parameters.html#gcms-alignment-ri-factor">Retention index factor</a>, <a href="../parameters/alignment-parameters.html#gcms-alignment-ei-factor">EI similarity factor</a>, <a href="../parameters/alignment-parameters.html#gcms-join-split-rows">Join spots split by retention drift</a>, <a href="../parameters/alignment-parameters.html#gcms-join-window">Join window (× RT/RI tolerance)</a></li>
+<li><strong>Mobility parameters:</strong> <a href="../parameters/mobility-parameters.html#ccs-dtims-beta">Beta (DTIMS)</a>, <a href="../parameters/mobility-parameters.html#ccs-dtims-tfix">TFix (DTIMS)</a>, <a href="../parameters/mobility-parameters.html#ccs-twims-coefficient">Coefficient (TWIMS)</a>, <a href="../parameters/mobility-parameters.html#ccs-twims-t0">T0 (TWIMS)</a>, <a href="../parameters/mobility-parameters.html#ccs-twims-exponent">Exponent (TWIMS)</a></li>
+</ul>
+</section>
+<section id="no-effect" class="level2">
+<h2 class="anchored" data-anchor-id="no-effect">These do nothing at present</h2>
+<p>They are shown in the settings window up to version 5.5.261105, but no part of the program reads them. Later versions do not show them.</p>
+<ul>
+<li><strong>Spectrum deconvolution:</strong> <a href="../parameters/spectrum-deconvolution.html#run-rt-deconvolution">Run RT deconvolution</a></li>
+<li><strong>Identification:</strong> <a href="../parameters/identification.html#protein-fdr">False discovery rate for protein</a></li>
+<li><strong>Isotope tracking:</strong> <a href="../parameters/isotope-tracking.html#isotope-target-formula-library">Use target formula library</a></li>
+</ul>
+</section>
+<section id="look-alikes" class="level2">
+<h2 class="anchored" data-anchor-id="look-alikes">Settings that look alike</h2>
+<p>Some things can be set in two or three places. The places are independent unless the last column says otherwise.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Places</th>
+<th>What each one does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MS1 tolerance</td>
+<td><a href="../parameters/data-collection.html#ms1-tolerance">data collection</a>, <a href="../parameters/identification.html#identification-ms1-tolerance">identification</a>, <a href="../parameters/alignment-parameters.html#alignment-ms1-tolerance">alignment</a></td>
+<td>collects the ions of one peak; compares a peak with the library; compares the peaks of two files</td>
+</tr>
+<tr class="even">
+<td>Retention time tolerance</td>
+<td><a href="../parameters/identification.html#identification-rt-tolerance">identification</a>, <a href="../parameters/alignment-parameters.html#alignment-rt-tolerance">alignment</a></td>
+<td>compares a peak with the library; compares the peaks of two files</td>
+</tr>
+<tr class="odd">
+<td>MS/MS tolerance</td>
+<td><a href="../parameters/data-collection.html#ms2-tolerance">data collection</a>, <a href="../parameters/identification.html#identification-ms2-tolerance">identification</a></td>
+<td>gives a scan to its peak; compares fragments with the library</td>
+</tr>
+<tr class="even">
+<td>MS/MS intensity limits</td>
+<td>deconvolution (<a href="../parameters/spectrum-deconvolution.html#msms-abundance-cutoff">absolute</a>, <a href="../parameters/spectrum-deconvolution.html#msms-relative-abundance-cutoff">relative</a>), identification (<a href="../parameters/identification.html#identification-absolute-amplitude-cutoff">absolute</a>, <a href="../parameters/identification.html#identification-relative-amplitude-cutoff">relative</a>)</td>
+<td>the first two clean the spectra that are stored; the other two clean them once more for the search</td>
+</tr>
+<tr class="odd">
+<td>MS/MS mass range</td>
+<td>data collection (<a href="../parameters/data-collection.html#ms2-mass-range-begin">begin</a>, <a href="../parameters/data-collection.html#ms2-mass-range-end">end</a>), identification (<a href="../parameters/identification.html#identification-mass-range-begin">begin</a>, <a href="../parameters/identification.html#identification-mass-range-end">end</a>)</td>
+<td>what is read from the files; what is compared</td>
+</tr>
+<tr class="even">
+<td>Reference file</td>
+<td><a href="../parameters/alignment-parameters.html#alignment-reference-file">alignment</a>, <a href="../parameters/alignment-parameters.html#auto-rt-reference-file">automatic RT correction</a></td>
+<td>starts the table; is the target of the shift, and replaces the first one when the correction is on</td>
+</tr>
+<tr class="odd">
+<td>RT correction</td>
+<td><a href="../parameters/data-collection.html#execute-rt-correction">data collection</a>, <a href="../parameters/alignment-parameters.html#auto-rt-correction">alignment</a></td>
+<td>with your own table, before the peaks are searched; automatic, for the alignment only. Use one of them</td>
+</tr>
+<tr class="even">
+<td>Ladder noise</td>
+<td><a href="../parameters/peak-detection.html#remove-ladder-noise">peak detection</a>, <a href="../parameters/alignment-parameters.html#remove-ladder-noise-at-alignment">alignment</a></td>
+<td>cleans each file; cleans the table. Switched together in the window, separately in the method file</td>
+</tr>
+<tr class="odd">
+<td>Collision type</td>
+<td><a href="../parameters/measurement-parameters.html#collision-type">measurement</a>, <a href="../parameters/identification.html#lipid-collision-type">lipid window</a></td>
+<td>the same setting shown twice</td>
+</tr>
+<tr class="even">
+<td>RI or RT, GC-MS</td>
+<td><a href="../parameters/identification.html#gcms-retention-type">identification</a>, <a href="../parameters/alignment-parameters.html#gcms-alignment-index-type">alignment</a></td>
+<td>for the names; for the alignment. The defaults differ</td>
+</tr>
+<tr class="odd">
+<td>Retention factor, GC-MS</td>
+<td><a href="../parameters/alignment-parameters.html#alignment-rt-factor">time</a>, <a href="../parameters/alignment-parameters.html#gcms-alignment-ri-factor">index</a></td>
+<td>one stored number behind two boxes; the box of the index is used</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="how-to-read" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-read">How to read an entry</h2>
+<ul>
+<li><span class="tier tier-basic">usually needed</span>, <span class="tier tier-advanced">for special cases</span> and <span class="tier tier-expert">leave it alone</span> say how often a setting has to be changed.</li>
+<li><strong>Default</strong> is the value of a new project. The program may choose another one for GC-MS or lipidomics; this is given in brackets.</li>
+<li><strong>Method file</strong> is the name of the setting in the parameter file of the <a href="../consoleapp.html">Console app</a>. When the name is missing in the file, the Console app takes its own default. That can differ from the default on these pages, above all for GC-MS and for the score cut-offs of lipids. So write down every value that matters; the <code>template</code> command of the Console app gives you a file to start from.</li>
+<li><strong>Since</strong> is the first version that shows the setting. “The release after 5.5.261105” is not out yet.</li>
+<li><strong>Code</strong> leads to the file of the source code where the number is used. The formulas on these pages were read from this code.</li>
+<li>The figures are drawn with invented numbers.</li>
+</ul>
+<p>Every entry has a fixed address, such as <code>parameters/peak-detection.html#minimum-peak-height</code>. All addresses and facts are in one file for programs, <a href="parameters.json">parameters.json</a>.</p>
+</section>
+<section id="pages" class="level2">
+<h2 class="anchored" data-anchor-id="pages">All pages</h2>
+<ul>
+<li><a href="../parameters/measurement-parameters.html">Measurement parameters</a>: ionization, data type, polarity</li>
+<li><a href="../parameters/data-collection.html">Data collection</a>: which data are read, mass tolerances, threads</li>
+<li><a href="../parameters/peak-detection.html">Peak detection</a>: what counts as a peak</li>
+<li><a href="../parameters/spectrum-deconvolution.html">Spectrum deconvolution</a>: how MS/MS spectra are cleaned and separated</li>
+<li><a href="../parameters/identification.html">Identification</a>: libraries, tolerances, score cut-offs</li>
+<li><a href="../parameters/mass-recalibration.html">Mass recalibration</a>: correcting a drifted calibration</li>
+<li><a href="../parameters/adduct-ion.html">Adduct ion</a>: which ions of one compound are linked</li>
+<li><a href="../parameters/alignment-parameters.html">Alignment parameters</a>: one table for all files</li>
+<li><a href="../parameters/isotope-tracking.html">Isotope tracking</a>: labelled compounds</li>
+<li><a href="../parameters/mobility-parameters.html">Mobility parameters</a>: from the mobility to the CCS</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/systemsomicslab\.github\.io\/msdial5tutorial\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
