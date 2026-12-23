@@ -11,30 +11,86 @@ This is the first part: peak detection, identification and alignment. Names of s
 
 ## You usually need only these {#basic}
 
-For LC-MS data. ● = set or check it in every study.
+### Start here: what kind of data do you have? {#start}
 
-Some words in the table: in **DDA** (data-dependent) files the instrument picks single ions and fragments them one by one; in **DIA** (data-independent, such as SWATH or all-ion) files it fragments all ions of a wide m/z window together. **MSP** is a text format for libraries of spectra. A **pooled QC** is a mixture of a little of every sample, measured again and again during the run.
+Two settings on the page Measurement parameters tell MS-DIAL how your data were measured. All files of one project must be of the same kind.
 
-| Setting | What to do | Lipids, DDA | Metabolites, DDA | Metabolites, DIA |
-|---|---|:---:|:---:|:---:|
-| Data type (MS1) and (MS/MS) | Profile or centroid, as your files are | ● | ● | ● |
-| Ion mode | Positive or negative | ● | ● | ● |
-| Target omics | Choose Lipidomics for lipids | ● | | |
-| [Minimum peak height](peak-detection.qmd#minimum-peak-height) | Fit it to the noise of your instrument | ● | ● | ● |
-| MS/MS abundance cut off | The noise level of the MS/MS scans | | | ● |
-| [Solvent type](identification.qmd#lipid-solvent-type) | The salt in your mobile phase | ● | | |
-| [Lipid classes and adducts (Select)](identification.qmd#lipid-classes-and-adducts) | The classes that can be in your sample | ● | | |
-| [Database path](identification.qmd#database-path) | Your MSP library | | ● | ● |
-| Adducts to search | The ions that your mobile phase forms | | ● | ● |
-| [Reference file of the alignment](alignment-parameters.qmd#alignment-reference-file) | A pooled QC from the middle of the sequence | ● | ● | ● |
-| [Retention time tolerance of the alignment](alignment-parameters.qmd#alignment-rt-tolerance) | A little more than the shift between your files | ● | ● | ● |
-| [Remove features based on blank information](alignment-parameters.qmd#blank-filter) | Switch it on when you measured blanks | ● | ● | ● |
+| Your data | Ionization type | Separation type | Then go to |
+|-------------------------|-----------------|--------------------------|----------------|
+| **LC-MS/MS**; also CE, SFC, and GC-MS/MS with soft ionization | Soft ionization | Chromatography | [LC-MS](#lc-ms) |
+| **GC-MS** with electron ionization (EI) | Hard ionization | Chromatography (preset, the box is grey) | [GC-MS](#gc-ms) |
+| **Direct infusion** (DI-MS, no column) | Soft ionization | Direct infusion | [Direct infusion](#direct-infusion) |
+| **Ion mobility with LC** | Soft ionization | Chromatography, and tick Ion mobility | [Ion mobility](#ion-mobility) |
+| **Ion mobility without LC** | Soft ionization | Direct infusion, and tick Ion mobility | [Ion mobility](#ion-mobility) |
+| **Imaging** | Soft ionization | Direct infusion, and tick Imaging; tick Ion mobility too if your files hold it | [Imaging](#ion-mobility) |
+
+In the window, examples stand in brackets behind these names, for example "Chromatography (GC, LC, CE, or SFC)". Imaging can only be ticked after Direct infusion is chosen.
+
+**DDA, SWATH or AIF?** You choose this for each file, one page earlier, in the file table of the page **Raw measurement files**.
+
+- **DDA** (data-dependent): the instrument picks single ions and fragments them one by one. Take it for GC-MS and for files without MS/MS too.
+- **SWATH**: the instrument fragments all ions of a wide m/z window together, one window after the other.
+- **AIF**: the instrument fragments all ions at once.
+
+SWATH and AIF are the two kinds of **DIA** (data-independent). Every file starts as DDA, so change it for DIA files; **Set to all** changes all files together. The file table is the only place where you have to know the difference: all settings below are set in the same way for DDA and DIA.
+
+### LC-MS {#lc-ms}
+
+● = set or check it in every study. **MSP** is a text format for libraries of spectra. A **pooled QC** is a mixture of a little of every sample, measured again and again during the run.
+
+| Setting | What to do | Lipids | Metabolites |
+|---------------------------------|--------------------------------------------|:-------:|:-----------:|
+| Data type (MS1) and (MS/MS) | Profile or centroid, as your files are | ● | ● |
+| Ion mode | Positive or negative | ● | ● |
+| Target omics | Choose Lipidomics for lipids | ● | |
+| [Minimum peak height](peak-detection.qmd#minimum-peak-height) | Fit it to the noise of your instrument | ● | ● |
+| MS/MS abundance cut off | Look at some MS/MS spectra. A row of many low ions of nearly the same height, like a barcode, is noise: set the value just above it. This is common in Q-TOF files, for example of Agilent and SCIEX instruments. Leave 0 when the spectra are clean | ● | ● |
+| [Solvent type](identification.qmd#lipid-solvent-type) | The salt in your mobile phase | ● | |
+| [Lipid classes and adducts (Select)](identification.qmd#lipid-classes-and-adducts) | The classes that can be in your sample | ● | |
+| [Database path](identification.qmd#database-path) | Your MSP library | | ● |
+| Adducts to search | The ions that your mobile phase forms | | ● |
+| [Reference file of the alignment](alignment-parameters.qmd#alignment-reference-file) | A pooled QC from the middle of the sequence | ● | ● |
+| [Retention time tolerance of the alignment](alignment-parameters.qmd#alignment-rt-tolerance) | A little more than the shift between your files | ● | ● |
+| [Remove features based on blank information](alignment-parameters.qmd#blank-filter) | Switch it on when you measured blanks | ● | ● |
+
+### GC-MS {#gc-ms}
+
+| Setting | What to do |
+|-----------------------------|---------------------------------------------------------------|
+| Data type (MS1) | Profile or centroid, as your files are |
+| [Accurate MS](peak-detection.qmd#gcms-accuracy-type) | Check it for a TOF or an Orbitrap. Leave it unchecked for a quadrupole |
+| [Minimum peak height](peak-detection.qmd#minimum-peak-height) | Fit it to the noise of your instrument |
+| [MSP file](identification.qmd#gcms-msp-file) | Your library of EI spectra. Without it no compound gets a name |
+| [RI or RT](identification.qmd#gcms-retention-type) | Retention index (RI) when you measured alkanes or FAMEs with your samples and the library holds indices. Retention time (RT) only with a library of your own method |
+| [Index type](identification.qmd#gcms-ri-compound-type) and [index files](identification.qmd#gcms-ri-index-files) | For RI: alkanes or FAMEs, as in the library, and for every file the table of its own batch |
+| [Identification score cut off](identification.qmd#gcms-identification-score-cutoff) and [retention scoring](identification.qmd#gcms-use-retention-for-scoring) | Look here first when the names look wrong |
+| [Use RI or RT](alignment-parameters.qmd#gcms-alignment-index-type) of the alignment | RI when every file has its index table. A new project starts with RT |
+| [Index tolerance](alignment-parameters.qmd#gcms-alignment-ri-tolerance) or [time tolerance](alignment-parameters.qmd#alignment-rt-tolerance) of the alignment | Index: 20 for alkanes, 2000 to 3000 for FAMEs. Time: a little more than the shift between your files |
+
+Set the [reference file](alignment-parameters.qmd#alignment-reference-file) and the [blank filter](alignment-parameters.qmd#blank-filter) as for LC-MS.
+
+### Direct infusion {#direct-infusion}
+
+Use the table for [LC-MS](#lc-ms). The retention time tolerance does not exist here, and two settings need special care:
+
+| Setting | What to do |
+|-----------------------------|---------------------------------------------------------------|
+| MS1 selection method | Says which scans make the one MS1 spectrum of a file. TIC takes the one scan with the largest total signal. Take the average of all scans when the infusion was stable |
+| [Minimum peak height](peak-detection.qmd#minimum-peak-height) | Fit it after you have chosen the method above: in a sum of scans all peaks are higher |
+
+### Ion mobility and imaging {#ion-mobility}
+
+| Your data | Set it like | And |
+|----------------------|----------------------|------------------------------------------------|
+| **Ion mobility with LC** | [LC-MS](#lc-ms) | Choose your instrument under Mobility type |
+| **Ion mobility without LC** | [Direct infusion](#direct-infusion) | Choose your instrument under Mobility type |
+| **Imaging** | [Direct infusion](#direct-infusion) | Skip the MS1 selection method and the alignment page: images are not aligned. With ion mobility, choose the Mobility type too |
+
+### For all kinds of data {#all-data}
 
 The Number of threads changes no result, but the run gets faster when you raise it.
 
-**GC-MS.** Choose hard ionization under Ionization type. Then set [Accurate MS](peak-detection.qmd#gcms-accuracy-type), the [minimum peak height](peak-detection.qmd#minimum-peak-height), the [MSP file](identification.qmd#gcms-msp-file), and for the retention index [RI or RT](identification.qmd#gcms-retention-type), the [index type](identification.qmd#gcms-ri-compound-type) and the [index files](identification.qmd#gcms-ri-index-files). Judge the names with the [Identification score cut off](identification.qmd#gcms-identification-score-cutoff) and [the retention scoring](identification.qmd#gcms-use-retention-for-scoring). On the alignment page, set [Use RI or RT](alignment-parameters.qmd#gcms-alignment-index-type) and the [tolerance of the index](alignment-parameters.qmd#gcms-alignment-ri-tolerance).
-
-**Direct infusion, ion mobility, imaging.** Set the Separation type first, then the MS1 selection method when there is no chromatography, and the Mobility type when there is ion mobility.
+Examples from the first click to the result: [lipidomics](../lipidomics.qmd) (LC-MS, direct infusion, ion mobility), [metabolomics](../metabolomics.qmd) (GC-MS, LC-MS), [proteomics](../proteomics.qmd) and [imaging](../imaging.qmd).
 
 ## Only in a special case {#special}
 

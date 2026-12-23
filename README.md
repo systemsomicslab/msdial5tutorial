@@ -22,4 +22,4 @@ The pages in `parameters` explain every setting of the program. The program can 
 - Texts: `parameters/*.qmd`, one entry for each setting.
 - Facts (default, tier, method-file key, version): `parameters/parameters.json`. The line under each heading is made from it.
 - Figures: `python parameters/make_figures.py` (needs numpy and matplotlib; invented numbers only).
-- Test: `quarto render`, then `python parameters/check_parameters.py --site _site`. It checks that every setting has exactly one entry and that all links work.
+- Test: `quarto render`, then `python parameters/check_parameters.py --site _site`. It checks that every setting has exactly one entry, that all links work and that the marks of the LC-MS table on the first page fit `needed_for` in the list.
