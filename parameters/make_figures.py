@@ -307,9 +307,26 @@ def deconvolution():
     save(fig, "deconvolution")
 
 
+def msms_barcode():
+    rng = np.random.default_rng(4)
+    noise_mz = np.sort(rng.uniform(55, 505, 110))
+    noise = rng.uniform(40, 60, len(noise_mz))
+    fragments = [(85.03, 260), (127.04, 1000), (145.05, 520), (205.05, 330), (287.06, 740)]
+    fig, ax = plt.subplots(figsize=(7, 2.8))
+    ax.vlines(noise_mz, 0, noise, color=INK, lw=1.5)
+    ax.vlines([m for m, _ in fragments], 0, [i for _, i in fragments], color=BLUE, lw=3)
+    ax.axhline(70, color=ORANGE, lw=1.5, ls="--")
+    ax.text(515, 88, "MS/MS abundance cut off: 70", ha="right", va="bottom")
+    ax.annotate("barcode: many low ions of nearly\nthe same height, which are noise", (319, 57), (312, 340), ha="left", va="bottom",
+                arrowprops=dict(arrowstyle="-", color=INK, lw=0.8, relpos=(0.04, 0)))
+    ax.annotate("fragments of the compound", (128.5, 930), (150, 930), va="center", arrowprops=dict(arrowstyle="-", color=INK, lw=0.8))
+    ax.set(xlabel="m/z", ylabel="Intensity", xlim=(45, 520), ylim=(0, 1080), yticks=[0, 500, 1000])
+    save(fig, "msms-barcode")
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for draw in (peak_height, smoothing, mass_slices, tail_spike, ladder, gaussian, alignment_window, gap_filling, rt_anchors, dot_products,
-                 deconvolution):
+                 deconvolution, msms_barcode):
         draw()
     print(*sorted(p.name for p in OUT.glob("*.svg")))

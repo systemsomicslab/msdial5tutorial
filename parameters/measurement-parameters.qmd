@@ -21,7 +21,7 @@ Tells whether your data are LC-type data with soft ionization (ESI, APCI, MALDI)
 
 Tells how the compounds were separated before the mass spectrometer.
 
-**What to choose.** Chromatography for LC and GC, direct infusion when there was no column. Add ion mobility when the files hold a mobility axis, and imaging for tissue images.
+**What to choose.** Chromatography for LC and GC, direct infusion when there was no column. Tick ion mobility when the files hold a mobility axis. For tissue images choose direct infusion and tick imaging. The [first page](index.qmd#start) shows all combinations.
 
 **How to see that it is wrong.** Ion mobility files opened as plain LC-MS load slowly or give odd peaks.
 

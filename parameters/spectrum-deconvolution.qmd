@@ -3,7 +3,7 @@ title: "Spectrum deconvolution"
 description: "How MS/MS spectra are cleaned and separated."
 ---
 
-In DIA and GC-MS data many compounds are fragmented together. Deconvolution sorts the fragments: those that rise and fall together belong to one compound. In data-dependent files (DDA) nothing is deconvoluted, but the cut-offs on this page clean those spectra too.
+In DIA and GC-MS data many compounds are fragmented together. Deconvolution sorts the fragments: those that rise and fall together belong to one compound. In data-dependent files (DDA) nothing is deconvoluted, but the cut-offs on this page clean those spectra too. So look at the [MS/MS abundance cut off](#msms-abundance-cutoff) in every study.
 
 ## How the spectra are separated {#how-spectra-are-separated}
 
@@ -63,12 +63,20 @@ The value $\sigma$ of the [filter](#how-spectra-are-separated), in scans.
 
 {{< setting msms-abundance-cutoff >}}
 
-Fragments below this intensity are not used. It works for all kinds of data, DDA as well. In DIA data it has a large effect on the run time, because every fragment that is left needs its own chromatogram.
+Fragments below this intensity are not used, in DDA files as well as in DIA files.
 
-- **Larger:** for DIA data, to the noise level of the MS/MS scans. Read it off a spectrum: it is the height of the "grass" at the bottom.
-- **Smaller:** 0 keeps everything. That is fine for DDA data from an instrument that removes noise by itself.
+Many files hold a row of low ions of nearly the same height in every MS/MS spectrum. It looks like a **barcode** and is noise. This is common in Q-TOF files, for example of Agilent and SCIEX instruments. The noise fills the spectra and spoils the comparison with the library, so set the cut-off just above it.
 
-**How to see that it is wrong.** Spectra full of tiny ions of equal height (too small), or spectra with only one or two ions although the raw spectrum has more (too large).
+![An MS/MS spectrum with a barcode. The cut-off of 70 removes the noise and keeps the fragments. Invented data.](../images/parameters/msms-barcode.svg){fig-alt="An MS/MS spectrum with five tall fragments and a row of about a hundred low ions, all between 40 and 60 high. A dashed line at 70, the cut-off, runs just above the row."}
+
+**How to find the value.** Open a file in the [RawDataViewer](<../Determine the optimal minimum peak height.qmd>) and click some MS/MS scans in the table, from strong and from weak compounds. Read the height of the barcode on the intensity axis and type a slightly larger number.
+
+- **Larger:** when low ions of equal height are left in the spectra. In DIA data a larger value also shortens the run, because every fragment that is left needs its own chromatogram.
+- **Smaller:** when real fragments of weak compounds are lost. 0 keeps everything; that is fine when the spectra are clean.
+
+**How to see that it is wrong.** Spectra full of low ions of equal height (too small), or spectra with only one or two ions although the raw spectrum has more (too large).
+
+In GC-MS projects the box is called **EI spectra cut off** and cleans the EI spectra in the same way.
 
 <details class="maths">
 <summary>The maths</summary>
