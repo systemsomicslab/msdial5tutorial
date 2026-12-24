@@ -94,7 +94,7 @@ Some of them are still worth a look in most studies, above all the [adducts to s
 
 ## When Run stays grey {#errors}
 
-A box with a wrong value gets a red frame, and the reason stands in red below it. The **MSP file** of a GC-MS project is an exception: a wrong path gives no red frame, and after the run no compound has a name. So choose this file with **Browse**.
+A box with a wrong value gets a red frame, and the reason stands in red below it.
 
 - **Next** is grey while the page that you see has an error.
 - **Run** is grey while Basic settings or a page below it in the list has an error. It is always grey on the pages above Basic settings: go on with **Next** there. When the error is on another page, a line above the buttons names that page: "Correct these pages before you press Run:". Press the button with its name to go there.
