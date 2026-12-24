@@ -3,11 +3,13 @@ title: "Parameter reference"
 description: "What every setting of MS-DIAL 5 does, and which ones you can leave alone."
 ---
 
-MS-DIAL 5 has 190 settings, but a normal study needs about ten of them. This section says which ones, and explains all others for the day you need them.
+MS-DIAL 5 has 191 settings, but a normal study needs about ten of them. This section says which ones, and explains all others for the day you need them.
 
 There is one page for each page of the settings window, and one entry for each setting. An entry tells in plain words what the setting does, when to make it larger or smaller, and how to see that it is wrong. The formulas are folded away under **The maths**.
 
 ## You usually need only these {#basic}
+
+MS-DIAL 5 releases after 5.5.261105 show the most important of them together on one page, right after Measurement parameters: [Basic settings](basic-settings.qmd). When you have filled it in, you can press Run.
 
 ### Start here: what kind of data do you have? {#start}
 
@@ -141,7 +143,7 @@ They are shown in the settings window up to version 5.5.261105, but no part of t
 
 ## Settings that look alike {#look-alikes}
 
-Some things can be set in two or three places. The places are independent unless the last column says otherwise.
+Some things can be set in two or three places. The places are independent unless the last column says otherwise. The page [Basic settings](basic-settings.qmd) is not one of these places: it shows settings of the other pages a second time, and a change on one page is a change on the other.
 
 | What | Places | What each one does |
 |---|---|---|
@@ -171,6 +173,7 @@ Every entry has a fixed address, such as `parameters/peak-detection.html#minimum
 ## All pages {#pages}
 
 - [Measurement parameters](measurement-parameters.qmd): ionization, data type, polarity
+- [Basic settings](basic-settings.qmd): the few settings that nearly every study needs, on one page
 - [Data collection](data-collection.qmd): which data are read, mass tolerances, threads
 - [Peak detection](peak-detection.qmd): what counts as a peak
 - [Spectrum deconvolution](spectrum-deconvolution.qmd): how MS/MS spectra are cleaned and separated

@@ -1,0 +1,122 @@
+---
+title: "Basic settings"
+description: "The few settings that nearly every study needs, on one page."
+---
+
+This page shows the few settings that nearly every study needs. Fill them in and press **Run**. All other settings keep their defaults. MS-DIAL 5 releases after 5.5.261105 have this page; earlier versions start with [Data collection](data-collection.qmd).
+
+![The page of an LC-MS project for metabolites. The grey line under a row says in short what to type. The ? opens the entry of this reference.](../images/parameters/basic-settings.png){fig-alt="The settings window of MS-DIAL with the page Basic settings. On the left is the list of pages, with the pages after Basic settings under the header All settings (optional). On the right are the rows Instrument, Minimum peak height, MS/MS abundance cut off, MS1 tolerance, MS2 tolerance and Library, and below them the buttons Load parameter, Next, Run and Cancel."}
+
+## When the page appears {#when-it-appears}
+
+The page comes right after [Measurement parameters](measurement-parameters.qmd), because its rows depend on what you choose there. The line **Your data** at the top repeats this choice. If it is wrong, go back and correct it now: pressing Next on Measurement parameters sets all settings back to their defaults.
+
+Every kind of project has the page, except proteomics. A proteomics project goes on with Data collection as before.
+
+The rows have no values of their own. Each one is the same setting as on its other page: a change here is a change there, and the other way round.
+
+## The rows of each kind of project {#rows}
+
+| Your project | Rows from top to bottom |
+|---|---|
+| **LC-MS, metabolites** | Instrument, Minimum peak height, MS/MS abundance cut off, MS1 tolerance, MS2 tolerance, Library |
+| **LC-MS, lipids** | The same, but Lipid classes and solvent type in place of Library |
+| **Direct infusion** | As for LC-MS, with MS1 selection method after Instrument |
+| **Imaging** | As for LC-MS |
+| **GC-MS** | Mass accuracy, Minimum peak height, MSP file, RI or RT, Index file |
+| **LC-MS, direct infusion or imaging with ion mobility** | The rows of the project without ion mobility. The button **Open Mobility parameters** at the top opens the page with the type of your ion mobility: check it before you run |
+
+: {tbl-colwidths="[28,72]"}
+
+![The page of a GC-MS project. A new project starts with RI, so Next and Run stay grey until the index files are set or RT is chosen.](../images/parameters/basic-settings-gcms.png){fig-alt="The page Basic settings of a GC-MS project with the rows Mass accuracy, Minimum peak height, MSP file, RI or RT and Index file. Beside the button Set of the row Index file stands in red: Missing: press Set, or choose RT. The buttons Next and Run are grey."}
+
+## What each row does {#what-the-rows-do}
+
+The links lead to the full entries, with the reasons and the formulas.
+
+| Row | What it does |
+|---|---|
+| [Instrument](#instrument-tolerances) | Fills in the two tolerances that fit your mass spectrometer. You may skip it |
+| [MS1 selection method](data-collection.qmd#ms1-selection-method) | Only for direct infusion: which MS1 scans make the one spectrum in which peaks are searched. Choose it first, because it changes the height of the peaks |
+| [Minimum peak height](peak-detection.qmd#minimum-peak-height) | Lower peaks are left out. Set it just below the weakest real peak in your files. For imaging, the peaks are searched in the sum of all pixels, so fit it to this sum |
+| [MS/MS abundance cut off](spectrum-deconvolution.qmd#msms-abundance-cutoff) | Lower ions are left out of every MS/MS spectrum. Look at some of your spectra, in DDA files as well as in DIA files: a row of many low ions of nearly the same height is noise, and the value belongs just above it. 0 keeps every ion |
+| [MS1 tolerance](data-collection.qmd#ms1-tolerance) | How far the m/z of one compound may vary within a file |
+| [MS2 tolerance](data-collection.qmd#ms2-tolerance) | In DDA files, how far the selected ion of an MS/MS scan may be from a peak. In DIA files, how wide the chromatogram of a fragment is |
+| [Library](identification.qmd#database-path) | Your library, usually an MSP file of the same ion mode. Without it no compound gets a name. **Browse** chooses the file. It replaces a library that is already there, and the settings of the library search then start from their defaults. To search more than one library, use the page [Identification](identification.qmd#annotation-method-list); this row then only shows their names |
+| Lipid classes and solvent type | **Select** opens the window with the [lipid classes and their adducts](identification.qmd#lipid-classes-and-adducts) and the [solvent type](identification.qmd#lipid-solvent-type), which is the salt in your mobile phase. Keep only classes that can be in your sample. The program loads the library itself |
+| [Mass accuracy](peak-detection.qmd#gcms-accuracy-type) | GC-MS: nominal for a quadrupole, accurate for a TOF or an Orbitrap |
+| [MSP file](identification.qmd#gcms-msp-file) | GC-MS: your library of EI spectra. Without it no compound gets a name |
+| [RI or RT](identification.qmd#gcms-retention-type) | GC-MS: retention index (RI) when alkanes or FAMEs were measured with your samples, retention time (RT) with a library of your own method. With neither, see [what to do for GC-MS](index.qmd#gc-ms) |
+| [Index file](identification.qmd#gcms-ri-index-files) | GC-MS with RI: for every file, the table with the retention times of the alkanes or FAMEs. The row disappears when you choose RT |
+
+: {tbl-colwidths="[28,72]"}
+
+## The tolerances of your instrument {#group-instrument}
+
+### Instrument {#instrument-tolerances}
+
+{{< setting instrument-tolerances >}}
+
+Fills in the [MS1 tolerance](data-collection.qmd#ms1-tolerance) and the [MS2 tolerance](data-collection.qmd#ms2-tolerance), and changes nothing else. You may skip it and type the two numbers yourself.
+
+| Choice | MS1 tolerance | MS2 tolerance |
+|---|---|---|
+| **Not chosen** | 0.01 Da | 0.025 Da |
+| **Q-TOF or timsTOF** | 0.01 Da | 0.025 Da |
+| **Orbitrap or FT-ICR** | 0.005 Da | 0.01 Da |
+
+: {tbl-colwidths="[40,30,30]"}
+
+The first two are the same, because the defaults of MS-DIAL fit a Q-TOF.
+
+**Your own numbers stay.** The choice replaces a tolerance only when the box holds the default, or a number that this list has filled in. A number that you typed or loaded stays. The page then shows it beside the usual value, and a button to take the usual one.
+
+**What it does not change.** Two later steps have tolerances of their own. Look at them too when your data are much more or much less accurate than those of a Q-TOF:
+
+- the search in the library: [Accurate mass tolerance (MS1)](identification.qmd#identification-ms1-tolerance) and [(MS2)](identification.qmd#identification-ms2-tolerance), 0.01 and 0.025 Da in a new project;
+- the alignment of the files: [MS1 tolerance](alignment-parameters.qmd#alignment-ms1-tolerance), 0.015 Da in a new project.
+
+**MS/MS spectra from an ion trap need wider MS2 tolerances.** Fragments from an ion trap are exact to a few tenths of a Da only, even when the MS1 spectra come from an Orbitrap. No choice of this list fits them, so type the numbers yourself:
+
+- **In every file:** widen [Accurate mass tolerance (MS2)](identification.qmd#identification-ms2-tolerance) on the page Identification, for example to 0.5. It compares the fragments with the library.
+- **In DIA files:** widen the MS2 tolerance of this page as well. It collects the ions of one fragment.
+- **In DDA files:** widen the MS2 tolerance of this page only when peaks that were clearly fragmented show no MS/MS spectrum. Here it compares the selected ion with the peak, so a wide value can also give a peak the spectrum of a neighbour.
+
+The choice itself is not saved, only the two tolerances are. So the row says "Not chosen" again when you open the window the next time.
+
+This row has nothing to do with the text box **Instrument** on the page Measurement parameters. That one is a note about your study and changes no result.
+
+## All settings (optional) {#all-settings}
+
+The pages below the header **All settings (optional)** hold every setting of the project, also those of this page. You need not open them. What you do not touch keeps its default, or the value of the parameter file that you opened with **Load parameter**.
+
+Some of them are still worth a look in most studies, above all the [adducts to search](adduct-ion.qmd#searched-adducts), the [reference file](alignment-parameters.qmd#alignment-reference-file) and the [blank filter](alignment-parameters.qmd#blank-filter) of the alignment. The [first page of this reference](index.qmd#basic) lists them for each kind of data.
+
+## When Run stays grey {#errors}
+
+A box with a wrong value gets a red frame, and the reason stands in red below it.
+
+- **Next** is grey while the page that you see has an error.
+- **Run** is grey while Basic settings or a page below it in the list has an error. It is always grey on the pages above Basic settings: go on with **Next** there. When the error is on another page, a line above the buttons names that page: "Correct these pages before you press Run:". Press the button with its name to go there.
+
+![Three errors. The minimum peak height is not a number, the library file is not there, and a value on the page Alignment parameters is wrong. The MS1 tolerance of 0.02 is no error: it was typed before the instrument was chosen, so it was kept.](../images/parameters/basic-settings-errors.png){fig-alt="The page Basic settings with wrong values. Under the box Minimum peak height, which holds the word high, stands in red: Amplitude should be zero or a positive whole number. Under the row Library stands in red: This file was not found. Under the row Instrument stands: MS1 tolerance is 0.02. The usual value for this instrument is 0.005, with a button Use 0.005. Above the grey buttons Next and Run stands in red: Correct these pages before you press Run, with a button Alignment parameters."}
+
+When nothing is wrong, the last line of the page says "This is enough to run."
+
+## A new analysis of an existing project {#reanalysis}
+
+When you process a project again, the window opens on the page of the step that you chose, as before. You can still open Basic settings from the list on the left. The kind of data, in the line **Your data** at the top, cannot be changed any more. For another kind, make a new project.
+
+Rows that belong to an earlier step are grey, because their results are kept and not computed again:
+
+| You start again with | Grey rows |
+|---|---|
+| **All processing (from peak detection)** | none |
+| **Identification** | all rows but those of the library: Library, Lipid classes and solvent type, or for GC-MS the MSP file, RI or RT and the Index file |
+| **Alignment** | all rows |
+
+: {tbl-colwidths="[40,60]"}
+
+The library of the last run stays in the project. The rows **Library** and **Lipid classes and solvent type** then only show its name. To use another library or other lipid classes, press **Open Identification** in the row. On the page [Identification](identification.qmd) you can remove the library and add a new one.
+
+The ? marks work in grey rows, too.

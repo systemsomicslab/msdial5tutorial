@@ -86,7 +86,7 @@ The Console app sets the order itself. For LC-MS you can change it with `lbm ann
 
 {{< setting database-type >}}
 
-The kind of the library: MSP (spectra), LBM (the lipid library of MS-DIAL), Text (a list of names, m/z and retention times) or FASTA (proteins).
+The kind of the library: MSP (spectra), LBM (the lipid library of MS-DIAL), Text (a list of names, m/z and retention times) or FASTA (proteins). A FASTA library is searched only in LC-MS without ion mobility.
 
 **What to choose.** The program reads it from the file extension. Correct it only when a file has an unusual extension.
 
