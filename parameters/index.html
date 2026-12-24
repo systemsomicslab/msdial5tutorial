@@ -221,10 +221,11 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>MS-DIAL 5 has 190 settings, but a normal study needs about ten of them. This section says which ones, and explains all others for the day you need them.</p>
+<p>MS-DIAL 5 has 191 settings, but a normal study needs about ten of them. This section says which ones, and explains all others for the day you need them.</p>
 <p>There is one page for each page of the settings window, and one entry for each setting. An entry tells in plain words what the setting does, when to make it larger or smaller, and how to see that it is wrong. The formulas are folded away under <strong>The maths</strong>.</p>
 <section id="basic" class="level2">
 <h2 class="anchored" data-anchor-id="basic">You usually need only these</h2>
+<p>MS-DIAL 5 releases after 5.5.261105 show the most important of them together on one page, right after Measurement parameters: <a href="../parameters/basic-settings.html">Basic settings</a>. When you have filled it in, you can press Run.</p>
 <section id="start" class="level3">
 <h3 class="anchored" data-anchor-id="start">Start here: what kind of data do you have?</h3>
 <p>Two settings on the page <a href="../parameters/measurement-parameters.html">Measurement parameters</a> tell MS-DIAL how your data were measured. All files of one project must be of the same kind.</p>
@@ -584,6 +585,7 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>All settings for special cases:</p>
 <ul>
+<li><strong>Basic settings:</strong> <a href="../parameters/basic-settings.html#instrument-tolerances">Instrument</a></li>
 <li><strong>Data collection:</strong> <a href="../parameters/data-collection.html#ms1-tolerance">MS1 tolerance</a>, <a href="../parameters/data-collection.html#ms2-tolerance">MS2 tolerance</a>, <a href="../parameters/data-collection.html#ms1-scan-time-range">MS1 scan time range</a>, <a href="../parameters/data-collection.html#ms1-average-mz-width">Width of mz to average</a>, <a href="../parameters/data-collection.html#retention-time-begin">Retention time begin</a>, <a href="../parameters/data-collection.html#retention-time-end">Retention time range end</a>, <a href="../parameters/data-collection.html#accumulated-rt-range">Accumulation retention time range</a>, <a href="../parameters/data-collection.html#max-charge-number">Maximum charged number</a>, <a href="../parameters/data-collection.html#consider-cl-br">Consider Cl and Br elements</a></li>
 <li><strong>Peak detection:</strong> <a href="../parameters/peak-detection.html#mass-slice-width">Mass slice width</a>, <a href="../parameters/peak-detection.html#smoothing-level">Smoothing level</a>, <a href="../parameters/peak-detection.html#minimum-peak-width">Minimum peak width</a>, <a href="../parameters/peak-detection.html#remove-tail-spikes">Remove small spike peaks on unresolved tails</a>, <a href="../parameters/peak-detection.html#tail-spike-preset">Preset</a>, <a href="../parameters/peak-detection.html#remove-ladder-noise">Remove ladder noise (many small peaks at one m/z)</a>, <a href="../parameters/peak-detection.html#exclusion-mass-list">Exclusion mass list</a>, <a href="../parameters/peak-detection.html#gcms-average-peak-width">Average peak width (GC-MS)</a></li>
 <li><strong>Spectrum deconvolution:</strong> <a href="../parameters/spectrum-deconvolution.html#sigma-window-value">Sigma window value</a>, <a href="../parameters/spectrum-deconvolution.html#msms-relative-abundance-cutoff">MS/MS relative abundance cut off</a>, <a href="../parameters/spectrum-deconvolution.html#msms-entropy-cleanup">MS/MS entropy cleanup</a></li>
@@ -617,7 +619,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="look-alikes" class="level2">
 <h2 class="anchored" data-anchor-id="look-alikes">Settings that look alike</h2>
-<p>Some things can be set in two or three places. The places are independent unless the last column says otherwise.</p>
+<p>Some things can be set in two or three places. The places are independent unless the last column says otherwise. The page <a href="../parameters/basic-settings.html">Basic settings</a> is not one of these places: it shows settings of the other pages a second time, and a change on one page is a change on the other.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -701,6 +703,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="pages">All pages</h2>
 <ul>
 <li><a href="../parameters/measurement-parameters.html">Measurement parameters</a>: ionization, data type, polarity</li>
+<li><a href="../parameters/basic-settings.html">Basic settings</a>: the few settings that nearly every study needs, on one page</li>
 <li><a href="../parameters/data-collection.html">Data collection</a>: which data are read, mass tolerances, threads</li>
 <li><a href="../parameters/peak-detection.html">Peak detection</a>: what counts as a peak</li>
 <li><a href="../parameters/spectrum-deconvolution.html">Spectrum deconvolution</a>: how MS/MS spectra are cleaned and separated</li>

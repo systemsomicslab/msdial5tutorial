@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="The few settings that nearly every study needs, on one page.">
+
+<title>Basic settings – MS-DIAL 5 tutorial</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a3e212a3e88ec142cac90d7a5c41b7af.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">MS-DIAL 5 tutorial</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../lipidomics.html"> 
+<span class="menu-text">Lipidomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../metabolomics.html"> 
+<span class="menu-text">Metabolomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../proteomics.html"> 
+<span class="menu-text">Proteomics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../imaging.html"> 
+<span class="menu-text">Mass spectrometry imaging</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../consoleapp.html"> 
+<span class="menu-text">Console app</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../galaxy.html"> 
+<span class="menu-text">Console app in Galaxy</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../parameters/index.html"> 
+<span class="menu-text">Parameters</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-utilities" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Utilities</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-utilities">    
+        <li>
+    <a class="dropdown-item" href="../utils.html">
+ <span class="dropdown-text">Other utilities</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../duplicate_alignment_spotfeature.html">
+ <span class="dropdown-text">Duplicate alignment spot feature to separate isomers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Determining MS data types.html">
+ <span class="dropdown-text">Determining Mass Spectrometry (MS) Data Types in MS-Dial: Centroid or Profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Determine the optimal minimum peak height.html">
+ <span class="dropdown-text">Determining optimal minimum peak height</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Explanation on each parameter of MS-Dial 5.html">
+ <span class="dropdown-text">Tutorial on MS-Dial 5</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#when-it-appears" id="toc-when-it-appears" class="nav-link active" data-scroll-target="#when-it-appears">When the page appears</a></li>
+  <li><a href="#rows" id="toc-rows" class="nav-link" data-scroll-target="#rows">The rows of each kind of project</a></li>
+  <li><a href="#what-the-rows-do" id="toc-what-the-rows-do" class="nav-link" data-scroll-target="#what-the-rows-do">What each row does</a></li>
+  <li><a href="#group-instrument" id="toc-group-instrument" class="nav-link" data-scroll-target="#group-instrument">The tolerances of your instrument</a>
+  <ul class="collapse">
+  <li><a href="#instrument-tolerances" id="toc-instrument-tolerances" class="nav-link" data-scroll-target="#instrument-tolerances">Instrument</a></li>
+  </ul></li>
+  <li><a href="#all-settings" id="toc-all-settings" class="nav-link" data-scroll-target="#all-settings">All settings (optional)</a></li>
+  <li><a href="#errors" id="toc-errors" class="nav-link" data-scroll-target="#errors">When Run stays grey</a></li>
+  <li><a href="#reanalysis" id="toc-reanalysis" class="nav-link" data-scroll-target="#reanalysis">A new analysis of an existing project</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Basic settings</h1>
+</div>
+
+<div>
+  <div class="description">
+    The few settings that nearly every study needs, on one page.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page shows the few settings that nearly every study needs. Fill them in and press <strong>Run</strong>. All other settings keep their defaults. MS-DIAL 5 releases after 5.5.261105 have this page; earlier versions start with <a href="../parameters/data-collection.html">Data collection</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/parameters/basic-settings.png" class="img-fluid figure-img" alt="The settings window of MS-DIAL with the page Basic settings. On the left is the list of pages, with the pages after Basic settings under the header All settings (optional). On the right are the rows Instrument, Minimum peak height, MS/MS abundance cut off, MS1 tolerance, MS2 tolerance and Library, and below them the buttons Load parameter, Next, Run and Cancel."></p>
+<figcaption>The page of an LC-MS project for metabolites. The grey line under a row says in short what to type. The ? opens the entry of this reference.</figcaption>
+</figure>
+</div>
+<section id="when-it-appears" class="level2">
+<h2 class="anchored" data-anchor-id="when-it-appears">When the page appears</h2>
+<p>The page comes right after <a href="../parameters/measurement-parameters.html">Measurement parameters</a>, because its rows depend on what you choose there. The line <strong>Your data</strong> at the top repeats this choice. If it is wrong, go back and correct it now: pressing Next on Measurement parameters sets all settings back to their defaults.</p>
+<p>Every kind of project has the page, except proteomics. A proteomics project goes on with Data collection as before.</p>
+<p>The rows have no values of their own. Each one is the same setting as on its other page: a change here is a change there, and the other way round.</p>
+</section>
+<section id="rows" class="level2">
+<h2 class="anchored" data-anchor-id="rows">The rows of each kind of project</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 72%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Your project</th>
+<th>Rows from top to bottom</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>LC-MS, metabolites</strong></td>
+<td>Instrument, Minimum peak height, MS/MS abundance cut off, MS1 tolerance, MS2 tolerance, Library</td>
+</tr>
+<tr class="even">
+<td><strong>LC-MS, lipids</strong></td>
+<td>The same, but Lipid classes and solvent type in place of Library</td>
+</tr>
+<tr class="odd">
+<td><strong>Direct infusion</strong></td>
+<td>As for LC-MS, with MS1 selection method after Instrument</td>
+</tr>
+<tr class="even">
+<td><strong>Imaging</strong></td>
+<td>As for LC-MS</td>
+</tr>
+<tr class="odd">
+<td><strong>GC-MS</strong></td>
+<td>Mass accuracy, Minimum peak height, MSP file, RI or RT, Index file</td>
+</tr>
+<tr class="even">
+<td><strong>LC-MS, direct infusion or imaging with ion mobility</strong></td>
+<td>The rows of the project without ion mobility. The button <strong>Open Mobility parameters</strong> at the top opens the page with the type of your ion mobility: check it before you run</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/parameters/basic-settings-gcms.png" class="img-fluid figure-img" alt="The page Basic settings of a GC-MS project with the rows Mass accuracy, Minimum peak height, MSP file, RI or RT and Index file. Beside the button Set of the row Index file stands in red: Missing: press Set, or choose RT. The buttons Next and Run are grey."></p>
+<figcaption>The page of a GC-MS project. A new project starts with RI, so Next and Run stay grey until the index files are set or RT is chosen.</figcaption>
+</figure>
+</div>
+</section>
+<section id="what-the-rows-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-rows-do">What each row does</h2>
+<p>The links lead to the full entries, with the reasons and the formulas.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 72%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Row</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#instrument-tolerances">Instrument</a></td>
+<td>Fills in the two tolerances that fit your mass spectrometer. You may skip it</td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/data-collection.html#ms1-selection-method">MS1 selection method</a></td>
+<td>Only for direct infusion: which MS1 scans make the one spectrum in which peaks are searched. Choose it first, because it changes the height of the peaks</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/peak-detection.html#minimum-peak-height">Minimum peak height</a></td>
+<td>Lower peaks are left out. Set it just below the weakest real peak in your files. For imaging, the peaks are searched in the sum of all pixels, so fit it to this sum</td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/spectrum-deconvolution.html#msms-abundance-cutoff">MS/MS abundance cut off</a></td>
+<td>Lower ions are left out of every MS/MS spectrum. Look at some of your spectra, in DDA files as well as in DIA files: a row of many low ions of nearly the same height is noise, and the value belongs just above it. 0 keeps every ion</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/data-collection.html#ms1-tolerance">MS1 tolerance</a></td>
+<td>How far the m/z of one compound may vary within a file</td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/data-collection.html#ms2-tolerance">MS2 tolerance</a></td>
+<td>In DDA files, how far the selected ion of an MS/MS scan may be from a peak. In DIA files, how wide the chromatogram of a fragment is</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/identification.html#database-path">Library</a></td>
+<td>Your library, usually an MSP file of the same ion mode. Without it no compound gets a name. <strong>Browse</strong> chooses the file. It replaces a library that is already there, and the settings of the library search then start from their defaults. To search more than one library, use the page <a href="../parameters/identification.html#annotation-method-list">Identification</a>; this row then only shows their names</td>
+</tr>
+<tr class="even">
+<td>Lipid classes and solvent type</td>
+<td><strong>Select</strong> opens the window with the <a href="../parameters/identification.html#lipid-classes-and-adducts">lipid classes and their adducts</a> and the <a href="../parameters/identification.html#lipid-solvent-type">solvent type</a>, which is the salt in your mobile phase. Keep only classes that can be in your sample. The program loads the library itself</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/peak-detection.html#gcms-accuracy-type">Mass accuracy</a></td>
+<td>GC-MS: nominal for a quadrupole, accurate for a TOF or an Orbitrap</td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/identification.html#gcms-msp-file">MSP file</a></td>
+<td>GC-MS: your library of EI spectra. Without it no compound gets a name</td>
+</tr>
+<tr class="odd">
+<td><a href="../parameters/identification.html#gcms-retention-type">RI or RT</a></td>
+<td>GC-MS: retention index (RI) when alkanes or FAMEs were measured with your samples, retention time (RT) with a library of your own method. With neither, see <a href="../parameters/index.html#gc-ms">what to do for GC-MS</a></td>
+</tr>
+<tr class="even">
+<td><a href="../parameters/identification.html#gcms-ri-index-files">Index file</a></td>
+<td>GC-MS with RI: for every file, the table with the retention times of the alkanes or FAMEs. The row disappears when you choose RT</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="group-instrument" class="level2">
+<h2 class="anchored" data-anchor-id="group-instrument">The tolerances of your instrument</h2>
+<section id="instrument-tolerances" class="level3">
+<h3 class="anchored" data-anchor-id="instrument-tolerances">Instrument</h3>
+<div class="setting-facts">
+<div>
+<p><span class="tier tier-advanced">for special cases</span> · <strong>Default</strong> Not chosen · <strong>Shown in</strong> all projects but GC-MS</p>
+</div>
+<div class="setting-source">
+<p>Method file: no key (give the two tolerances instead) · Since the release after 5.5.261105 · <a href="https://github.com/systemsomicslab/MsdialWorkbench/blob/master/src/MSDIAL5/MsdialGuiApp/Model/Setting/InstrumentTolerance.cs">Code</a></p>
+</div>
+</div>
+<p>Fills in the <a href="../parameters/data-collection.html#ms1-tolerance">MS1 tolerance</a> and the <a href="../parameters/data-collection.html#ms2-tolerance">MS2 tolerance</a>, and changes nothing else. You may skip it and type the two numbers yourself.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Choice</th>
+<th>MS1 tolerance</th>
+<th>MS2 tolerance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Not chosen</strong></td>
+<td>0.01 Da</td>
+<td>0.025 Da</td>
+</tr>
+<tr class="even">
+<td><strong>Q-TOF or timsTOF</strong></td>
+<td>0.01 Da</td>
+<td>0.025 Da</td>
+</tr>
+<tr class="odd">
+<td><strong>Orbitrap or FT-ICR</strong></td>
+<td>0.005 Da</td>
+<td>0.01 Da</td>
+</tr>
+</tbody>
+</table>
+<p>The first two are the same, because the defaults of MS-DIAL fit a Q-TOF.</p>
+<p><strong>Your own numbers stay.</strong> The choice replaces a tolerance only when the box holds the default, or a number that this list has filled in. A number that you typed or loaded stays. The page then shows it beside the usual value, and a button to take the usual one.</p>
+<p><strong>What it does not change.</strong> Two later steps have tolerances of their own. Look at them too when your data are much more or much less accurate than those of a Q-TOF:</p>
+<ul>
+<li>the search in the library: <a href="../parameters/identification.html#identification-ms1-tolerance">Accurate mass tolerance (MS1)</a> and <a href="../parameters/identification.html#identification-ms2-tolerance">(MS2)</a>, 0.01 and 0.025 Da in a new project;</li>
+<li>the alignment of the files: <a href="../parameters/alignment-parameters.html#alignment-ms1-tolerance">MS1 tolerance</a>, 0.015 Da in a new project.</li>
+</ul>
+<p><strong>MS/MS spectra from an ion trap need wider MS2 tolerances.</strong> Fragments from an ion trap are exact to a few tenths of a Da only, even when the MS1 spectra come from an Orbitrap. No choice of this list fits them, so type the numbers yourself:</p>
+<ul>
+<li><strong>In every file:</strong> widen <a href="../parameters/identification.html#identification-ms2-tolerance">Accurate mass tolerance (MS2)</a> on the page Identification, for example to 0.5. It compares the fragments with the library.</li>
+<li><strong>In DIA files:</strong> widen the MS2 tolerance of this page as well. It collects the ions of one fragment.</li>
+<li><strong>In DDA files:</strong> widen the MS2 tolerance of this page only when peaks that were clearly fragmented show no MS/MS spectrum. Here it compares the selected ion with the peak, so a wide value can also give a peak the spectrum of a neighbour.</li>
+</ul>
+<p>The choice itself is not saved, only the two tolerances are. So the row says “Not chosen” again when you open the window the next time.</p>
+<p>This row has nothing to do with the text box <strong>Instrument</strong> on the page Measurement parameters. That one is a note about your study and changes no result.</p>
+</section>
+</section>
+<section id="all-settings" class="level2">
+<h2 class="anchored" data-anchor-id="all-settings">All settings (optional)</h2>
+<p>The pages below the header <strong>All settings (optional)</strong> hold every setting of the project, also those of this page. You need not open them. What you do not touch keeps its default, or the value of the parameter file that you opened with <strong>Load parameter</strong>.</p>
+<p>Some of them are still worth a look in most studies, above all the <a href="../parameters/adduct-ion.html#searched-adducts">adducts to search</a>, the <a href="../parameters/alignment-parameters.html#alignment-reference-file">reference file</a> and the <a href="../parameters/alignment-parameters.html#blank-filter">blank filter</a> of the alignment. The <a href="../parameters/index.html#basic">first page of this reference</a> lists them for each kind of data.</p>
+</section>
+<section id="errors" class="level2">
+<h2 class="anchored" data-anchor-id="errors">When Run stays grey</h2>
+<p>A box with a wrong value gets a red frame, and the reason stands in red below it.</p>
+<ul>
+<li><strong>Next</strong> is grey while the page that you see has an error.</li>
+<li><strong>Run</strong> is grey while Basic settings or a page below it in the list has an error. It is always grey on the pages above Basic settings: go on with <strong>Next</strong> there. When the error is on another page, a line above the buttons names that page: “Correct these pages before you press Run:”. Press the button with its name to go there.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/parameters/basic-settings-errors.png" class="img-fluid figure-img" alt="The page Basic settings with wrong values. Under the box Minimum peak height, which holds the word high, stands in red: Amplitude should be zero or a positive whole number. Under the row Library stands in red: This file was not found. Under the row Instrument stands: MS1 tolerance is 0.02. The usual value for this instrument is 0.005, with a button Use 0.005. Above the grey buttons Next and Run stands in red: Correct these pages before you press Run, with a button Alignment parameters."></p>
+<figcaption>Three errors. The minimum peak height is not a number, the library file is not there, and a value on the page Alignment parameters is wrong. The MS1 tolerance of 0.02 is no error: it was typed before the instrument was chosen, so it was kept.</figcaption>
+</figure>
+</div>
+<p>When nothing is wrong, the last line of the page says “This is enough to run.”</p>
+</section>
+<section id="reanalysis" class="level2">
+<h2 class="anchored" data-anchor-id="reanalysis">A new analysis of an existing project</h2>
+<p>When you process a project again, the window opens on the page of the step that you chose, as before. You can still open Basic settings from the list on the left. The kind of data, in the line <strong>Your data</strong> at the top, cannot be changed any more. For another kind, make a new project.</p>
+<p>Rows that belong to an earlier step are grey, because their results are kept and not computed again:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>You start again with</th>
+<th>Grey rows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>All processing (from peak detection)</strong></td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td><strong>Identification</strong></td>
+<td>all rows but those of the library: Library, Lipid classes and solvent type, or for GC-MS the MSP file, RI or RT and the Index file</td>
+</tr>
+<tr class="odd">
+<td><strong>Alignment</strong></td>
+<td>all rows</td>
+</tr>
+</tbody>
+</table>
+<p>The library of the last run stays in the project. The rows <strong>Library</strong> and <strong>Lipid classes and solvent type</strong> then only show its name. To use another library or other lipid classes, press <strong>Open Identification</strong> in the row. On the page <a href="../parameters/identification.html">Identification</a> you can remove the library and add a new one.</p>
+<p>The ? marks work in grey rows, too.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/systemsomicslab\.github\.io\/msdial5tutorial\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
