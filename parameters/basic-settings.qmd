@@ -94,10 +94,10 @@ Some of them are still worth a look in most studies, above all the [adducts to s
 
 ## When Run stays grey {#errors}
 
-A box with a wrong value gets a red frame, and the reason stands in red below it.
+A box with a wrong value gets a red frame, and the reason stands in red below it. The **MSP file** of a GC-MS project is an exception: a wrong path gives no red frame, and after the run no compound has a name. So choose this file with **Browse**.
 
 - **Next** is grey while the page that you see has an error.
-- **Run** is grey while any page has an error. When the error is on another page, a line above the buttons names that page: "Correct these pages before you press Run:". Press the button with its name to go there.
+- **Run** is grey while Basic settings or a page below it in the list has an error. It is always grey on the pages above Basic settings: go on with **Next** there. When the error is on another page, a line above the buttons names that page: "Correct these pages before you press Run:". Press the button with its name to go there.
 
 ![Three errors. The minimum peak height is not a number, the library file is not there, and a value on the page Alignment parameters is wrong. The MS1 tolerance of 0.02 is no error: it was typed before the instrument was chosen, so it was kept.](../images/parameters/basic-settings-errors.png){fig-alt="The page Basic settings with wrong values. Under the box Minimum peak height, which holds the word high, stands in red: Amplitude should be zero or a positive whole number. Under the row Library stands in red: This file was not found. Under the row Instrument stands: MS1 tolerance is 0.02. The usual value for this instrument is 0.005, with a button Use 0.005. Above the grey buttons Next and Run stands in red: Correct these pages before you press Run, with a button Alignment parameters."}
 
@@ -105,7 +105,7 @@ When nothing is wrong, the last line of the page says "This is enough to run."
 
 ## A new analysis of an existing project {#reanalysis}
 
-When you process a project again, the window opens on the page of the step that you chose, as before. You can still open Basic settings from the list on the left.
+When you process a project again, the window opens on the page of the step that you chose, as before. You can still open Basic settings from the list on the left. The kind of data, in the line **Your data** at the top, cannot be changed any more. For another kind, make a new project.
 
 Rows that belong to an earlier step are grey, because their results are kept and not computed again:
 
@@ -116,5 +116,7 @@ Rows that belong to an earlier step are grey, because their results are kept and
 | **Alignment** | all rows |
 
 : {tbl-colwidths="[40,60]"}
+
+The library of the last run stays in the project. The rows **Library** and **Lipid classes and solvent type** then only show its name. To use another library or other lipid classes, press **Open Identification** in the row. On the page [Identification](identification.qmd) you can remove the library and add a new one.
 
 The ? marks work in grey rows, too.
