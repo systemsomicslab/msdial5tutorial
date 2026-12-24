@@ -7,7 +7,7 @@ This page says which part of the raw data is read and how exact the masses are. 
 
 ## Mass accuracy {#group-mass-accuracy}
 
-The page calls these two numbers "centroid parameter", but they do not take part in the centroiding. They are the widths of the windows with which the program collects the ions of one compound.
+The page calls these two numbers "centroid parameter", but they do not take part in the centroiding. They are the widths of the windows with which the program collects the ions of one compound. Both can be filled in for your mass spectrometer with [Instrument](basic-settings.qmd#instrument-tolerances) on the page Basic settings.
 
 ### MS1 tolerance {#ms1-tolerance}
 
