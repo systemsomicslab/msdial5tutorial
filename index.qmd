@@ -15,11 +15,11 @@ The current MS-DIAL program provides a stream pipeline for untargeted metabolomi
 
 ![Overview of supported file formats and analytical techniques](images/Index/Fig1%20Supported%20file%20formats%20and%20analytical%20techniques.png){#fig-1}
 
-The latest version of MS-DIAL aims to be the most versatile tool for multiomics data analysis and therefore supports direct injection, many separation (GC, LC, CE, SFC), ionization (EI, ESI, MALDI), fragmentation (CID, HCD, ETD, ECD, EIEIO, EID, OAD) and MS/MS (DDA, SWATH, AIF) datasets (which are summarized in @fig-2). In addition, technological advances in fragmentation mechanisms such as electron-impact excitation of ions from organics (EIEIO) have also been taken into account, making it possible to work with these types of data to offer comprehensive structural identification of metabolites, lipids and proteins.
+The latest version of MS-DIAL aims to be the most versatile tool for multiomics data analysis and therefore supports direct injection, many separation (GC, LC, CE, SFC), ionization (EI, ESI, MALDI), fragmentation (CID, HCD, ETD, ECD, EIEIO, EID, OAD) and MS/MS (DDA, SWATH, AIF) datasets (which are summarized in @fig-2). In addition, technological advances in fragmentation mechanisms such as electron-impact excitation of ions from organics (EIEIO) have also been taken into account, making it possible to work with these types of data to offer comprehensive structural annotation of metabolites and lipids, and identification of proteins.
 
 ![Summary of analytical techniques compatible with MS-DIAL 5](images/Index/Fig2%20MS-DIAL%205%20environment.png){#fig-2}
 
-After data processing which includes peak picking, deconvolution, compound identification, and peak alignment, MS-DIAL provides several normalization methods (including LOWESS) and a multivariate analysis by principal component analysis (PCA). Finally, for further analysis by other programs, this program can export your result as table format (for SIMCA-P, MetaboAnalyst, and MetFamily etc.), and as several spectral formats including NIST, MassBank, and Mascot formats for compound identifications by MS-FINDER, CSI:FingerID, CFM-ID, MetFrag, and MetFamily etc. For the parameter explanations including the description of MS-DIAL algorithms, see also 'MS-DIAL mathematics' which can be downloaded at [http://prime.psc.riken.jp/Metabolomics_Software/MS-DIAL/MS-DIAL%20FAQ-vs2.pdf](http://prime.psc.riken.jp/compms/msdial/download/mathematics/MS-DIAL%20FAQ-vs2.pdf){.uri}
+After data processing which includes peak picking, deconvolution, compound annotation, and peak alignment, MS-DIAL provides several normalization methods (including LOWESS) and a multivariate analysis by principal component analysis (PCA). Finally, for further analysis by other programs, this program can export your result as table format (for SIMCA-P, MetaboAnalyst, and MetFamily etc.), and as several spectral formats including NIST, MassBank, and Mascot formats for compound annotation by MS-FINDER, CSI:FingerID, CFM-ID, MetFrag, and MetFamily etc. For the parameter explanations including the description of MS-DIAL algorithms, see also 'MS-DIAL mathematics' which can be downloaded at [http://prime.psc.riken.jp/Metabolomics_Software/MS-DIAL/MS-DIAL%20FAQ-vs2.pdf](http://prime.psc.riken.jp/compms/msdial/download/mathematics/MS-DIAL%20FAQ-vs2.pdf){.uri}
 
 ## The difference between MS-DIAL version 4 and 5
 
@@ -55,7 +55,7 @@ After inserting your raw data files, you will be able to further assign identifi
 
 ![Specifications of raw measurement files. An example of assigning identifiers to your raw measurement files (more details will be described in the following sections).](images/Index/Fig4%20Raw%20measurement%20files.png){#fig-4}
 
-After assigning identifiers to the raw measurement files, click "Next" to go to the "Measurement parameters" tab. Here you will need to enter the analytical and instrumental parameters that were used to acquire your data (@fig-5).
+After assigning identifiers to the raw measurement files, click "Next" to go to the "Measurement parameters" tab (called "Measurement" in releases after 5.5.261105, see the [list of new names](parameters/index.qmd#pages)). Here you will need to enter the analytical and instrumental parameters that were used to acquire your data (@fig-5).
 
 ![Measurement parameters. Overview of the parameters that need to be set according to your analytical and instrumental setup.](images/Index/Fig5%20Measurement%20parameters.png){#fig-5}
 
@@ -73,13 +73,13 @@ Additionally, you can also watch our tutorial video:
 
 {{< video https://www.youtube.com/watch?v=aApHc8Op4VY&ab_channel=MS-DIALproject >}}
 
-### Database (MSP or Text) for compound identification
+### Database (MSP or Text) for compound annotation {#database-msp-or-text-for-compound-identification}
 
 The database formats for GC/MS or LC/MS datasets are described in this section. The main difference between GC/MS (EI-MS) and LC/MS (ESI-MS/MS) is the availability of precursor ion and its MS/MS. While a precursor *m/z* and its MS/MS are mostly available in ESI (or the other soft ionization)-MS/MS, the molecular ion in EI-MS is difficult to detect owning to the hard ionization. Several MSP files are downloadable as a starter kit for MS-DIAL at <http://prime.psc.riken.jp/Metabolomics_Software/MS-DIAL/index.html>.
 
 #### MSP format for precursor- and MS/MS library
 
-MS-DIAL supports the MSP (<http://www.nist.gov/srd/upload/NIST1a11Ver2-0Man.pdf>) format in ASCII text (@fig-8). In addition, the software can utilize "RETENTIONTIME:", "PRECURSORTYPE:", and "FORMULA:" information for metabolite identification (cases are ignored). Retention time information must be specified in minutes \[min\] scale when possible. The adduct ion information, i.e. here 'Precursor type', will be used for the adduct ion search algorithm (see section 7).
+MS-DIAL supports the MSP (<http://www.nist.gov/srd/upload/NIST1a11Ver2-0Man.pdf>) format in ASCII text (@fig-8). In addition, the software can utilize "RETENTIONTIME:", "PRECURSORTYPE:", and "FORMULA:" information for metabolite annotation (cases are ignored). Retention time information must be specified in minutes \[min\] scale when possible. The adduct ion information, i.e. here 'Precursor type', will be used for the adduct ion search algorithm (see section 7).
 
 ![An example of MSP format library](images/Index/Fig8%20MSP%20format.png){#fig-8}
 
@@ -106,11 +106,11 @@ Adduct ion information should be formatted as described in this section: \[M+Na\
       For Acetic acid: Hac, CH3COOH\
       For Trifluoroacetic acid: TFA, CFCOOH
 
-#### Text format library for retention time and accurate mass search (post identification)
+#### Text format library for retention time and accurate mass search {#text-format-library-for-retention-time-and-accurate-mass-search-post-identification}
 
-MS-DIAL also supports tab-delimited text format library for peak identification by means of retention time and MS1 accurate mass information. The identification process is performed after completing peak identification based on MSP format library. This is why we call this identification processing "post identification". The first row should include header information. The first, second, third, and fourth columns should contain the metabolite name, accurate mass \[Da\], retention time \[min\], and adduct ion, respectively (@fig-9). This library can be easily created in Microsoft Excel. Save the spreadsheet in "Tab delimited text format". This option is useful for internal standard identifications etc. (Even if you don't have MS/MS libraries, the peak identification based on retention time and accurate mass is available from this option.)
+MS-DIAL also supports tab-delimited text format library for peak annotation by means of retention time and MS1 accurate mass information. In MS-DIAL 5 the text library is one entry in the [list of annotation methods](parameters/identification.qmd#annotation-method-list). Older versions searched it after the MSP format library and called this step "post identification". The first row should include header information. The first, second, third, and fourth columns should contain the metabolite name, accurate mass \[Da\], retention time \[min\], and adduct ion, respectively (@fig-9). This library can be easily created in Microsoft Excel. Save the spreadsheet in "Tab delimited text format". This option is useful for the annotation of internal standards etc. (Even if you don't have MS/MS libraries, the peak annotation based on retention time and accurate mass is available from this option.)
 
-\* The minimum requirement for this text library is just 'metabolite name' and '*m/z*' information; i.e. the first two columns are required. Retention time and adduct ion fields provide additional information for MS-DIAL in peak identification and adduct ion picking, respectively.
+\* The minimum requirement for this text library is just 'metabolite name' and '*m/z*' information; i.e. the first two columns are required. Retention time and adduct ion fields provide additional information for MS-DIAL in peak annotation and adduct ion picking, respectively.
 
 ![An example of a text library](images/Index/Fig9%20Text%20library.png){#fig-9}
 
@@ -122,7 +122,7 @@ MS-DIAL supports the MSP format (<http://www.nist.gov/srd/upload/NIST1a11Ver2-0M
 
 #### Alkane- or FAME retention time dictionary for the calculation of retention index
 
-Retention time and retention index are used for routine identification of metabolites in GC/MS based metabolomics. The current MS-DIAL program has three options for the use of retention information: 1) retention time, 2) alkane mix based retention index, and 3) FAME (fatty acid methyl ester) mix based retention index.
+Retention time and retention index are used for routine annotation of metabolites in GC/MS based metabolomics. The current MS-DIAL program has three options for the use of retention information: 1) retention time, 2) alkane mix based retention index, and 3) FAME (fatty acid methyl ester) mix based retention index.
 
 See the experimental details of alkane and FAME mixtures.\
 Alkanes: <http://www.sciencedirect.com/science/article/pii/S1389172311001848>\

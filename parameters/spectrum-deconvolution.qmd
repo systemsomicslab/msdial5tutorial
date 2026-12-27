@@ -1,9 +1,11 @@
 ---
-title: "Spectrum deconvolution"
+title: "Deconvolution"
 description: "How MS/MS spectra are cleaned and separated."
 ---
 
 In DIA and GC-MS data many compounds are fragmented together. Deconvolution sorts the fragments: those that rise and fall together belong to one compound. In data-dependent files (DDA) nothing is deconvoluted, but the cut-offs on this page clean those spectra too. So look at the [MS/MS abundance cut off](#msms-abundance-cutoff) in every study.
+
+Up to version 5.5.261105 this page was called Spectrum deconvolution.
 
 ## How the spectra are separated {#how-spectra-are-separated}
 

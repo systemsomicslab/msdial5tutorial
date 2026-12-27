@@ -1,9 +1,19 @@
 ---
-title: "Identification"
+title: "Annotation"
 description: "Libraries, tolerances and score cut-offs."
 ---
 
 This page connects your peaks with a library. In metabolomics you choose one or more library files. In lipidomics the lipid library of the program is already there; you choose the [solvent](#lipid-solvent-type) and the [lipid classes](#lipid-classes-and-adducts). The cut-offs in the expanders have good defaults.
+
+In versions before the rename (up to 5.5.261105) this page was called **Identification**. In chemistry, a compound is identified when its structure was solved completely, for example by NMR, X-ray or total synthesis. MS-DIAL proposes names from a library, and that is an annotation. Only the search of peptides is still called identification, as is usual in proteomics.
+
+## Where to find each setting {#where}
+
+In the settings window, Annotation is the second page of the [Basic settings](basic-settings.qmd), right after Peak. Its few rows on top are what most studies need. Every other setting of this page is folded below them in the part **All annotation settings**: click on this line to open it. The rows on top are in there once more; a change in one place is a change in the other. [Which rows are on top](basic-settings.qmd#rows) depends on your kind of data.
+
+A proteomics project has no basic settings. Its page Annotation comes after Deconvolution and shows every setting at once.
+
+![The page Annotation of an LC-MS project for metabolites with one library.](../images/parameters/annotation.png){fig-alt="The settings window of MS-DIAL with the page Annotation, the second page under the header Basic settings. On the right are the rows Library, Accurate mass tolerance (MS1), Accurate mass tolerance (MS2) and Use retention time for filtering with its tolerance, then a line that says that this is enough to run, and below it the folded part All annotation settings."}
 
 ## How a name is given {#how-a-name-is-given}
 
@@ -60,7 +70,7 @@ Only the terms that could be measured enter the mean, and RT and CCS only when t
 
 {{< setting annotation-method-list >}}
 
-The list of libraries to search and the order in which they count. A reference match goes before a suggested name, from whatever place in the list. Between two names of the same kind the method higher in the list wins, whatever the scores are.
+The list of libraries to search and the order in which they count. It is in the part **All annotation settings**, which opens by itself when there is more than one library or method. A reference match goes before a suggested name, from whatever place in the list. Between two names of the same kind the method higher in the list wins, whatever the scores are.
 
 **What to choose.** Put the library that you trust most on top, for example the one with your own standards. Put a text list below an MS/MS library, unless you trust its masses and retention times more than a spectrum: a text list holds no spectra, so its entries count as reference matched without one.
 
@@ -96,7 +106,7 @@ The kind of the library: MSP (spectra), LBM (the lipid library of MS-DIAL), Text
 
 {{< setting database-path >}}
 
-The library file. In metabolomics no peak gets a name without one; MS-DIAL offers MSP files for download on its web page.
+The library file. The row **Library** on top of the page shows it too. In metabolomics no peak gets a name without one; MS-DIAL offers MSP files for download on its web page.
 
 **What to choose.** Choose the file of the polarity of your project. A positive library in a negative project gives no names.
 
@@ -396,7 +406,7 @@ See [Retention time tolerance](#identification-rt-tolerance). The tolerance coun
 
 Removes candidates with the wrong retention time completely, so not even a suggestion remains.
 
-**What to choose.** Use it instead of scoring only when you fully trust the retention times. Entries without a retention time stay.
+**What to choose.** Use it instead of scoring only when you fully trust the retention times. Type a [tolerance](#identification-rt-tolerance) that fits them as well: the default of 100 min leaves out nothing. Entries without a retention time stay.
 
 **How to see that it is wrong.** Peaks that you know have no name at all.
 
@@ -707,7 +717,7 @@ A spectrum match needs all three dot products, 25 % of the library ions and at l
 
 The lowest simple dot product for an EI match.
 
-**What to choose.** Keep the default and work with the [Identification score cut off](#gcms-identification-score-cutoff) first.
+**What to choose.** Keep the default and work with the [Annotation score cut off](#gcms-identification-score-cutoff) first.
 
 <details class="maths">
 <summary>The maths</summary>
@@ -722,7 +732,7 @@ See the [formulas](#how-a-name-is-given).
 
 The lowest reverse dot product for an EI match. It ignores foreign ions in the measured spectrum.
 
-**What to choose.** Keep the default and work with the [Identification score cut off](#gcms-identification-score-cutoff) first.
+**What to choose.** Keep the default and work with the [Annotation score cut off](#gcms-identification-score-cutoff) first.
 
 <details class="maths">
 <summary>The maths</summary>
@@ -731,11 +741,11 @@ See the [formulas](#how-a-name-is-given).
 
 </details>
 
-### Identification score cut off {#gcms-identification-score-cutoff}
+### Annotation score cut off {#gcms-identification-score-cutoff}
 
 {{< setting gcms-identification-score-cutoff >}}
 
-The lowest total score of a match. When the names look wrong, change this limit first.
+The lowest total score of a match. When the names look wrong, change this limit first. In versions before the rename the box was called "Identification score cut off".
 
 - **Larger:** when wrong names appear among the matches.
 - **Smaller:** when compounds that you know stay without a match.
@@ -764,7 +774,7 @@ Lets the retention index or time take part in the score, with a weight of 40 %.
 <details class="maths">
 <summary>The maths</summary>
 
-See the [Identification score cut off](#gcms-identification-score-cutoff). An entry without a retention value counts as −1. It normally lies outside the search window, and it cannot become a match while this box is on.
+See the [Annotation score cut off](#gcms-identification-score-cutoff). An entry without a retention value counts as −1. It normally lies outside the search window, and it cannot become a match while this box is on.
 
 </details>
 

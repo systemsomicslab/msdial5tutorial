@@ -31,7 +31,8 @@ file in the downloaded folder (1). Click on new project (2). You can
 name your project according to your preferences (3). Browse to the
 location of your experimental files (here your processing files will be
 also stored) (3). Click next and then continue to the second left side
-bar "Raw measurement files". Here click browse to access your raw data
+bar "Raw measurement files" (called "Analysis files" in releases after
+5.5.261105). Here click browse to access your raw data
 files
 (4).](images/Chapter2/Fig1%20Starting%20up%20a%20project%20in%20MS-DIAL.png){#fig-1}
 
@@ -47,7 +48,8 @@ dilution factor, or possibly exclude some samples from further data
 processing (2). It is advisable to select the blanks and QC samples (if
 measured) to be able to use all functions of MS-DIAL (such as blank
 filtering or LOWESS signal correction based on QCs) (3). After clicking
-next and selecting the "Measurement parameters" in the left side tab you
+next and selecting the "Measurement parameters" (later "Measurement") in
+the left side tab you
 can specify your analytical setup according to this figure (more details
 are provided in the [intruduction
 section](https://mtbinfo-team.github.io/msdial5tutorial/#fig-5))

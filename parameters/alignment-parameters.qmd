@@ -1,9 +1,11 @@
 ---
-title: "Alignment parameters"
+title: "Alignment"
 description: "Putting the peaks of all files into one table."
 ---
 
 Alignment puts the peaks of all files into one table: one row for each compound, one column for each file. Three settings matter in most studies: the [Reference file](#alignment-reference-file), the [Retention time tolerance](#alignment-rt-tolerance) and, when you measured blanks, the [blank filter](#blank-filter).
+
+Up to version 5.5.261105 this page was called Alignment parameters.
 
 ## How the table is made {#how-the-table-is-made}
 
@@ -127,7 +129,7 @@ Peaks of different files are compared, not a sample and a library. Above m/z 500
 
 Chooses whether files are aligned by retention index or by retention time.
 
-**What to choose.** Retention index when every file has its own index table, because it takes the shift between batches away. Otherwise retention time. A new project identifies by index but aligns by time, so check both pages.
+**What to choose.** Retention index when every file has its own index table, because it takes the shift between batches away. Otherwise retention time. A new project annotates by index but aligns by time, so check both pages.
 
 ### Retention index tolerance {#gcms-alignment-ri-tolerance}
 
@@ -160,7 +162,7 @@ The lowest likeness of two EI spectra, in percent, for sharing a row. The label 
 
 $$S_\text{EI} = \frac{3 S_\text{weighted} + 2 S_\text{reverse} + S_\text{share}}{6}$$
 
-must be above the value. The scores are explained at [Identification](identification.qmd#how-a-name-is-given).
+must be above the value. The scores are explained at [Annotation](identification.qmd#how-a-name-is-given).
 
 </details>
 

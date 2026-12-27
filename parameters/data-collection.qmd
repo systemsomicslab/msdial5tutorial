@@ -1,13 +1,15 @@
 ---
-title: "Data collection"
+title: "Configuration"
 description: "Which data are read, mass tolerances, threads."
 ---
 
 This page says which part of the raw data is read and how exact the masses are. For most studies the only thing to change is the [Number of threads](#number-of-threads), which makes the run faster and changes no result.
 
+Up to version 5.5.261105 this page was called Data collection.
+
 ## Mass accuracy {#group-mass-accuracy}
 
-The page calls these two numbers "centroid parameter", but they do not take part in the centroiding. They are the widths of the windows with which the program collects the ions of one compound. Both can be filled in for your mass spectrometer with [Instrument](basic-settings.qmd#instrument-tolerances) on the page Basic settings.
+The page calls these two numbers "centroid parameter", but they do not take part in the centroiding. They are the widths of the windows with which the program collects the ions of one compound. Both can be filled in for your mass spectrometer with [Instrument](basic-settings.qmd#instrument-tolerances) on the page Peak of the basic settings.
 
 ### MS1 tolerance {#ms1-tolerance}
 

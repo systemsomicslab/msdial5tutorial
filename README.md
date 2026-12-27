@@ -17,7 +17,7 @@ This is the tutorial of MS-DIAL 5 for untargeted mass spec data analysis.
 
 ## Parameter reference
 
-The pages in `parameters` explain every setting of the program. The program can link to an entry by its address, so do not rename a page or an `{#anchor}`.
+The pages in `parameters` explain every setting of the program. The program can link to an entry by its address, so do not rename a page or an `{#anchor}`. This is why the page Annotation still has the file name `identification.qmd` and anchors with the old word.
 
 - Texts: `parameters/*.qmd`, one entry for each setting.
 - Facts (default, tier, method-file key, version): `parameters/parameters.json`. The line under each heading is made from it.

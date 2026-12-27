@@ -1,9 +1,11 @@
 ---
-title: "Measurement parameters"
+title: "Measurement"
 description: "Facts about your measurement: ionization, data type, polarity."
 ---
 
 This page describes your measurement. These are facts, not things to tune, but a wrong answer here spoils everything that follows. All of them hold for the whole project; to change one you start a new project.
+
+Up to version 5.5.261105 this page was called Measurement parameters.
 
 ## The experiment {#group-experiment}
 
@@ -39,7 +41,7 @@ The way the ions were fragmented. It matters for **lipidomics**, because every m
 
 {{< setting target-omics >}}
 
-Tells what you are looking for. It decides how names are given and which defaults the identification page starts with.
+Tells what you are looking for. It decides how names are given and which defaults the page Annotation starts with.
 
 **What to choose.** Metabolomics for general small molecules with an MSP library. Lipidomics for lipids: names then rest on the fragments that a lipid class must show. Proteomics for peptides with a FASTA file.
 
@@ -48,7 +50,7 @@ Tells what you are looking for. It decides how names are given and which default
 <details class="maths">
 <summary>The maths</summary>
 
-The rules of both kinds are in the table on the page [Identification](identification.qmd#group-annotation-cutoff).
+The rules of both kinds are in the table on the page [Annotation](identification.qmd#group-annotation-cutoff).
 
 </details>
 

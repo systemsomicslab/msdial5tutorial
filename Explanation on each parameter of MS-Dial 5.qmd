@@ -15,7 +15,7 @@ MS-DIAL is a powerful, open-source software tool designed for the comprehensive 
 
 ## 2.0 Importance of MS-Dial 5
 
-The latest version of MS-DIAL 5 aims to be the most versatile tool for multi-omics data analysis and therefore supports direct injection, many separation (GC, LC, CE, SFC), ionization (EI, ESI, MALDI), fragmentation (CID, HCD, ETD, ECD, EIEIO, EID, OAD) and MS/MS (DDA, SWATH, AIF) datasets. In addition, technological advances in fragmentation mechanisms such as electron-impact excitation of ions from organics (EIEIO) have also been taken into account, making it possible to work with these types of data to offer comprehensive structural identification of metabolites, lipids, and proteins. These resources enhance the identification and quantification of metabolites and lipids. After data processing which includes peak picking, deconvolution, compound identification, and peak alignment, MS-DIAL provides several normalization methods (including LOWESS) and a multivariate analysis by principal component analysis (PCA). Finally, for further analysis by other programs, this program can export your result as table format (for SIMCA-P, MetaboAnalyst, and MetFamily etc.), and as several spectral formats including NIST, MassBank, and Mascot formats for compound identifications by MS-FINDER, CSI:FingerID, CFM-ID, MetFrag, and MetFamily etc.
+The latest version of MS-DIAL 5 aims to be the most versatile tool for multi-omics data analysis and therefore supports direct injection, many separation (GC, LC, CE, SFC), ionization (EI, ESI, MALDI), fragmentation (CID, HCD, ETD, ECD, EIEIO, EID, OAD) and MS/MS (DDA, SWATH, AIF) datasets. In addition, technological advances in fragmentation mechanisms such as electron-impact excitation of ions from organics (EIEIO) have also been taken into account, making it possible to work with these types of data to offer comprehensive structural annotation of metabolites and lipids, and identification of proteins. These resources enhance the annotation and quantification of metabolites and lipids. After data processing which includes peak picking, deconvolution, compound annotation, and peak alignment, MS-DIAL provides several normalization methods (including LOWESS) and a multivariate analysis by principal component analysis (PCA). Finally, for further analysis by other programs, this program can export your result as table format (for SIMCA-P, MetaboAnalyst, and MetFamily etc.), and as several spectral formats including NIST, MassBank, and Mascot formats for compound annotation by MS-FINDER, CSI:FingerID, CFM-ID, MetFrag, and MetFamily etc.
 
 ## 3.0 The differences between MS-DIAL 4 and MS-DIAL 5:
 
@@ -41,7 +41,7 @@ MS-DIAL 5: Enables the use of multiple databases and annotation levels within th
 
 MS-DIAL 4: Offers only one possible annotation candidate per analysis.
 
-MS-DIAL 5: Provides multiple annotation candidates from different databases, improving identification accuracy. Adds support for ion mobility spectrometry (IMS), enabling better separation of ions that share the same mass-to-charge ratio (m/z) but have different drift times. This improves separation in complex biological mixtures.
+MS-DIAL 5: Provides multiple annotation candidates from different databases, improving annotation accuracy. Adds support for ion mobility spectrometry (IMS), enabling better separation of ions that share the same mass-to-charge ratio (m/z) but have different drift times. This improves separation in complex biological mixtures.
 
 **Isomer Separation:**
 
@@ -145,7 +145,7 @@ The following sections will offer detailed instructions on how to select and con
 
 **6.	Ion mode:** Select the corresponding ion mode according to your analytical setup.
 
-**7.	Target Omics:** Select what kind of omics data you want to perform. If you select the ‘lipidomics’ project, you do not have to prepare NIST MSP format library since MS-DIAL internally contains the theoretical MS/MS spectra of lipids (and actually, the fragment ions are future evaluated by the decision tree algorithm to provide the proper lipid structure representation).  On the other hand, when you select the ‘metabolomics’ project, your own MSP file will be required for compound identification. 
+**7.	Target Omics:** Select what kind of omics data you want to perform. If you select the ‘lipidomics’ project, you do not have to prepare NIST MSP format library since MS-DIAL internally contains the theoretical MS/MS spectra of lipids (and actually, the fragment ions are future evaluated by the decision tree algorithm to provide the proper lipid structure representation).  On the other hand, when you select the ‘metabolomics’ project, your own MSP file will be required for compound annotation. 
 
 **8.	Advanced option:** You can provide additional information regarding your experiment. This metadata will be included in the MassBank, MoNA and NIST (MSP) format export.
 
@@ -155,7 +155,7 @@ After configuring each parameter in the Measurement Parameters section, click �
 
 The upcoming sections will provide detailed instructions on how to set each parameter in the Data Collection section.
 
-**4.2 Data collection parameters:**
+**4.2 Data collection parameters:** (page [Configuration](parameters/data-collection.qmd) in releases after 5.5.261105)
 
 **Mass accuracy (Centroid parameter):** After the initial peak detection in MS-DIAL, mass tolerance defines the acceptable range of mass deviation for both MS1 and MS/MS data. By default, mass tolerance values are set to ±0.01 Da for MS1 and ±0.025 Da for MS/MS. This means that peaks within these ranges around the detected mass are integrated and considered for further analysis. The MS1 value is used for the chromatogram of each peak, for its isotopes and adducts, and for the gap filling. In data-dependent files the MS/MS value decides which MS/MS scan belongs to a peak. Importantly, the MS/MS tolerance also influences how MS/MS chromatograms are constructed, affecting how closely the detected fragment ions need to match the theoretical masses to be included in the MS2Dec deconvolution process.
 
@@ -200,7 +200,7 @@ Click Next to proceed to the Spectrum Deconvolution Parameter Settings. In this 
 
 The following sections will provide detailed instructions on how to set each parameter within the Spectrum Deconvolution section.
 
-**4.4 Spectrum deconvolution parameter:**
+**4.4 Spectrum deconvolution parameter:** (page [Deconvolution](parameters/spectrum-deconvolution.qmd) in releases after 5.5.261105)
 
 **Sigma window value:** The sigma window value is highly affected by the resolution of deconvolutions. A higher value (0.7-1.0) will reduce the peak top resolutions, i.e. the number of resolved peaks will be decreased. On the other hand, a lower value (0.1-0.3) may also recognize many noise chromatographic peaks. In our demo data, we have chosen 0.5. The value is used for DIA and GC-MS data only; it has no effect on data-dependent (DDA) files.
 
@@ -214,11 +214,11 @@ The following sections will provide detailed instructions on how to set each par
 
 ![Overview of the Spectrum deconvolution parameter settings.](images/Parameters for MS-Dial/Figure_6 Website.png){#fig-7}
 
-Click Next to proceed to the Identification Parameter Settings. In this section, you will configure parameters related to the identification of compounds, including the database type, lipid profiling settings, annotation options, and retention time settings (Figure 8).
+Click Next to proceed to the Annotation Parameter Settings. Up to version 5.5.261105, and in Figure 8, this page is called Identification. Later versions show it earlier, as the second page of the [Basic settings](parameters/basic-settings.qmd). In this section, you will configure parameters related to the annotation of compounds, including the database type, lipid profiling settings, annotation options, and retention time settings (Figure 8).
 
-The following sections will provide detailed instructions on how to set each parameter within the Identification section.
+The following sections will provide detailed instructions on how to set each parameter within the Annotation section.
 
-**4.5 Identification parameter:**
+**4.5 Annotation parameter:**
 
 **MSP file:** In the case that you selected the ‘lipidomics’ project, select what you want to annotate in your data sets for lipid profiling. For example, we selected all the lipids in this demonstration; in your own study, select only the classes that can be in your sample. As the solvent type in the window ‘Lipid database setting’, select the salt that your mobile phase contains: CH3COONH4 for ammonium acetate, which most methods use nowadays, or HCOONH4 for ammonium formate.
 
@@ -226,9 +226,9 @@ If you are selected as a metabolomics project, insert the MSP file. Several MSP 
 
 [https://systemsomicslab.github.io/compms/msdial/main.html](https://systemsomicslab.github.io/compms/msdial/main.html)
 
-MS-DIAL supports the MSP file format in ASCII text. In addition, the software can utilize “RETENTIONTIME:”, “PRECURSORTYPE:”, and “FORMULA:” information for metabolite identification (cases are ignored). Retention time information must be specified in minutes [min] scale when possible. The adduct ion information, i.e. here ‘Precursor type’, will be used for the adduct ion search algorithm. You can also insert your own MSP file by clicking “+” icon in the database setting. Select that MSP file and click on the upper arrow in the annotation method setting to give a first preference.
+MS-DIAL supports the MSP file format in ASCII text. In addition, the software can utilize “RETENTIONTIME:”, “PRECURSORTYPE:”, and “FORMULA:” information for metabolite annotation (cases are ignored). Retention time information must be specified in minutes [min] scale when possible. The adduct ion information, i.e. here ‘Precursor type’, will be used for the adduct ion search algorithm. You can also insert your own MSP file by clicking “+” icon in the database setting. Select that MSP file and click on the upper arrow in the annotation method setting to give a first preference.
 
-**Text format library:** MS-DIAL also supports a tab-delimited text format library for peak identification using retention time and MS1 accurate mass information. In MS-DIAL 5 the text library is one entry in the list of annotation methods. The entry that is higher in the list wins, so put the text library on top or below the MSP library, whichever you trust more. The first row should include header information. The first, second, third, and fourth columns should contain the metabolite name, accurate mass [Da], retention time [min], and adduct ion, respectively. This library can be easily created in Microsoft Excel. Save the spreadsheet in “Tab-delimited text format”. This option is useful for internal standard identifications etc. (Even if you don’t have MS/MS libraries, the peak identification based on retention time and accurate mass is available from this option). * The minimum requirement for this text library is just ‘metabolite name’ and ‘m/z’ information; i.e. the first two columns are required. Retention time and adduct ion fields provide additional information for MS-DIAL in peak identification and adduct ion picking, respectively. 
+**Text format library:** MS-DIAL also supports a tab-delimited text format library for peak annotation using retention time and MS1 accurate mass information. In MS-DIAL 5 the text library is one entry in the list of annotation methods. The entry that is higher in the list wins, so put the text library on top or below the MSP library, whichever you trust more. The first row should include header information. The first, second, third, and fourth columns should contain the metabolite name, accurate mass [Da], retention time [min], and adduct ion, respectively. This library can be easily created in Microsoft Excel. Save the spreadsheet in “Tab-delimited text format”. This option is useful for the annotation of internal standards etc. (Even if you don’t have MS/MS libraries, the peak annotation based on retention time and accurate mass is available from this option). * The minimum requirement for this text library is just ‘metabolite name’ and ‘m/z’ information; i.e. the first two columns are required. Retention time and adduct ion fields provide additional information for MS-DIAL in peak annotation and adduct ion picking, respectively. 
 
 Refer to the tutorial video on MS-DIAL for guidance on how to import a text library file using the link below.
 
@@ -238,19 +238,19 @@ Refer to the tutorial video on MS-DIAL for guidance on how to import a text libr
 
 **MS2 spectrum cut-off:** The minimum intensity value for ions to be considered during analysis. Any fragment ions with intensities below this threshold are excluded from the spectrum, helping to reduce background noise and improve the quality of data interpretation. The mass spectrum peak less than the user-defined value will not be used for the MS/MS similarity calculation. Also, enter the mass range at the beginning and end. If you don’t have information no need to enter. Use the default values.
 
-**Annotation cut-off:** In MS-DIAL, these parameters are crucial for determining how closely your experimental spectra match reference spectra from databases during the identification process. They help score the similarity of fragmentation patterns compared to the record in the database. For example, if the library spectrum has 5 peaks and you give 60%, then 3 of them must be found in your spectrum. The minimum number of matched spectra is the number of such peaks. In metabolomics all cut-offs have to be passed together. In LC-MS lipidomics one of the three dot products is enough, but the fragments that are typical of the lipid class must be found, and the last two cut-offs are not used. If you don’t have information no need to give any values. Use the default values. 
+**Annotation cut-off:** In MS-DIAL, these parameters are crucial for determining how closely your experimental spectra match reference spectra from databases during the annotation process. They help score the similarity of fragmentation patterns compared to the record in the database. For example, if the library spectrum has 5 peaks and you give 60%, then 3 of them must be found in your spectrum. The minimum number of matched spectra is the number of such peaks. In metabolomics all cut-offs have to be passed together. In LC-MS lipidomics one of the three dot products is enough, but the fragments that are typical of the lipid class must be found, and the last two cut-offs are not used. If you don’t have information no need to give any values. Use the default values. 
 
 **4.5.1 Retention time setting:**
 
 **Retention time scoring and filtering:** With “Use retention time for filtering”, library entries whose RT differs from your peak by more than the RT tolerance are left out completely. With “Use retention time for scoring”, the agreement between the RT of your peak and the RT in the library becomes a part of the total score, and an entry outside the tolerance can only be “suggested”. If you check neither of them, the value of the RT tolerance does not mean anything. 
 
-![Overview of the Identification parameter settings. Selecting lipids for the analysis (A). Setting identification parameters (B).](images/Parameters for MS-Dial/Figure_7Website.png){#fig-8}
+![Overview of the Annotation parameter settings (called Identification in the version of this figure). Selecting lipids for the analysis (A). Setting annotation parameters (B).](images/Parameters for MS-Dial/Figure_7Website.png){#fig-8}
 
 Click on Next to proceed to the Adduct Ion Parameter Settings. In this section, you will need to select the adduct ions relevant to your analysis.
 
 The following sections will provide detailed instructions on how to choose and configure adduct ions for your analysis (Figure 9). 
 
-**4.6 Adduct ion parameters:**
+**4.6 Adduct ion parameters:** (page [Ion form](parameters/adduct-ion.qmd) in releases after 5.5.261105)
 
 **Adduct ion setting:** You can tick the adduct ions and charge values which is suitable for your analysis.
 
@@ -286,7 +286,7 @@ Click Next to proceed to the Alignment Parameter Settings. In this section, you'
 
 The following sections will provide detailed instructions on how to set each of these parameters for optimal alignment of your data.
 
-**4.7 Alignment parameters:**
+**4.7 Alignment parameters:** (page [Alignment](parameters/alignment-parameters.qmd) in releases after 5.5.261105)
 
 **Result name:** The name will be the name of each alignment shown at the tab of ‘Alignment navigator’ in the main window.
 
@@ -330,7 +330,7 @@ The following sections will provide detailed instructions on how to set up the i
 
 Then you can click Run for the processing of your MS data in MS-Dial 5 and click Save to save the project.
 
-Once you finished the data processing like peak picking, peak identification, and peak annotation. You can click the export icon to export the results in different forms (Figure 12). 
+Once you finished the data processing like peak picking and peak annotation. You can click the export icon to export the results in different forms (Figure 12). 
 
 The following sections will provide detailed instructions on how to export your results. 
 
@@ -369,7 +369,7 @@ S/N (Signal-to-Noise) Average refers to the average ratio of the signal's intens
 
 A higher S/N ratio means that the signal is clearly distinguishable from the noise, indicating reliable detection of the compound.
 
-Low S/N ratios might indicate that the compound is difficult to detect due to high background noise, which could make identification and quantification less reliable.
+Low S/N ratios might indicate that the compound is difficult to detect due to high background noise, which could make annotation and quantification less reliable.
 
 ![Fill % (A) and S/N average (B) ratio across mass spectrometry data](images/Parameters for MS-Dial/Figure_12Website.png){#fig-13}
 

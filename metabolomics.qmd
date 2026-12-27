@@ -42,7 +42,7 @@ The following table shows the parameters changed from the defaults in this analy
 
 ![fig2-4](images/gcnominal/2-4.png)
 
-(4)Configure identification setting.Please choose whether to use retention index or retention time for annotation. If you use retention index, click Set and designate the PATH of the retention index to be used.If there are library you want to reference, click Browse and designate the library.　　
+(4)Configure the annotation setting. Up to version 5.5.261105 this page is called Identification. Please choose whether to use retention index or retention time for annotation. If you use retention index, click Set and designate the PATH of the retention index to be used.If there are library you want to reference, click Browse and designate the library.　　
 
 ### 1-4 Result of annotation
 ![fig3](images/gcnominal/fig3.png)     
@@ -71,7 +71,7 @@ The data used in this tutorial are the results of a non-targeted GC-HRMS (Q Exac
 ![fig7-1](images/gcnominal/7-9.png)
 ![fig7-2](images/gcnominal/7-10.png)
 ![fig7-3](images/gcnominal/7-11.png) 
-(9)The Spectrum deconvolution section allows you to set parameters for deconvolution of the spectrum.   
+(9)The Spectrum deconvolution section (called Deconvolution in releases after 5.5.261105) allows you to set parameters for deconvolution of the spectrum.   
 (10)Please choose whether to use **retention index** or **retention time** for annotation. If you use retention index, you need to set up index file.This tutorial uses retention time.   
 (11)Finally, set the alignment parameters and click Run.　　
 
@@ -89,7 +89,7 @@ The following table shows the parameters changed from the defaults in this analy
 | measurement parameters | Ion mode        | Positive ion mode |
 | measurement parameters | target omics    | Metabolomics      |
 | Peak detection         | Accurate MS     | Check             |
-| Identification         | RI or RT        | RI                |　　
+| Annotation             | RI or RT        | RI                |　　
 
 
 ### 2-3 Result of anotation
@@ -146,7 +146,7 @@ the below link.\
 #### **Note:**\
 -   **Txt format library**
    -   In this tutorial, two txt files, "Identification_anion.txt" and "MTcorrection_anion.txt",
-      were used for identification of internal standards and migration time correction, respectively.
+      were used for annotation of internal standards and migration time correction, respectively.
    -   See below link for the details of library format: <http://prime.psc.riken.jp/compms/msdial/main.html#Templates>
 -   **Migration time (MT) correction**
    -    Migration times of metabolite ion peaks were linearly corrected along the MT axis using internal standard compounds.

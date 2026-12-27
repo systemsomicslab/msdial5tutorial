@@ -235,7 +235,7 @@ or an LBM lipid library, use the [Console app](consoleapp.qmd) directly.
 
 | Output in Galaxy | Console app file | Contents |
 |------------------|------------------|--------------------------------------|
-| aligned features (mzTab-M) | [`.mzTab`](consoleapp.qmd#mztab-m-output) | Aligned features, abundances and identification evidence |
+| aligned features (mzTab-M) | [`.mzTab`](consoleapp.qmd#mztab-m-output) | Aligned features, abundances and annotation evidence |
 | peak heights | `_Height.txt` | One row per aligned feature, one intensity column per run |
 | aligned spectra (MSP) | `AlignResult-….mdmsp` | One representative spectrum per aligned feature |
 | peaks per run | `.mdpeak` | Collection of peak tables from before alignment, one per run |
