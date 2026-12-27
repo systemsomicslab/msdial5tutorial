@@ -1,9 +1,11 @@
 ---
-title: "Measurement parameters"
+title: "Measurement"
 description: "Facts about your measurement: ionization, data type, polarity."
 ---
 
 This page describes your measurement. These are facts, not things to tune, but a wrong answer here spoils everything that follows. All of them hold for the whole project; to change one you start a new project.
+
+Up to version 5.5.261105 this page was called Measurement parameters.
 
 ## The experiment {#group-experiment}
 

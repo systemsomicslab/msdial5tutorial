@@ -1,9 +1,11 @@
 ---
-title: "Mobility parameters"
+title: "Ion mobility"
 description: "From the measured mobility to the CCS."
 ---
 
 For data with ion mobility. The measured mobility depends on the instrument; this page turns it into the collision cross section (CCS), which can be compared with a library. You choose the kind of instrument; the calibration is read from the raw files when they hold it.
+
+Up to version 5.5.261105 this page was called Mobility parameters.
 
 ## Settings {#group-settings}
 

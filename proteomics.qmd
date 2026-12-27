@@ -16,7 +16,8 @@ The human_proteins_ref.fasta was obtained from https://www.uniprot.org/.
 MSDIAL.exe file in the downloaded folder (1). Click on “New 
 project” (2). You can name your project according to your preferences.
 Browse to the location of your experimental files. Click next and then 
-continue to the second left side bar “Raw measurement files”. Here, 
+continue to the second left side bar “Raw measurement files” (called 
+“Analysis files” in releases after 5.5.261105). Here, 
 click browse to access your raw data files.](images/proteomics/Fig1%20Starting%20up%20a%20project.png)
 
 ![Figure 2: Importing raw data files and setting up the measurement 
@@ -28,7 +29,7 @@ Blank), “Class ID” (according to your experimental setup) set the
 batch, analytical order, dilution factor, or possibly exclude some 
 samples from further data processing (2, 3). This is because to be able 
 to use all MS-DIAL functions. After clicking next and selecting the 
-“Measurement parameters” in the left side tab, you can specify your 
+“Measurement parameters” (later “Measurement”) in the left side tab, you can specify your 
 analytical setup according to this figure (4).](images/proteomics/Fig2%20Improting%20a%20raw%20data%20files%20and%20setting%20up%20parameters.png)
 
 ![Figure 3: Setting other project parameters according to your thoughts. 

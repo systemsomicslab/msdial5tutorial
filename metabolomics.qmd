@@ -71,7 +71,7 @@ The data used in this tutorial are the results of a non-targeted GC-HRMS (Q Exac
 ![fig7-1](images/gcnominal/7-9.png)
 ![fig7-2](images/gcnominal/7-10.png)
 ![fig7-3](images/gcnominal/7-11.png) 
-(9)The Spectrum deconvolution section allows you to set parameters for deconvolution of the spectrum.   
+(9)The Spectrum deconvolution section (called Deconvolution in releases after 5.5.261105) allows you to set parameters for deconvolution of the spectrum.   
 (10)Please choose whether to use **retention index** or **retention time** for annotation. If you use retention index, you need to set up index file.This tutorial uses retention time.   
 (11)Finally, set the alignment parameters and click Run.　　
 

@@ -9,9 +9,9 @@ In versions before the rename (up to 5.5.261105) this page was called **Identifi
 
 ## Where to find each setting {#where}
 
-In the settings window, Annotation is the second page of the [Basic settings](basic-settings.qmd), right after Peaks. Its few rows on top are what most studies need. Every other setting of this page is folded below them in the part **All annotation settings**: click on this line to open it. The rows on top are in there once more; a change in one place is a change in the other. [Which rows are on top](basic-settings.qmd#rows) depends on your kind of data.
+In the settings window, Annotation is the second page of the [Basic settings](basic-settings.qmd), right after Peak. Its few rows on top are what most studies need. Every other setting of this page is folded below them in the part **All annotation settings**: click on this line to open it. The rows on top are in there once more; a change in one place is a change in the other. [Which rows are on top](basic-settings.qmd#rows) depends on your kind of data.
 
-A proteomics project has no basic settings. Its page Annotation comes after Spectrum deconvolution and shows every setting at once.
+A proteomics project has no basic settings. Its page Annotation comes after Deconvolution and shows every setting at once.
 
 ![The page Annotation of an LC-MS project for metabolites with one library.](../images/parameters/annotation.png){fig-alt="The settings window of MS-DIAL with the page Annotation, the second page under the header Basic settings. On the right are the rows Library, Accurate mass tolerance (MS1), Accurate mass tolerance (MS2) and Use retention time for filtering with its tolerance, then a line that says that this is enough to run, and below it the folded part All annotation settings."}
 

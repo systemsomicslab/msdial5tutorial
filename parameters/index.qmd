@@ -9,11 +9,11 @@ There is one page for each page of the settings window, and one entry for each s
 
 ## You usually need only these {#basic}
 
-MS-DIAL 5 releases after 5.5.261105 show the most important of them together on two pages, right after Measurement parameters: Peaks and Annotation, the [Basic settings](basic-settings.qmd). When you have filled them in, you can press Run.
+MS-DIAL 5 releases after 5.5.261105 show the most important of them together on two pages, right after Measurement: Peak and Annotation, the [Basic settings](basic-settings.qmd). When you have filled them in, you can press Run.
 
 ### Start here: what kind of data do you have? {#start}
 
-Two settings on the page [Measurement parameters](measurement-parameters.qmd) tell MS-DIAL how your data were measured. All files of one project must be of the same kind.
+Two settings on the page [Measurement](measurement-parameters.qmd) tell MS-DIAL how your data were measured. All files of one project must be of the same kind.
 
 | Your data | [Ionization type](measurement-parameters.qmd#ionization-type) | [Separation type](measurement-parameters.qmd#separation-type) | Then go to |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Two settings on the page [Measurement parameters](measurement-parameters.qmd) te
 
 In the window, examples stand in brackets behind these names, for example "Chromatography (GC, LC, CE, or SFC)". Imaging can only be ticked after Direct infusion is chosen.
 
-**DDA, SWATH or AIF?** You choose this for each file, one page earlier, in the file table of the page **Raw measurement files**.
+**DDA, SWATH or AIF?** You choose this for each file, one page earlier, in the file table of the page **Analysis files**.
 
 - **DDA** (data-dependent): the instrument picks single ions and fragments them one by one. Take it for GC-MS and for files without MS/MS too.
 - **SWATH**: the instrument fragments all ions of a wide m/z window together, one window after the other.
@@ -172,14 +172,28 @@ Every entry has a fixed address, such as `parameters/peak-detection.html#minimum
 
 ## All pages {#pages}
 
-- [Measurement parameters](measurement-parameters.qmd): ionization, data type, polarity
-- [Basic settings](basic-settings.qmd): the few settings that nearly every study needs, on the two pages Peaks and Annotation
-- [Annotation](identification.qmd): libraries, tolerances, score cut-offs. Up to version 5.5.261105 this page was called Identification
-- [Data collection](data-collection.qmd): which data are read, mass tolerances, threads
+- [Measurement](measurement-parameters.qmd): ionization, data type, polarity
+- [Basic settings](basic-settings.qmd): the few settings that nearly every study needs, on the two pages Peak and Annotation
+- [Annotation](identification.qmd): libraries, tolerances, score cut-offs
+- [Configuration](data-collection.qmd): which data are read, mass tolerances, threads
 - [Peak detection](peak-detection.qmd): what counts as a peak
-- [Spectrum deconvolution](spectrum-deconvolution.qmd): how MS/MS spectra are cleaned and separated
+- [Deconvolution](spectrum-deconvolution.qmd): how MS/MS spectra are cleaned and separated
 - [Mass recalibration](mass-recalibration.qmd): correcting a drifted calibration
-- [Adduct ion](adduct-ion.qmd): which ions of one compound are linked
-- [Alignment parameters](alignment-parameters.qmd): one table for all files
+- [Ion form](adduct-ion.qmd): which ions of one compound are linked
+- [Alignment](alignment-parameters.qmd): one table for all files
 - [Isotope tracking](isotope-tracking.qmd): labelled compounds
-- [Mobility parameters](mobility-parameters.qmd): from the mobility to the CCS
+- [Ion mobility](mobility-parameters.qmd): from the mobility to the CCS
+
+Many pages of the settings window have shorter names since the releases after 5.5.261105:
+
+| Name now | Name up to version 5.5.261105 |
+|---|---|
+| Project | Project parameters |
+| Analysis files | Raw measurement files |
+| Measurement | Measurement parameters |
+| Annotation | Identification |
+| Configuration | Data collection |
+| Deconvolution | Spectrum deconvolution |
+| Ion form | Adduct ion |
+| Alignment | Alignment parameters |
+| Ion mobility | Mobility parameters |

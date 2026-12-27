@@ -155,7 +155,7 @@ After configuring each parameter in the Measurement Parameters section, click �
 
 The upcoming sections will provide detailed instructions on how to set each parameter in the Data Collection section.
 
-**4.2 Data collection parameters:**
+**4.2 Data collection parameters:** (page [Configuration](parameters/data-collection.qmd) in releases after 5.5.261105)
 
 **Mass accuracy (Centroid parameter):** After the initial peak detection in MS-DIAL, mass tolerance defines the acceptable range of mass deviation for both MS1 and MS/MS data. By default, mass tolerance values are set to ±0.01 Da for MS1 and ±0.025 Da for MS/MS. This means that peaks within these ranges around the detected mass are integrated and considered for further analysis. The MS1 value is used for the chromatogram of each peak, for its isotopes and adducts, and for the gap filling. In data-dependent files the MS/MS value decides which MS/MS scan belongs to a peak. Importantly, the MS/MS tolerance also influences how MS/MS chromatograms are constructed, affecting how closely the detected fragment ions need to match the theoretical masses to be included in the MS2Dec deconvolution process.
 
@@ -200,7 +200,7 @@ Click Next to proceed to the Spectrum Deconvolution Parameter Settings. In this 
 
 The following sections will provide detailed instructions on how to set each parameter within the Spectrum Deconvolution section.
 
-**4.4 Spectrum deconvolution parameter:**
+**4.4 Spectrum deconvolution parameter:** (page [Deconvolution](parameters/spectrum-deconvolution.qmd) in releases after 5.5.261105)
 
 **Sigma window value:** The sigma window value is highly affected by the resolution of deconvolutions. A higher value (0.7-1.0) will reduce the peak top resolutions, i.e. the number of resolved peaks will be decreased. On the other hand, a lower value (0.1-0.3) may also recognize many noise chromatographic peaks. In our demo data, we have chosen 0.5. The value is used for DIA and GC-MS data only; it has no effect on data-dependent (DDA) files.
 
@@ -250,7 +250,7 @@ Click on Next to proceed to the Adduct Ion Parameter Settings. In this section, 
 
 The following sections will provide detailed instructions on how to choose and configure adduct ions for your analysis (Figure 9). 
 
-**4.6 Adduct ion parameters:**
+**4.6 Adduct ion parameters:** (page [Ion form](parameters/adduct-ion.qmd) in releases after 5.5.261105)
 
 **Adduct ion setting:** You can tick the adduct ions and charge values which is suitable for your analysis.
 
@@ -286,7 +286,7 @@ Click Next to proceed to the Alignment Parameter Settings. In this section, you'
 
 The following sections will provide detailed instructions on how to set each of these parameters for optimal alignment of your data.
 
-**4.7 Alignment parameters:**
+**4.7 Alignment parameters:** (page [Alignment](parameters/alignment-parameters.qmd) in releases after 5.5.261105)
 
 **Result name:** The name will be the name of each alignment shown at the tab of ‘Alignment navigator’ in the main window.
 

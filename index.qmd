@@ -55,7 +55,7 @@ After inserting your raw data files, you will be able to further assign identifi
 
 ![Specifications of raw measurement files. An example of assigning identifiers to your raw measurement files (more details will be described in the following sections).](images/Index/Fig4%20Raw%20measurement%20files.png){#fig-4}
 
-After assigning identifiers to the raw measurement files, click "Next" to go to the "Measurement parameters" tab. Here you will need to enter the analytical and instrumental parameters that were used to acquire your data (@fig-5).
+After assigning identifiers to the raw measurement files, click "Next" to go to the "Measurement parameters" tab (called "Measurement" in releases after 5.5.261105, see the [list of new names](parameters/index.qmd#pages)). Here you will need to enter the analytical and instrumental parameters that were used to acquire your data (@fig-5).
 
 ![Measurement parameters. Overview of the parameters that need to be set according to your analytical and instrumental setup.](images/Index/Fig5%20Measurement%20parameters.png){#fig-5}
 

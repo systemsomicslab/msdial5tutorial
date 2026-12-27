@@ -1,9 +1,11 @@
 ---
-title: "Adduct ion"
+title: "Ion form"
 description: "Which ions of one compound are linked."
 ---
 
 One compound often appears as several ions, for example [M+H]^+^ and [M+Na]^+^. This page tells the program which of them to expect.
+
+Up to version 5.5.261105 this page was called Adduct ion.
 
 ## Settings {#group-settings}
 
