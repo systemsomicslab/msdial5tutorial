@@ -51,7 +51,7 @@ It also supports the entire workflow from data import until statistical analysis
 Compared to the MS-DIAL program, MRMPROBS is optimized for targeted metabolomics:
 
 1.  users can manually curate the peak left- and right edges of chromatographic peaks
-2.  users can simultaneously check all samples’ peaks of a targeted compound, and 3) users can easily curate the identification results.
+2.  users can simultaneously check all samples’ peaks of a targeted compound, and 3) users can easily curate the annotation results.
 
 While the current MS-DIAL program always calculates the peak intensity (height) and peak area of compounds by the survey scan MS1 data, MRMPROBS can utilize the MS/MS chromatograms for metabolite quantifications.
 In addition, the tools for untargeted analysis like MS-DIAL will often provide the false positive things in the process of peak picking, deconvolution, and peak alignment.

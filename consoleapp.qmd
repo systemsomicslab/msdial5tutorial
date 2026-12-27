@@ -20,7 +20,7 @@ This page describes MS-DIAL **5.5.261105**, the latest release of the Console ap
   - **Peak Detection:** Identifying signals from complex mass spectrometry raw data.
   - **Deconvolution:** Separating overlapping peaks to identify individual compounds.
   - **Alignment:** Matching peaks across different samples for comparative analysis.
-  - **Identification:** Annotating metabolites using spectral libraries (e.g., MSP format files).
+  - **Annotation:** Giving names to metabolites using spectral libraries (e.g., MSP format files).
 
 - **Supported Data Formats:** The app can process various raw data formats such as **mzML, wiff, raw, and D,** and it supports multiple instruments (GC/MS, LC/MS/MS) and vendors.
 - **LC-MS outputs** include alignment tables (`.mdalign` and mzTab-M `.mzTab`), a peak table for each raw data file (`.mdpeak`), and per-file and aligned spectra in MSP format (`.mdmsp`). See [Outputs](#outputs) and [mzTab-M output](#mztab-m-output).

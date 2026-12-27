@@ -32,7 +32,8 @@ to use all MS-DIAL functions. After clicking next and selecting the
 analytical setup according to this figure (4).](images/proteomics/Fig2%20Improting%20a%20raw%20data%20files%20and%20setting%20up%20parameters.png)
 
 ![Figure 3: Setting other project parameters according to your thoughts. 
-Specifically, in the “Identification” section, FASTA files obtained from 
+Specifically, in the “Annotation” section (called “Identification” up to version 
+5.5.261105 and in this figure), FASTA files obtained from 
 Uniprot or other sources can be set as a database. Select the “+” next to 
 “Database setting” (1). Here, select the database type and browse to access 
 your files (Fasta) (2). In addition to this, if you browse the enzyme setting, 

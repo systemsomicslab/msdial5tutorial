@@ -5,7 +5,7 @@ author: "Jayaprakash Jayashankar"
 
 ## Importance of MS-Dial in duplicating the alignment spot feature to separate isomers
 
-MS-DIAL is a powerful, open-source software platform designed for the comprehensive analysis of untargeted metabolomics and lipidomics data. In some cases, lipids and metabolites are quantified in their isomeric forms by MS-DIAL, making it essential to accurately identify and quantify these isomers. Proper identification and quantification are critical for understanding the diverse biological functions of these compounds, as isomers can have distinct roles in biological processes.
+MS-DIAL is a powerful, open-source software platform designed for the comprehensive analysis of untargeted metabolomics and lipidomics data. In some cases, lipids and metabolites are quantified in their isomeric forms by MS-DIAL, making it essential to accurately annotate and quantify these isomers. Proper annotation and quantification are critical for understanding the diverse biological functions of these compounds, as isomers can have distinct roles in biological processes.
 
 ## Purpose of alignment spot separating feature:
 1.	Sometimes compounds with the same mass with different structures (isomeric compounds) tend to overlap in mass spectrometry data, making it difficult for users to distinguish between them.
@@ -17,7 +17,7 @@ This tutorial demonstrates how to separate isomeric compounds in lipidomics and 
 
 Next, click on "Show Ion Table" to view the lipids annotated by MS-DIAL. Further, proceed with the peak picking process. If you identify isomeric compounds within your data, follow the subsequent steps to separate those isomeric mixtures effectively (Figure 1). 
 
-![Start up a project in MS-DIAL 5.3. by selecting your processed lipidomics or metabolomics project (A). Once the project is loaded, click on the "Show Ion Table" to view the list of lipids annotated by MS-DIAL (B). Proceed with peak picking and the identification of isomeric compounds in the data (C). Examine the aligned spots and isomeric peaks by checking in the EIC of aligned spot (D).](images/Duplicate alignment spot features/Figure_1 for website.png){#fig-1}
+![Start up a project in MS-DIAL 5.3. by selecting your processed lipidomics or metabolomics project (A). Once the project is loaded, click on the "Show Ion Table" to view the list of lipids annotated by MS-DIAL (B). Proceed with peak picking and the annotation of isomeric compounds in the data (C). Examine the aligned spots and isomeric peaks by checking in the EIC of aligned spot (D).](images/Duplicate alignment spot features/Figure_1 for website.png){#fig-1}
 
 Select the lipid that appears as isomers in the ion table. Next, navigate to the EIC (Extracted Ion Chromatogram) of the aligned spot to view the peaks, and use the alignment spot viewer to examine the isomeric compounds. To duplicate the isomeric peaks, right-click and drag to zoom in on the alignment spot of the isomeric compounds within the alignment spot viewer. Then, right-click on the aligned spot and select "Duplicate Selected Peak Spot." Finally, return to the ion table, where the duplicated peak of the isomeric compound, will appear at the bottom.
 
