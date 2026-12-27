@@ -9,7 +9,7 @@ There is one page for each page of the settings window, and one entry for each s
 
 ## You usually need only these {#basic}
 
-MS-DIAL 5 releases after 5.5.261105 show the most important of them together on one page, right after Measurement parameters: [Basic settings](basic-settings.qmd). When you have filled it in, you can press Run.
+MS-DIAL 5 releases after 5.5.261105 show the most important of them together on two pages, right after Measurement parameters: Peaks and Annotation, the [Basic settings](basic-settings.qmd). When you have filled them in, you can press Run.
 
 ### Start here: what kind of data do you have? {#start}
 
@@ -67,7 +67,7 @@ SWATH and AIF are the two kinds of **DIA** (data-independent). Every file starts
 | [MSP file](identification.qmd#gcms-msp-file) | Your library of EI spectra. Without it no compound gets a name |
 | [RI or RT](identification.qmd#gcms-retention-type) | Retention index (RI) when you measured alkanes or FAMEs with your samples and the library holds indices. Retention time (RT) with a library of your own method. **Neither of the two?** Choose RT, switch the [retention scoring](identification.qmd#gcms-use-retention-for-scoring) off and type a very large [retention time tolerance](identification.qmd#gcms-rt-tolerance), for example 1000. Then only the spectra are compared. A new project starts with RI, and the window does not go on without index files |
 | [Index type](identification.qmd#gcms-ri-compound-type) and [index files](identification.qmd#gcms-ri-index-files) | For RI: alkanes or FAMEs, as in the library, and for every file the table of its own batch |
-| [Identification score cut off](identification.qmd#gcms-identification-score-cutoff) and [retention scoring](identification.qmd#gcms-use-retention-for-scoring) | Look here first when the names look wrong |
+| [Annotation score cut off](identification.qmd#gcms-identification-score-cutoff) and [retention scoring](identification.qmd#gcms-use-retention-for-scoring) | Look here first when the names look wrong |
 | [Use RI or RT](alignment-parameters.qmd#gcms-alignment-index-type) of the alignment | RI when every file has its index table. A new project starts with RT |
 | [Index tolerance](alignment-parameters.qmd#gcms-alignment-ri-tolerance) or [time tolerance](alignment-parameters.qmd#alignment-rt-tolerance) of the alignment | Index: 20 for alkanes, 2000 to 3000 for FAMEs. Time: a little more than the shift between your files |
 
@@ -143,20 +143,20 @@ They are shown in the settings window up to version 5.5.261105, but no part of t
 
 ## Settings that look alike {#look-alikes}
 
-Some things can be set in two or three places. The places are independent unless the last column says otherwise. The page [Basic settings](basic-settings.qmd) is not one of these places: it shows settings of the other pages a second time, and a change on one page is a change on the other.
+Some things can be set in two or three places. The places are independent unless the last column says otherwise. The [Basic settings](basic-settings.qmd) are not one of these places: they show settings a second time, and a change in one place is a change in the other.
 
 | What | Places | What each one does |
 |---|---|---|
-| MS1 tolerance | [data collection](data-collection.qmd#ms1-tolerance), [identification](identification.qmd#identification-ms1-tolerance), [alignment](alignment-parameters.qmd#alignment-ms1-tolerance) | collects the ions of one peak; compares a peak with the library; compares the peaks of two files |
-| Retention time tolerance | [identification](identification.qmd#identification-rt-tolerance), [alignment](alignment-parameters.qmd#alignment-rt-tolerance) | compares a peak with the library; compares the peaks of two files |
-| MS/MS tolerance | [data collection](data-collection.qmd#ms2-tolerance), [identification](identification.qmd#identification-ms2-tolerance) | gives a scan to its peak; compares fragments with the library |
-| MS/MS intensity limits | deconvolution ([absolute](spectrum-deconvolution.qmd#msms-abundance-cutoff), [relative](spectrum-deconvolution.qmd#msms-relative-abundance-cutoff)), identification ([absolute](identification.qmd#identification-absolute-amplitude-cutoff), [relative](identification.qmd#identification-relative-amplitude-cutoff)) | the first two clean the spectra that are stored; the other two clean them once more for the search |
-| MS/MS mass range | data collection ([begin](data-collection.qmd#ms2-mass-range-begin), [end](data-collection.qmd#ms2-mass-range-end)), identification ([begin](identification.qmd#identification-mass-range-begin), [end](identification.qmd#identification-mass-range-end)) | what is read from the files; what is compared |
+| MS1 tolerance | [data collection](data-collection.qmd#ms1-tolerance), [annotation](identification.qmd#identification-ms1-tolerance), [alignment](alignment-parameters.qmd#alignment-ms1-tolerance) | collects the ions of one peak; compares a peak with the library; compares the peaks of two files |
+| Retention time tolerance | [annotation](identification.qmd#identification-rt-tolerance), [alignment](alignment-parameters.qmd#alignment-rt-tolerance) | compares a peak with the library; compares the peaks of two files |
+| MS/MS tolerance | [data collection](data-collection.qmd#ms2-tolerance), [annotation](identification.qmd#identification-ms2-tolerance) | gives a scan to its peak; compares fragments with the library |
+| MS/MS intensity limits | deconvolution ([absolute](spectrum-deconvolution.qmd#msms-abundance-cutoff), [relative](spectrum-deconvolution.qmd#msms-relative-abundance-cutoff)), annotation ([absolute](identification.qmd#identification-absolute-amplitude-cutoff), [relative](identification.qmd#identification-relative-amplitude-cutoff)) | the first two clean the spectra that are stored; the other two clean them once more for the search |
+| MS/MS mass range | data collection ([begin](data-collection.qmd#ms2-mass-range-begin), [end](data-collection.qmd#ms2-mass-range-end)), annotation ([begin](identification.qmd#identification-mass-range-begin), [end](identification.qmd#identification-mass-range-end)) | what is read from the files; what is compared |
 | Reference file | [alignment](alignment-parameters.qmd#alignment-reference-file), [automatic RT correction](alignment-parameters.qmd#auto-rt-reference-file) | starts the table; is the target of the shift, and replaces the first one when the correction is on |
 | RT correction | [data collection](data-collection.qmd#execute-rt-correction), [alignment](alignment-parameters.qmd#auto-rt-correction) | with your own table, before the peaks are searched; automatic, for the alignment only. Use one of them |
 | Ladder noise | [peak detection](peak-detection.qmd#remove-ladder-noise), [alignment](alignment-parameters.qmd#remove-ladder-noise-at-alignment) | cleans each file; cleans the table. Switched together in the window, separately in the method file |
 | Collision type | [measurement](measurement-parameters.qmd#collision-type), [lipid window](identification.qmd#lipid-collision-type) | the same setting shown twice |
-| RI or RT, GC-MS | [identification](identification.qmd#gcms-retention-type), [alignment](alignment-parameters.qmd#gcms-alignment-index-type) | for the names; for the alignment. The defaults differ |
+| RI or RT, GC-MS | [annotation](identification.qmd#gcms-retention-type), [alignment](alignment-parameters.qmd#gcms-alignment-index-type) | for the names; for the alignment. The defaults differ |
 | Retention factor, GC-MS | [time](alignment-parameters.qmd#alignment-rt-factor), [index](alignment-parameters.qmd#gcms-alignment-ri-factor) | one stored number behind two boxes; the box of the index is used |
 
 ## How to read an entry {#how-to-read}
@@ -173,11 +173,11 @@ Every entry has a fixed address, such as `parameters/peak-detection.html#minimum
 ## All pages {#pages}
 
 - [Measurement parameters](measurement-parameters.qmd): ionization, data type, polarity
-- [Basic settings](basic-settings.qmd): the few settings that nearly every study needs, on one page
+- [Basic settings](basic-settings.qmd): the few settings that nearly every study needs, on the two pages Peaks and Annotation
+- [Annotation](identification.qmd): libraries, tolerances, score cut-offs. Up to version 5.5.261105 this page was called Identification
 - [Data collection](data-collection.qmd): which data are read, mass tolerances, threads
 - [Peak detection](peak-detection.qmd): what counts as a peak
 - [Spectrum deconvolution](spectrum-deconvolution.qmd): how MS/MS spectra are cleaned and separated
-- [Identification](identification.qmd): libraries, tolerances, score cut-offs
 - [Mass recalibration](mass-recalibration.qmd): correcting a drifted calibration
 - [Adduct ion](adduct-ion.qmd): which ions of one compound are linked
 - [Alignment parameters](alignment-parameters.qmd): one table for all files

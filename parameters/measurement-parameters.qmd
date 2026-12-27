@@ -39,7 +39,7 @@ The way the ions were fragmented. It matters for **lipidomics**, because every m
 
 {{< setting target-omics >}}
 
-Tells what you are looking for. It decides how names are given and which defaults the identification page starts with.
+Tells what you are looking for. It decides how names are given and which defaults the page Annotation starts with.
 
 **What to choose.** Metabolomics for general small molecules with an MSP library. Lipidomics for lipids: names then rest on the fragments that a lipid class must show. Proteomics for peptides with a FASTA file.
 
@@ -48,7 +48,7 @@ Tells what you are looking for. It decides how names are given and which default
 <details class="maths">
 <summary>The maths</summary>
 
-The rules of both kinds are in the table on the page [Identification](identification.qmd#group-annotation-cutoff).
+The rules of both kinds are in the table on the page [Annotation](identification.qmd#group-annotation-cutoff).
 
 </details>
 
